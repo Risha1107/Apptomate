@@ -138,7 +138,7 @@ export default function About() {
                   title={m.role}
                   handle=""
                   status="Apptomate"
-                  statusColor="#3D7BFF"
+                  statusColor="#14C3A9"
                   contactText="Contact"
                   onContactClick={() => go('/contact')}
                   theme="dark"

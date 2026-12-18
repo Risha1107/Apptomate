@@ -20,7 +20,7 @@ import { Icon } from './ui.jsx';
  */
 const pad = n => String(n).padStart(2, '0');
 const isLight = theme => String(theme || '').startsWith('light');
-const EMBER = '#3D7BFF';
+const EMBER = '#14C3A9';
 
 function useInView(ref) {
   useEffect(() => {
@@ -62,7 +62,7 @@ export function GlowGrid({ list, theme }) {
             className="glowgrid-card"
             backgroundColor={light ? '#FBFAF7' : '#141416'}
             glowColor="18 100 62"
-            colors={[EMBER, '#6CC4FF', '#4F9BFF']}
+            colors={[EMBER, '#7FE3F0', '#3FD1BA']}
             borderRadius={22}
             glowRadius={30}
             edgeSensitivity={26}
@@ -100,7 +100,7 @@ export function PixelSet({ list, theme }) {
           key={it.title}
           className="pixset-card"
           theme={light ? 'light' : 'dark'}
-          colors={light ? ['#3D7BFF', '#6CC4FF', '#C3D3EC'] : ['#3D7BFF', '#6CC4FF', '#1F2A3D']}
+          colors={light ? ['#14C3A9', '#7FE3F0', '#BFE3DC'] : ['#14C3A9', '#7FE3F0', '#1D3330']}
           glowColor={EMBER}
           gap={6}
           speed={30}

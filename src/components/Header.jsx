@@ -158,8 +158,8 @@ export function Header() {
           key={path}
           isFixed
           position="right"
-          colors={['#1A1A1D', '#3D7BFF']}
-          accentColor="#3D7BFF"
+          colors={['#1A1A1D', '#14C3A9']}
+          accentColor="#14C3A9"
           menuButtonColor="#F3F1EC"
           openMenuButtonColor="#F3F1EC"
           changeMenuColorOnOpen={false}

@@ -1,5 +1,5 @@
 // One React Bits background per page, all tuned to the rebrand palette:
-// ink #0B0B0C · ember #3D7BFF · amber #6CC4FF · cream #DCEBFF.
+// ink #0B0B0C · ember #14C3A9 · amber #7FE3F0 · cream #D6F7F1.
 import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 import ParticleRays from '../rb/ParticleRays/ParticleRays.jsx';
 import Threads from '../rb/Threads/Threads.jsx';
@@ -16,9 +16,9 @@ import DotGrid from '../rb/DotGrid/DotGrid.jsx';
 import LightPillar from '../rb/LightPillar/LightPillar.jsx';
 import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
 
-const EMBER = '#3D7BFF';
-const AMBER = '#6CC4FF';
-const CREAM = '#DCEBFF';
+const EMBER = '#14C3A9';
+const AMBER = '#7FE3F0';
+const CREAM = '#D6F7F1';
 
 export const FX = {
   home: () => (
@@ -35,16 +35,16 @@ export const FX = {
     />
   ),
   about: () => (
-    <ParticleRays color={EMBER} particleColor="#9CC3FF" intensity={1.05} spread={1.1} length={1.15} rayCount={12} particleCount={14000} speed={0.8} sparkle={1} hoverRadius={0.18} />
+    <ParticleRays color={EMBER} particleColor="#9CEBDD" intensity={1.05} spread={1.1} length={1.15} rayCount={12} particleCount={14000} speed={0.8} sparkle={1} hoverRadius={0.18} />
   ),
   services: () => (
-    <Threads color={[0.239, 0.482, 1]} accentColor={[0.424, 0.769, 1]} amplitude={1.4} distance={0.25} lineCount={70} thickness={0.55} speed={0.45} angle={18} brightness={1.15} enableMouseInteraction />
+    <Threads color={[0.078, 0.765, 0.663]} accentColor={[0.498, 0.89, 0.941]} amplitude={1.4} distance={0.25} lineCount={70} thickness={0.55} speed={0.45} angle={18} brightness={1.15} enableMouseInteraction />
   ),
   'digital-engineering': () => (
-    <GradientBlinds gradientColors={['#040F2E', EMBER, AMBER]} angle={20} noise={0.25} blindCount={14} spotlightRadius={0.55} shine={0.35} glow={0.35} mixBlendMode="normal" />
+    <GradientBlinds gradientColors={['#03221E', EMBER, AMBER]} angle={20} noise={0.25} blindCount={14} spotlightRadius={0.55} shine={0.35} glow={0.35} mixBlendMode="normal" />
   ),
   'artificial-intelligence': () => (
-    <Prism colors={['#061840', EMBER, AMBER, CREAM]} glow={0.9} scale={3.4} timeScale={0.4} saturation={1.2} hoverStrength={1.6} />
+    <Prism colors={['#05332d', EMBER, AMBER, CREAM]} glow={0.9} scale={3.4} timeScale={0.4} saturation={1.2} hoverStrength={1.6} />
   ),
   cloud: () => <SoftAurora color1={CREAM} color2={EMBER} spectrum={0} speed={0.45} brightness={0.95} bandHeight={0.55} scale={1.4} />,
   engineering: () => (
@@ -57,10 +57,10 @@ export const FX = {
     <SideRays rayColor1={AMBER} rayColor2={EMBER} origin="top-right" speed={1.6} intensity={1.3} spread={2.2} density={4} opacity={0.75} />
   ),
   solutions: () => (
-    <Grainient colors={['#0B0B0C', '#040F2E', '#1E3FA3', EMBER, CREAM]} angle={50} speed={0.6} flow={0.7} grainAmount={0.09} />
+    <Grainient colors={['#0B0B0C', '#03221E', '#0E6E62', EMBER, CREAM]} angle={50} speed={0.6} flow={0.7} grainAmount={0.09} />
   ),
   'case-studies': () => <FluxLines colors={[EMBER, AMBER, CREAM]} speed={0.35} scale={1.7} glow={1.6} lineWidth={0.9} />,
-  blog: () => <Silk color="#0A1A45" sheenColor={AMBER} speed={3.2} scale={1.1} sheen={0.45} glow={0.25} rotation={0.3} />,
+  blog: () => <Silk color="#063B34" sheenColor={AMBER} speed={3.2} scale={1.1} sheen={0.45} glow={0.25} rotation={0.3} />,
   insights: () => <DotGrid baseColor="#2A2A2E" activeColor={EMBER} dotSize={4} gap={22} proximity={150} glow={0.5} />,
   careers: () => <LightPillar topColor={EMBER} bottomColor={CREAM} intensity={0.9} pillarWidth={3.2} pillarHeight={0.42} pillarRotation={22} rotationSpeed={0.25} />,
   contact: () => (
