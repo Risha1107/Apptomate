@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { C, clientLogo, img } from '../lib/content.js';
-import { Btn, CardCta, Icon, Photo, SectionHead } from '../components/ui.jsx';
+import { AutoToggle, Btn, CardCta, Icon, Photo, SectionHead } from '../components/ui.jsx';
 import { pad2 } from '../lib/format.js';
 
 const H = C.home;
@@ -39,9 +40,7 @@ export default function Home() {
           </div>
         </div>
         <div className="wrap">
-          <ul className="logo-strip" aria-label="Client logos">
-            {H.clients.slice(0, 6).map(c => <LogoTile key={c.name} c={c} />)}
-          </ul>
+          <LogoMarquee clients={H.clients} />
         </div>
       </section>
 
@@ -146,11 +145,27 @@ export default function Home() {
   );
 }
 
-function LogoTile({ c }) {
+/** Client logos drifting right to left. Pauses on hover or with the button; still under reduced motion. */
+function LogoMarquee({ clients }) {
+  const [on, setOn] = useState(true);
+  return (
+    <div className={`marquee ${on ? '' : 'is-paused'}`}>
+      <div className="marquee-view">
+        <ul className="marquee-track" aria-label="Client logos">
+          {clients.map(c => <LogoTile key={c.name} c={c} eager />)}
+          {clients.map(c => <LogoTile key={c.name + '-2'} c={c} hidden eager />)}
+        </ul>
+      </div>
+      <AutoToggle on={on} onChange={setOn} what="client logos" className="marquee-toggle" />
+    </div>
+  );
+}
+
+function LogoTile({ c, hidden, eager }) {
   const src = clientLogo(c.name);
   return (
-    <li className={`logo-tile ${c.dark ? 'is-dark' : ''}`}>
-      {src ? <img src={src} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}
+    <li className={`logo-tile ${c.dark ? 'is-dark' : ''}`} aria-hidden={hidden || undefined}>
+      {src ? <img src={src} alt={hidden ? '' : c.name} loading={eager ? 'eager' : 'lazy'} /> : <span>{c.name}</span>}
     </li>
   );
 }
