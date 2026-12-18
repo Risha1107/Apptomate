@@ -338,6 +338,36 @@ a.card:hover .card-cta svg { transform: translateX(3px); }
 .steps--many .step:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
 .step-num { font-size: 14px; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 
+/* delivery approach: interactive progression */
+.approach { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: 22px; }
+/* each step draws the line from its dot to the next one; passed steps fill it with the accent */
+.approach-step::before {
+  content: ''; position: absolute; top: 14px; left: 15px; right: -43px; height: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) left / 0% 100% no-repeat, var(--line);
+  transition: background-size 0.5s var(--ease);
+}
+.approach-step + .approach-step::before { left: 43px; }
+.approach-step:last-child::before { display: none; }
+.approach-step.is-done::before { background-size: 100% 100%, auto; }
+.approach-step { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 0 28px 8px 0; cursor: default; outline: none; }
+.approach-step + .approach-step { padding-left: 28px; }
+.approach-dot {
+  position: relative; z-index: 1; width: 30px; height: 30px; margin-bottom: 18px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: #fff; border: 1px solid var(--line-2);
+  font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.approach-step.is-done .approach-dot { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.approach-step.is-on .approach-dot { background: var(--accent); border-color: var(--accent); color: var(--ink); transform: scale(1.12); box-shadow: 0 0 0 6px rgba(242, 194, 48, 0.22); }
+.approach-icon { color: var(--muted); transition: color 0.3s var(--ease); }
+.approach-icon .ph { width: 22px; height: 22px; }
+.approach-step .h3, .approach-step .small { transition: color 0.3s var(--ease); }
+.approach-step:not(.is-on) .h3 { color: var(--ink-2); }
+.approach-step:not(.is-on) .small { color: var(--muted); }
+.approach-step.is-on .approach-icon { color: var(--ink); }
+.approach-step:focus-visible .approach-dot { outline: 2px solid var(--ink); outline-offset: 3px; }
+
 /* numbered list */
 .numbered { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--line-2); }
 .numbered li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--line); }
@@ -577,6 +607,11 @@ a.cline-in:hover .cline-v span { text-decoration: underline; text-underline-offs
   .steps--many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps--many .step:nth-child(3n + 1) { padding-left: 28px; border-left: 1px solid var(--line); }
   .steps--many .step:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .approach { grid-template-columns: 1fr; padding-top: 0; padding-left: 52px; }
+  .approach-step::before, .approach-step + .approach-step::before { top: 30px; bottom: 0; left: -38px; right: auto; width: 2px; height: auto; background: linear-gradient(var(--accent), var(--accent)) top / 100% 0% no-repeat, var(--line); }
+  .approach-step.is-done::before { background-size: 100% 100%, auto; }
+  .approach-step, .approach-step + .approach-step { padding: 0 0 32px 0; }
+  .approach-dot { position: absolute; left: -52px; top: 0; margin: 0; }
   .statband { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .statband-item:nth-child(3) { padding-left: 0; border-left: 0; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
