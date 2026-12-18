@@ -146,7 +146,7 @@ export default function App() {
   return (
     <RouterProvider titleFor={titleFor}>
       <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-      <ClickSpark sparkColor="#14C3A9" sparkSize={11} sparkRadius={22} sparkCount={9} duration={480} style={{ minHeight: '100vh' }}>
+      <ClickSpark sparkColor="#F2C230" sparkSize={11} sparkRadius={22} sparkCount={9} duration={480} style={{ minHeight: '100vh' }}>
         <Header />
         <Page />
         <Footer />

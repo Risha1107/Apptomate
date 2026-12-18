@@ -21,7 +21,7 @@ export function Hero({ fx, photo, eyebrow, title, accent, tagline, intro, action
           {before}
           {eyebrow && (
             <Eyebrow>
-              <ShinyText text={eyebrow} color="rgba(243,241,236,.62)" shineColor="#7FE3F0" speed={3.2} delay={1} />
+              <ShinyText text={eyebrow} color="rgba(243,241,236,.62)" shineColor="#E9D9A6" speed={3.2} delay={1} />
             </Eyebrow>
           )}
           {/* One h1 carries the whole title (accent included); the animated lines are presentational. */}

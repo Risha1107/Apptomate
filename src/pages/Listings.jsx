@@ -33,7 +33,7 @@ function Featured({ p, base, badge, cta, tags }) {
         <img src={img(p.image, 1600)} alt={p.title} loading="lazy" />
       </a>
       <div className="featured-text">
-        <StarBorder as="span" className="featured-badge" color="#14C3A9" trailColor="#7FE3F0" radius={999} thickness={1} duration={5} glow={0.7} hover="none" clickPulse={false} backgroundColor="transparent" textColor="var(--fg)" borderColor="var(--line)">
+        <StarBorder as="span" className="featured-badge" color="#F2C230" trailColor="#E9D9A6" radius={999} thickness={1} duration={5} glow={0.7} hover="none" clickPulse={false} backgroundColor="transparent" textColor="var(--fg)" borderColor="var(--line)">
           {badge}
         </StarBorder>
         <p className="post-meta">

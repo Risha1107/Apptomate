@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
  * `host` receives pointer input and holds the canvas; `stage` is the box the word fills.
  */
 const FONT = '"Archivo Variable", Archivo, system-ui, sans-serif';
-const GROUPS = ['rgba(243,241,236,0.30)', 'rgba(243,241,236,0.88)', '#14C3A9', 'rgba(127,227,240,0.95)'];
+const GROUPS = ['rgba(243,241,236,0.30)', 'rgba(243,241,236,0.88)', '#F2C230', 'rgba(233,217,166,0.95)'];
 
 export default function ParticleText({ text = '404', host, stage }) {
   const ref = useRef(null);
@@ -119,7 +119,7 @@ export default function ParticleText({ text = '404', host, stage }) {
       for (let i = waves.length - 1; i >= 0; i--) {
         const w = waves[i], a = (now - w.t) / 700;
         if (a >= 1) { waves.splice(i, 1); continue; }
-        ctx.strokeStyle = `rgba(20,195,169,${0.55 * (1 - a)})`;
+        ctx.strokeStyle = `rgba(242,194,48,${0.55 * (1 - a)})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(w.x, w.y, 20 + a * 260, 0, 6.283);

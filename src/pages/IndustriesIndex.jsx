@@ -24,7 +24,7 @@ export default function IndustriesIndex() {
             items={C.industriesIndex.map(it => {
               const slug = it.link.split('/').pop();
               const photo = C.industries[slug]?.hero.images[0]?.src;
-              return { title: it.title, subtitle: it.description, url: '#' + it.link, image: photo ? img(photo, 900) : undefined, alt: '', accent: '#14C3A9' };
+              return { title: it.title, subtitle: it.description, url: '#' + it.link, image: photo ? img(photo, 900) : undefined, alt: '', accent: '#F2C230' };
             })}
             columns={3}
             minCardWidth={260}
