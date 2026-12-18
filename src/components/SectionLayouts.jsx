@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Icon } from './ui.jsx';
 
 /*
@@ -46,12 +47,28 @@ export function SwapSection({ list, theme }) {
   );
 }
 
-export function TimelineSection({ list }) {
+/**
+ * A sequence (delivery approach, lifecycles, hiring process). Every step stays readable;
+ * hover, click or Tab moves the focus, the line fills with the accent up to it and the
+ * rest soften. Long sequences (more than four) run vertically.
+ */
+export function Progression({ list }) {
+  const [on, setOn] = useState(0);
+  const vertical = list.length > 4;
   return (
-    <ol className={`steps ${list.length > 4 ? 'steps--many' : ''}`}>
+    <ol className={`approach ${vertical ? 'approach--vertical' : ''}`} style={{ '--n': list.length }}>
       {list.map((st, i) => (
-        <li key={st.title} className="step">
-          <span className="step-num">{st.stage || st.step || pad(i + 1)}</span>
+        <li
+          key={st.title}
+          className={`approach-step ${i === on ? 'is-on' : ''} ${i < on ? 'is-done' : ''}`}
+          tabIndex={0}
+          aria-current={i === on ? 'step' : undefined}
+          onMouseEnter={() => setOn(i)}
+          onFocus={() => setOn(i)}
+          onClick={() => setOn(i)}
+        >
+          <span className="approach-dot">{st.stage || st.step || pad(i + 1)}</span>
+          {st.icon && <span className="approach-icon"><Icon name={st.icon} /></span>}
           <h3 className="h3">{st.title}</h3>
           {st.description && <p className="small">{st.description}</p>}
         </li>
@@ -59,3 +76,5 @@ export function TimelineSection({ list }) {
     </ol>
   );
 }
+
+export const TimelineSection = Progression;

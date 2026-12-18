@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { C, clientLogo, img } from '../lib/content.js';
 import { AutoToggle, Btn, CardCta, Icon, Photo, SectionHead } from '../components/ui.jsx';
-import { pad2 } from '../lib/format.js';
+import { Progression } from '../components/SectionLayouts.jsx';
 
 const H = C.home;
 const CONSULTANT =
@@ -94,7 +94,7 @@ export default function Home() {
             title="Our Delivery Approach"
             intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
           />
-          <ApproachSteps steps={H.approach} />
+          <Progression list={H.approach} />
         </div>
       </section>
 
@@ -134,34 +134,6 @@ export default function Home() {
         cta="Contact Us"
       />
     </>
-  );
-}
-
-/**
- * Delivery approach: all four steps stay readable. A rail fills to the step in focus,
- * steps up to it are marked done, and the rest soften. Hover, click or Tab moves it.
- */
-function ApproachSteps({ steps }) {
-  const [on, setOn] = useState(0);
-  return (
-    <ol className="approach" style={{ '--n': steps.length }}>
-      {steps.map((s, i) => (
-        <li
-          key={s.title}
-          className={`approach-step ${i === on ? 'is-on' : ''} ${i < on ? 'is-done' : ''}`}
-          tabIndex={0}
-          aria-current={i === on ? 'step' : undefined}
-          onMouseEnter={() => setOn(i)}
-          onFocus={() => setOn(i)}
-          onClick={() => setOn(i)}
-        >
-          <span className="approach-dot">{pad2(i + 1)}</span>
-          <span className="approach-icon"><Icon name={s.icon} /></span>
-          <h3 className="h3">{s.title}</h3>
-          <p className="small">{s.description}</p>
-        </li>
-      ))}
-    </ol>
   );
 }
 

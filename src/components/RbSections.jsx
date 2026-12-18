@@ -90,9 +90,9 @@ export function TechLoop({ items, brands = {} }) {
   return (
     <ul className="tech-row" aria-label="Technologies">
       {items.map(name => {
-        const [I] = brands[name] || [];
+        const [I, color] = brands[name] || [];
         return (
-          <li key={name} className="tech-logo">
+          <li key={name} className="tech-logo" style={color ? { '--brand': color } : undefined}>
             {I && <I aria-hidden="true" />}
             <span>{name}</span>
           </li>

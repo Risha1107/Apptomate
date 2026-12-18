@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { C, img } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
@@ -18,10 +18,13 @@ export default function Article({ kind, slug }) {
   const list = K.list();
   const p = list.find(x => x.slug === slug);
   const [on, setOn] = useState('');
+  const bar = useRef(null);
 
   useEffect(() => {
     if (!p) return undefined;
     const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, window.scrollY / Math.max(1, max))})`;
       let cur = '';
       for (const s of p.content.sections) {
         const el = document.getElementById(anchor(s.heading));
@@ -56,6 +59,7 @@ export default function Article({ kind, slug }) {
 
   return (
     <>
+      <div className="read-progress" ref={bar} aria-hidden="true" />
       <Hero
         photo={{ src: img(p.image, 2200), alt: p.title }}
         sideScrim
