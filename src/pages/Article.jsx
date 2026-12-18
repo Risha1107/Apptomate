@@ -51,7 +51,7 @@ export default function Article({ kind, slug }) {
     e.preventDefault();
     const el = document.getElementById(e.currentTarget.dataset.target);
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96 });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (

@@ -32,7 +32,7 @@ export default function Insights() {
                 </button>
               ))}
             </div>
-            <div className="listing">
+            <div className="listing listing--fade" key={filter}>
               {shown.map(p => (
                 <PostCard key={p.category + p.slug} p={p} base={BASE[p.category]} tags={0} showCategory />
               ))}

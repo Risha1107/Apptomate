@@ -152,9 +152,13 @@ main:focus { outline: none; }
   transition: color 0.15s, background 0.15s;
 }
 .nav-link svg { width: 15px; height: 15px; transition: transform 0.2s var(--ease); }
-.nav-link:hover, .nav-item.is-open .nav-link { color: var(--ink); background: var(--hover); }
+.nav-link:hover, .nav-item.is-open .nav-link { color: var(--ink); }
+.nav-link:hover::after, .nav-item.is-open .nav-link::after { transform: scaleX(1); }
 .nav-item.is-open .nav-link svg { transform: rotate(180deg); }
-.nav-link.is-active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s var(--ease); }
+.nav-link.is-active { color: var(--ink); }
+.nav-link.is-active::after { transform: scaleX(1); }
 .nav-cta { margin-left: auto; }
 
 .mega {
@@ -163,7 +167,8 @@ main:focus { outline: none; }
   visibility: hidden; opacity: 0;
   transition: opacity 0.15s var(--ease), visibility 0.15s;
 }
-.mega.is-open { visibility: visible; opacity: 1; }
+.mega { transform: translateY(-6px); transition: opacity 0.18s var(--ease), transform 0.25s var(--ease), visibility 0.18s; }
+.mega.is-open { visibility: visible; opacity: 1; transform: none; }
 .mega-inner { display: grid; grid-template-columns: 260px 1fr; gap: 48px; padding-top: 32px; padding-bottom: 36px; }
 .mega-side { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .mega-side .h3 { font-size: 22px; }
@@ -581,6 +586,42 @@ a.cline-in:hover .cline-v span { text-decoration: underline; text-underline-offs
   .proof-more a { grid-template-columns: minmax(0, 1fr) 20px; }
   .proof-more-m { display: none; }
 }
+
+/* ---------- interaction: quiet, and only where it confirms or guides ---------- */
+
+/* pages switch with a short fade */
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: page-in 0.28s var(--ease) both; }
+}
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* buttons press */
+.btn { transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.12s var(--ease); }
+.btn:active { transform: scale(0.98); }
+
+/* clickable cards lift a little and their photo eases in; static cards stay still */
+a.card { transition: border-color 0.2s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+a.card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px -18px rgba(10, 10, 10, 0.18); }
+.card-media img, .proof-media img, .sol-row .photo img, .featured .photo img { transition: transform 0.7s var(--ease); }
+a.card:hover .card-media img, .proof-media:hover img, .sol-row:hover .photo img, .featured a.photo:hover img { transform: scale(1.035); }
+
+/* outcome rows and list links nudge toward the pointer */
+.row { transition: padding 0.25s var(--ease); }
+.row .ph { transition: color 0.2s var(--ease); }
+.row:hover { padding-left: 6px; }
+.row:hover .ph { color: var(--accent-ink); }
+.proof-more a { transition: padding 0.25s var(--ease); }
+.proof-more a:hover { padding-left: 6px; }
+.mega-link .ph { transition: color 0.2s var(--ease); }
+.mega-link:hover .ph { color: var(--accent-ink); }
+
+/* client logos come into colour on hover, in the hero strip too */
+.logo-strip .logo-tile:hover img { filter: none; opacity: 1; }
+.logo-strip .logo-tile.is-dark:hover img { filter: invert(1); }
+
+/* a filtered list fades in instead of jumping */
+.listing--fade { animation: page-in 0.3s var(--ease) both; }
+
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
