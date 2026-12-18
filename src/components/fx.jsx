@@ -1,6 +1,6 @@
 // One React Bits background per page, all tuned to the rebrand palette:
 // ink #0B0B0C · ember #3D7BFF · amber #6CC4FF · cream #DCEBFF.
-import GradientWaves from '../rb/GradientWaves/GradientWaves.jsx';
+import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 import ParticleRays from '../rb/ParticleRays/ParticleRays.jsx';
 import Threads from '../rb/Threads/Threads.jsx';
 import GradientBlinds from '../rb/GradientBlinds/GradientBlinds.jsx';
@@ -22,19 +22,16 @@ const CREAM = '#DCEBFF';
 
 export const FX = {
   home: () => (
-    <GradientWaves
-      horizonColor="#040F2E"
-      waveColor={EMBER}
-      crestColor={CREAM}
-      backgroundColor="#0B0B0C"
-      speed={0.32}
-      amplitude={2.4}
-      swell={34}
-      lightAngle={115}
-      sheen={0.25}
-      brightness={0.9}
-      grain={0.22}
-      parallaxStrength={0.4}
+    <MagicRings
+      color={EMBER}
+      colorTwo={AMBER}
+      motion="pulse"
+      ringCount={6}
+      speed={1}
+      lineThickness={2}
+      glow={1}
+      hoverScale={1.2}
+      clickBurst
     />
   ),
   about: () => (
