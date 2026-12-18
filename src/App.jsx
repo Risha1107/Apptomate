@@ -1,14 +1,9 @@
-import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Component, Suspense, lazy, useEffect, useRef } from 'react';
 import { RouterProvider } from './lib/router.jsx';
 import { useRoute } from './lib/route.js';
 import { C, titleFor } from './lib/content.js';
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
-import { BrandMark } from './components/Brand.jsx';
-import ClickSpark from './rb/ClickSpark/ClickSpark.jsx';
 // Pages load as separate chunks; all of them are fetched in the background once the first page is up.
 function lazyPage(load, name = 'default') {
   let promise;
@@ -53,17 +48,6 @@ class PageErrorBoundary extends Component {
   }
 }
 
-// Mounted after the page's content, so ScrollTrigger measures the real layout.
-function PageReady() {
-  useEffect(() => {
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
-    return () => window.clearTimeout(id);
-  }, []);
-  return null;
-}
-
-gsap.registerPlugin(ScrollTrigger);
-
 function Page() {
   const { path } = useRoute();
   const first = useRef(true);
@@ -97,26 +81,9 @@ function Page() {
       <PageErrorBoundary>
         <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
           {page}
-          <PageReady />
         </Suspense>
       </PageErrorBoundary>
     </main>
-  );
-}
-
-function Preloader() {
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    const id = window.setTimeout(() => setDone(true), 750);
-    return () => window.clearTimeout(id);
-  }, []);
-  return (
-    <div className={`preloader ${done ? 'is-done' : ''}`} aria-hidden="true">
-      <div className="preloader-inner">
-        <BrandMark />
-        <div className="preloader-bar"><i /></div>
-      </div>
-    </div>
   );
 }
 
@@ -128,30 +95,12 @@ export default function App() {
     return () => cancel(id);
   }, []);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
-    window.__lenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = t => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      window.__lenis = undefined;
-    };
-  }, []);
-
   return (
     <RouterProvider titleFor={titleFor}>
       <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-      <ClickSpark sparkColor="#F2C230" sparkSize={11} sparkRadius={22} sparkCount={9} duration={480} style={{ minHeight: '100vh' }}>
-        <Header />
-        <Page />
-        <Footer />
-      </ClickSpark>
-      <Preloader />
+      <Header />
+      <Page />
+      <Footer />
     </RouterProvider>
   );
 }

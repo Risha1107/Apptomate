@@ -3,11 +3,6 @@ import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Eyebrow, Heading, Icon, Photo, SectionHead } from '../components/ui.jsx';
 import { GlowGrid } from '../components/RbSections.jsx';
-import { useRoute } from '../lib/route.js';
-import ProfileCard from '../rb/ProfileCard/ProfileCard.jsx';
-import CountUp from '../rb/CountUp/CountUp.jsx';
-import BlurText from '../rb/BlurText/BlurText.jsx';
-import DecryptedText from '../rb/DecryptedText/DecryptedText.jsx';
 import { CtaBlock } from './Home.jsx';
 
 // Placeholder portraits (Unsplash) until the client sends real headshots.
@@ -17,25 +12,14 @@ const face = (i, w, h) => `https://images.unsplash.com/${FACES[i % FACES.length]
 const TEAM_PHOTO =
   'https://images.unsplash.com/photo-1770777843445-2a1621b1201d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB0ZWFtd29yayUyMGNvbGxhYm9yYXRpb258ZW58MXx8fHwxNzczMTIyOTU4fDA&ixlib=rb-4.1.0&q=80&w=1080';
 
-// "2009" counts up from 1990; "6 Continents" and "140+" count from zero; "Diversified" decrypts.
+// Values are shown as written: "2009", "6 Continents", "140+", "Diversified".
 function StatValue({ value }) {
-  if (/^\d{4}$/.test(value)) return <CountUp from={1990} to={Number(value)} duration={2.2} separator="" />;
-  const m = value.match(/^(\d+)(\+?)\s*(.*)$/);
-  if (m) {
-    return (
-      <>
-        <CountUp to={Number(m[1])} duration={2} />
-        {m[2]}
-        {m[3] && <small>{m[3]}</small>}
-      </>
-    );
-  }
-  return <DecryptedText text={value} animateOn="view" sequential speed={45} revealDirection="start" />;
+  const m = String(value).match(/^(\d+\+?)\s+(.*)$/);
+  return m ? <>{m[1]}<small>{m[2]}</small></> : value;
 }
 
 export default function About() {
   const A = C.about;
-  const { go } = useRoute();
   return (
     <>
       <Hero
@@ -73,7 +57,7 @@ export default function About() {
               <li key={s.label} className="statband-item">
                 <span className="statband-top">
                   <Icon name={s.icon} className="ph statband-icon" />
-                  <span className="stat-label mono">{s.label}</span>
+                  <span className="stat-label">{s.label}</span>
                 </span>
                 <span className={`stat-value ${/^\d/.test(String(s.value)) ? '' : 'stat-value--word'}`}><StatValue value={s.value} /></span>
                 <span className="small">{s.description}</span>
@@ -91,16 +75,9 @@ export default function About() {
             </div>
             <blockquote className="manifesto-quote">
               <span className="manifesto-mark" aria-hidden="true">“</span>
-              <BlurText
-                text="We redefine organizational user experience and make our clients reimagine their future with uplifting of their business values from unexpected to expected."
-                animateBy="words"
-                direction="bottom"
-                delay={45}
-                stepDuration={0.4}
-                blur={8}
-                distance={18}
-                className="manifesto-text"
-              />
+              <p className="manifesto-text">
+                We redefine organizational user experience and make our clients reimagine their future with uplifting of their business values from unexpected to expected.
+              </p>
             </blockquote>
           </div>
           <div className="mv mt-l">
@@ -131,22 +108,13 @@ export default function About() {
           <ul className="team">
             {A.team.map((m, i) => (
               <li key={m.name}>
-                <ProfileCard
-                  avatarUrl={face(i, 680, 850)}
-                  miniAvatarUrl={face(i, 96, 96)}
-                  name={m.name}
-                  title={m.role}
-                  handle=""
-                  status="Apptomate"
-                  statusColor="#F2C230"
-                  contactText="Contact"
-                  onContactClick={() => go('/contact')}
-                  theme="dark"
-                  radius={18}
-                  holo={0.6}
-                  glare={0.45}
-                  tiltStrength={10}
-                />
+                <figure className="person">
+                  <img src={face(i, 680, 850)} alt="" loading="lazy" />
+                  <figcaption>
+                    <b>{m.name}</b>
+                    <span>{m.role}</span>
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>
