@@ -1,8 +1,14 @@
 name: Deploy to GitHub Pages
 
+# Publishes all three Apptomate design variants to one Pages site:
+#   /          -> main               (original orange)
+#   /blue/     -> apptomate-blue     (blue + MagicRings)
+#   /minimal/  -> apptomate-minimal  (minimal + signal yellow accent)
+# A push to any of the three branches rebuilds and republishes all of them.
+
 on:
   push:
-    branches: [main]
+    branches: [main, apptomate-blue, apptomate-minimal]
   workflow_dispatch:
 
 permissions:
@@ -18,16 +24,39 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+
+      - name: Build orange (main)
+        uses: actions/checkout@v4
+        with: { ref: main, path: src-orange }
+      - run: npm ci && npm run build
+        working-directory: src-orange
+
+      - name: Build blue
+        uses: actions/checkout@v4
+        with: { ref: apptomate-blue, path: src-blue }
+      - run: npm ci && npm run build
+        working-directory: src-blue
+
+      - name: Build minimal
+        uses: actions/checkout@v4
+        with: { ref: apptomate-minimal, path: src-minimal }
+      - run: npm ci && npm run build
+        working-directory: src-minimal
+
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp -R src-orange/dist/. site/
+          mkdir -p site/blue site/minimal
+          cp -R src-blue/dist/. site/blue/
+          cp -R src-minimal/dist/. site/minimal/
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
