@@ -1589,3 +1589,17 @@ a.cline-in:hover .cline-go { color: var(--on-accent); }
 .scene-after .btn { --b-bg: #fff; --b-fg: var(--ember-ink); }
 .scene-after .btn:hover { color: #fff; }
 .tl-node, .dark .tl-node, .dark-2 .tl-node, .light .tl-node, .light-2 .tl-node { background: #fff; }
+
+/* Home capability rail: light panels, effect drawn as blue line work, ink type */
+.cap-panel { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-light), 0 22px 44px -34px rgba(30,60,140,.35); }
+.cap-fx { filter: invert(1) hue-rotate(180deg) saturate(1.7) contrast(1.12); opacity: .55; }
+.cap-panel:not(.is-open):hover .cap-fx { opacity: .8; filter: invert(1) hue-rotate(180deg) saturate(1.7) contrast(1.12); }
+.cap-panel.is-open .cap-fx { opacity: 1; filter: invert(1) hue-rotate(180deg) saturate(1.7) contrast(1.12); }
+.cap-shade::before { background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.15) 45%, rgba(255,255,255,.92) 100%); }
+.cap-shade::after { background: linear-gradient(95deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.7) 42%, rgba(255,255,255,.1) 100%), linear-gradient(0deg, rgba(255,255,255,.6), transparent 45%); }
+.cap-num, .cap-top .mono { color: var(--on-light-2); }
+.cap-plus { border-color: rgba(11,11,12,.18); }
+.cap-tab-icon { color: var(--ember); background: #fff; border-color: rgba(11,11,12,.1); }
+.cap-glass-icon { color: var(--ember); background: rgba(255,255,255,.8); border-color: rgba(11,11,12,.1); }
+.cap-desc { color: var(--on-light-2); }
+.cap-chips li { color: var(--ink); background: rgba(255,255,255,.75); border-color: rgba(11,11,12,.12); }
