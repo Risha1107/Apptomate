@@ -28,7 +28,7 @@ function BentoArt({ name }) {
   );
 }
 
-export function BentoSection({ list, theme }) {
+export function BentoSection({ list }) {
   const items = list.map((it, i) => {
     const [colSpan, rowSpan] = list.length === 6 ? SPANS_6[i] : [1, 1];
     return {
@@ -44,7 +44,7 @@ export function BentoSection({ list, theme }) {
     <div className="bento-wrap">
       <MagicBento
         items={items}
-        theme={theme === 'light' ? 'light' : 'dark'}
+        theme="light"
         columns={4}
         rowHeight={220}
         gap={14}
@@ -60,7 +60,7 @@ export function BentoSection({ list, theme }) {
 }
 
 /* ---------- card swap + synced list ---------- */
-export function SwapSection({ list, theme }) {
+export function SwapSection({ list }) {
   const [front, setFront] = useState(0);
   const [auto, setAuto] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const deck = useRef(null);
@@ -100,7 +100,7 @@ export function SwapSection({ list, theme }) {
       <div className="swap-stage" aria-hidden="true">
         <CardSwap
           ref={deck}
-          theme={theme === 'light' ? 'light' : 'dark'}
+          theme="light"
           width={470}
           height={340}
           cardDistance={46}

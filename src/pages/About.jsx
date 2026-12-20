@@ -141,7 +141,7 @@ export default function About() {
                   statusColor="#3D7BFF"
                   contactText="Contact"
                   onContactClick={() => go('/contact')}
-                  theme="dark"
+                  theme="light"
                   radius={18}
                   holo={0.6}
                   glare={0.45}

@@ -160,8 +160,8 @@ export function Header() {
           position="right"
           colors={['#1A1A1D', '#3D7BFF']}
           accentColor="#3D7BFF"
-          menuButtonColor="#F3F1EC"
-          openMenuButtonColor="#F3F1EC"
+          menuButtonColor="#0B0B0C"
+          openMenuButtonColor="#0B0B0C"
           changeMenuColorOnOpen={false}
           logoUrl={brandMarkUrl}
           displaySocials={false}

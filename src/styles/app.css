@@ -85,8 +85,8 @@ ul, ol { padding: 0; list-style: none; }
 .sec--tight { padding-block: clamp(72px, 8vw, 120px); }
 .dark { background: var(--ink); color: var(--on-dark); --ember-text: var(--ember); --fg: var(--on-dark); --fg-2: var(--on-dark-2); --fg-3: var(--on-dark-3); --line: var(--line-dark); --surface: var(--ink-3); --surface-2: var(--ink-4); }
 .dark-2 { background: var(--ink-2); color: var(--on-dark); --ember-text: var(--ember); --fg: var(--on-dark); --fg-2: var(--on-dark-2); --fg-3: var(--on-dark-3); --line: var(--line-dark); --surface: var(--ink-3); --surface-2: var(--ink-4); }
-.light { background: var(--paper); color: var(--on-light); --ember-text: var(--ember-ink); --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface: #fbfaf7; --surface-2: var(--paper-2); }
-.light-2 { background: var(--paper-2); color: var(--on-light); --ember-text: var(--ember-ink); --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface: #f8f6f1; --surface-2: var(--paper); }
+.light { background: var(--paper); color: var(--on-light); --ember-text: var(--ember-ink); --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface: #f9fbfe; --surface-2: var(--paper-2); }
+.light-2 { background: var(--paper-2); color: var(--on-light); --ember-text: var(--ember-ink); --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface: #f6f8fc; --surface-2: var(--paper); }
 .ember-bg { background: var(--ember); color: var(--ink); --fg: var(--ink); --fg-2: rgba(11,11,12,.72); --fg-3: rgba(11,11,12,.5); --line: rgba(11,11,12,.18); --surface: rgba(255,255,255,.14); }
 .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 
@@ -329,7 +329,7 @@ svg.ph { stroke-width: 0 !important; flex: none; }
   --card-grain: .07; --tile-bg: #232327; --tile-ring: rgba(61,123,255,.28);
 }
 .light, .light-2 {
-  --card-1: #FFFFFF; --card-2: #FAF8F4;
+  --card-1: #FFFFFF; --card-2: #f8fafd;
   --card-ring: rgba(11,11,12,.075); --card-hi: rgba(11,11,12,.03);
   --card-shadow: 0 1px 2px rgba(11,11,12,.05), 0 22px 44px -30px rgba(11,11,12,.22);
   --card-shadow-h: 0 1px 2px rgba(11,11,12,.05), 0 44px 70px -36px rgba(11,11,12,.34);
@@ -424,7 +424,7 @@ a:hover .photo img, .photo:hover img { transform: scale(1.03); }
 .stack-card.t-ink { background: var(--ink); color: var(--on-dark); --ember-text: var(--ember); --tile-bg: #232327; --tile-ring: rgba(61,123,255,.28); --fg-2: var(--on-dark-2); --line: var(--line-dark); --surface-2: var(--ink-4); }
 .stack-card.t-ember { background: var(--ember); color: var(--ink); --fg-2: rgba(11,11,12,.72); --line: rgba(11,11,12,.18); --surface-2: rgba(255,255,255,.2); }
 .stack-card.t-ember .icon-tile { color: var(--ink); }
-.stack-card.t-paper { background: #fbfaf7; color: var(--ink); --fg-2: var(--on-light-2); --line: var(--line-light); --surface-2: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line-light); }
+.stack-card.t-paper { background: #f9fbfe; color: var(--ink); --fg-2: var(--on-light-2); --line: var(--line-light); --surface-2: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line-light); }
 .stack-card.t-cream { background: var(--cream); color: var(--ink); --fg-2: rgba(11,11,12,.7); --line: rgba(11,11,12,.14); --surface-2: rgba(255,255,255,.5); }
 .scroll-stack.scroll-stack--window { overflow: visible; }
 
@@ -1304,7 +1304,7 @@ input::placeholder, textarea::placeholder { color: var(--fg-3); opacity: 1; }
 .pixset .pixset-card:nth-child(even) { margin-top: 56px; }
 .pixset.is-in .pixset-card { opacity: 1; transform: none; }
 .pixset .pixel-card { --pixel-card-surface: linear-gradient(180deg, #19191C 0%, #111113 100%); }
-.pixset .pixel-card[data-theme='light'] { --pixel-card-surface: linear-gradient(180deg, #FFFFFF 0%, #F8F6F1 100%); --pixel-card-edge: rgba(11,11,12,.09); }
+.pixset .pixel-card[data-theme='light'] { --pixel-card-surface: linear-gradient(180deg, #FFFFFF 0%, #f6f8fc 100%); --pixel-card-edge: rgba(11,11,12,.09); }
 .pixset-body { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 2.4vw, 34px); color: var(--fg); pointer-events: none; }
 .pixset-body .chip { pointer-events: auto; }
 .pixset-top { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -1446,3 +1446,146 @@ input::placeholder, textarea::placeholder { color: var(--fg-3); opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .glowgrid-cell, .pixset .pixset-card, .solgrid-card { opacity: 1; transform: none; transition: none; }
 }
+
+/* =====================================================================
+   Apptomate · Blue minimal
+   The full React Bits build of the original, re-themed white with one
+   signal-blue accent. Every "dark" surface renders light; WebGL
+   backgrounds are drawn as ink-on-paper (see .hero-fx below).
+   ===================================================================== */
+:root {
+  --ember: #2a62f0;           /* signal blue: white text 5.1:1 */
+  --ember-2: #4f7ff5;
+  --amber: #5aa0ff;
+  --cream: #e3ecff;
+  --ember-ink: #1d4bc4;
+  --on-accent: #ffffff;
+  --bg: #ffffff;
+
+  /* former dark surfaces become paper */
+  --ink-2: #f6f8fb;
+  --ink-3: #eef2f7;
+  --ink-4: #e4e9f1;
+  --paper: #f4f6fa;
+  --paper-2: #eaeef5;
+  --paper-3: #dde3ec;
+
+  /* "on dark" now means "on paper" */
+  --on-dark: #0b0b0c;
+  --on-dark-2: rgba(11, 11, 12, 0.72);
+  --on-dark-3: rgba(11, 11, 12, 0.56);
+  --line-dark: rgba(11, 11, 12, 0.1);
+}
+body { background: var(--bg); color: var(--ink); }
+::selection { color: var(--on-accent); }
+.skip-link { color: var(--on-accent); }
+.page-loading { background: var(--bg); }
+
+/* section tones: white, cool tint, and two paper steps */
+.dark { background: var(--bg); color: var(--ink); --ember-text: var(--ember-ink); --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface: #fff; --surface-2: var(--paper); }
+.dark-2 { background: var(--ink-2); color: var(--ink); --ember-text: var(--ember-ink); --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface: #fff; --surface-2: var(--paper); }
+.light { background: var(--paper); --surface: #fff; }
+.light-2 { background: var(--paper-2); --surface: #fff; }
+.ember-bg { color: var(--on-accent); --fg: #fff; --fg-2: rgba(255,255,255,.82); --fg-3: rgba(255,255,255,.66); --line: rgba(255,255,255,.24); }
+.ember-bg .eyebrow::before { background: #fff; }
+:root, .dark, .dark-2, .light, .light-2 {
+  --card-1: #FFFFFF; --card-2: #F8FAFD;
+  --card-ring: rgba(11,11,12,.08); --card-hi: rgba(11,11,12,.03);
+  --card-shadow: 0 1px 2px rgba(11,11,12,.05), 0 22px 44px -30px rgba(11,11,12,.22);
+  --card-shadow-h: 0 1px 2px rgba(11,11,12,.05), 0 44px 70px -36px rgba(30,60,140,.32);
+  --card-grain: 0; --tile-bg: #EDF2FE; --tile-ring: rgba(42,98,240,.2);
+}
+
+/* text on blue fills is white */
+.btn { --b-fg: var(--on-accent); }
+.btn:hover { color: #fff; box-shadow: 0 14px 30px -14px rgba(42, 98, 240, 0.55); }
+.btn:hover .btn-ico { color: #fff; }
+.btn--ghost:hover { color: #fff; }
+.light .btn--ghost:hover, .light-2 .btn--ghost:hover { color: #fff; }
+.card:hover .icon-tile, .mega-link:hover .icon-tile, .socials a:hover, .crumbs .chip--accent,
+.form-done .icon-tile, .process li:last-child, .tl-step.is-lit .tl-node, .cap-panel:not(.is-open):hover .cap-plus,
+a.cline-in:hover .cline-go { color: var(--on-accent); }
+.bento-art-core, .bento-wrap .bento-art-core svg.ph, .is-wide .glow-icon, .layer-icon, .solgrid-icon { color: #fff; }
+
+/* header and menus */
+.site-header.is-scrolled { background: rgba(255, 255, 255, 0.9); box-shadow: 0 1px 0 var(--line-light); }
+.site-header.is-open { background: #fff; }
+.nav-link:hover, .nav-item.is-open > .nav-link { background: rgba(11,11,12,.05); }
+.mega { background: #fff; box-shadow: 0 1px 0 var(--line-light), 0 40px 80px -40px rgba(20,40,90,.25); }
+.mobile-menu .staggered-menu-panel { background: #fff; }
+
+/* hero: paper ground, light scrims so the copy stays readable over the effect */
+.hero { background: var(--bg); }
+.hero-scrim { background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 22%),
+    linear-gradient(0deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.25) 40%, rgba(255,255,255,0) 62%); }
+.hero-scrim--side { background:
+    linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.62) 45%, rgba(255,255,255,.1) 100%),
+    linear-gradient(0deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 50%); }
+/* The React Bits shaders draw light on black. Inverting and turning the hue
+   half way round keeps their colour family but renders them as blue ink on white. */
+.hero-fx, .cta-block .cta-fx, .frh-frame .frh-canvas { filter: invert(1) hue-rotate(180deg) saturate(1.7) contrast(1.12); }
+.frh { background: var(--bg); }
+.crumbs .chip { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(11,11,12,.14); background: rgba(255,255,255,.7); }
+.post-tag .chip { background: rgba(255,255,255,.85); color: var(--ink); }
+
+/* loading and transitions */
+.preloader { background: var(--bg); }
+.curtain-panel--b { background: var(--ink-2); }
+
+/* dark bands become paper */
+.velocity-band { background: var(--bg); }
+.stack-card.t-ink { background: #fff; color: var(--ink); --ember-text: var(--ember-ink); --tile-bg: #EDF2FE; --fg-2: var(--on-light-2); --line: var(--line-light); }
+.stack-card.t-ember { color: #fff; --fg-2: rgba(255,255,255,.82); --line: rgba(255,255,255,.24); }
+.stack-card.t-ember .icon-tile { color: #fff; }
+.logo-tile.is-dark { background: var(--paper); }
+.takeaway { background: var(--paper); color: var(--ink); }
+.takeaway p { color: var(--ink); }
+.filter-bg { background: var(--ember); }
+.site-footer { background: var(--ink-2); --ember-text: var(--ember-ink); }
+.cap-chips li { background: rgba(11,11,12,.04); border-color: rgba(11,11,12,.12); }
+
+/* home finale: sunrise to a blue-washed day instead of nightfall */
+.scene { background: var(--bg); }
+.scene-stage { background: var(--bg); }
+.night { background: #fff; }
+.scene-key, .scene-key-glow { color: #fff; }
+.scene-key-glow { color: #cfe0ff; }
+.scene-after .lead { color: var(--on-light-2); }
+.scene.is-static .scene-stage { background: var(--ember); }
+.scene.is-static .scene-after .lead, .scene.is-static .scene-key { color: #fff; }
+.scene.is-static .scene-after .btn { --b-bg: #fff; --b-fg: var(--ember-ink); }
+
+/* hero copy and buttons read as on paper */
+.hero, .frh, .nf { --fg: var(--on-light); --fg-2: var(--on-light-2); --fg-3: var(--on-light-3); --line: var(--line-light); --surface-2: var(--paper); --ember-text: var(--ember); }
+.btn--ghost { box-shadow: inset 0 0 0 1px rgba(11,11,12,.18); }
+.btn--ghost::after { background: var(--ink); }
+
+/* Insights framed hero and 404 */
+.frh { background: var(--bg); }
+.frh-frame { background: #f4f7fd; box-shadow: inset 0 0 0 1px var(--line-light); }
+.frh-shade { background:
+    linear-gradient(to bottom, rgba(255,255,255,.5), rgba(255,255,255,0) 24%),
+    linear-gradient(to top, rgba(255,255,255,.78), rgba(255,255,255,0) 52%),
+    linear-gradient(to right, rgba(255,255,255,.55), rgba(255,255,255,0) 58%); }
+.frh-notch a { text-shadow: none; }
+.nf { background: var(--bg); }
+.btn--ghost { --b-fg: var(--fg, var(--ink)); }
+.btn--ink { --b-fg: #fff; }
+
+/* photo panels keep white type over their shaded images */
+.cpanel { color: #fff; }
+.cpanel-sum { color: rgba(255,255,255,.86); }
+.cpanel .card-cta { color: #fff; }
+.card-media-tag { color: #fff; }
+/* outlined words in the velocity band */
+.velocity-band .scroller span:nth-child(even) { -webkit-text-stroke: 1px rgba(11,11,12,.3); }
+/* white-artwork client logos sit on an ink-free tile, drawn black */
+.logo-tile.is-dark { background: #fff; box-shadow: inset 0 0 0 1px var(--line-light); }
+.logo-tile.is-dark img { filter: brightness(0); opacity: .82; }
+/* finale: the sun rises into a full blue field and the ask lands on it */
+.night { background: var(--ember); }
+.scene-after .lead { color: rgba(255,255,255,.86); }
+.scene-after .btn { --b-bg: #fff; --b-fg: var(--ember-ink); }
+.scene-after .btn:hover { color: #fff; }
+.tl-node, .dark .tl-node, .dark-2 .tl-node, .light .tl-node, .light-2 .tl-node { background: #fff; }

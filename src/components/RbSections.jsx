@@ -19,7 +19,8 @@ import { Icon } from './ui.jsx';
  *   TechLoop       – Logo Loop of brand marks
  */
 const pad = n => String(n).padStart(2, '0');
-const isLight = theme => String(theme || '').startsWith('light');
+// Blue minimal: every section renders in its light treatment.
+const isLight = () => true;
 const EMBER = '#3D7BFF';
 
 function useInView(ref) {
@@ -60,7 +61,7 @@ export function GlowGrid({ list, theme }) {
         <div key={it.title} className={`glowgrid-cell ${spans[i] === 2 ? 'is-wide' : ''}`} style={{ '--span': spans[i], '--i': i }}>
           <BorderGlow
             className="glowgrid-card"
-            backgroundColor={light ? '#FBFAF7' : '#141416'}
+            backgroundColor={light ? '#F9FBFE' : '#141416'}
             glowColor="18 100 62"
             colors={[EMBER, '#6CC4FF', '#4F9BFF']}
             borderRadius={22}
@@ -234,9 +235,9 @@ const STEP_LIGHT = {
   '--stepper-track': 'rgba(11,11,12,.09)', '--stepper-ink': '#0B0B0C', '--stepper-muted': 'rgba(11,11,12,.66)',
 };
 const STEP_DARK = {
-  '--stepper-frame': 'rgba(243,241,236,.035)', '--stepper-frame-edge': 'rgba(243,241,236,.08)',
-  '--stepper-tile': 'linear-gradient(180deg, #1D1D21 0%, #151518 100%)', '--stepper-well': 'rgba(243,241,236,.06)',
-  '--stepper-track': 'rgba(243,241,236,.1)', '--stepper-ink': '#F3F1EC', '--stepper-muted': 'rgba(243,241,236,.62)',
+  '--stepper-frame': 'rgba(11,11,12,.025)', '--stepper-frame-edge': 'rgba(11,11,12,.08)',
+  '--stepper-tile': 'linear-gradient(180deg, #FFFFFF 0%, #F6F8FB 100%)', '--stepper-well': 'rgba(11,11,12,.04)',
+  '--stepper-track': 'rgba(11,11,12,.09)', '--stepper-ink': '#0B0B0C', '--stepper-muted': 'rgba(11,11,12,.66)',
 };
 export function LayerStepper({ list, theme }) {
   const [step, setStep] = useState(1);
@@ -293,7 +294,7 @@ export function SolutionGrid({ list, theme }) {
           borderGlow={0.9}
           style={{
             '--i': i,
-            '--spotlight-card-surface': light ? '#FBFAF7' : '#18181B',
+            '--spotlight-card-surface': light ? '#F9FBFE' : '#18181B',
             '--spotlight-card-border': light ? 'rgba(11,11,12,.1)' : 'rgba(243,241,236,.09)',
           }}
         >

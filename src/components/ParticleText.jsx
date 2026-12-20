@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
  * `host` receives pointer input and holds the canvas; `stage` is the box the word fills.
  */
 const FONT = '"Archivo Variable", Archivo, system-ui, sans-serif';
-const GROUPS = ['rgba(243,241,236,0.30)', 'rgba(243,241,236,0.88)', '#3D7BFF', 'rgba(108,196,255,0.95)'];
+const GROUPS = ['rgba(11,11,12,0.22)', 'rgba(11,11,12,0.82)', '#2A62F0', 'rgba(90,150,255,0.95)'];
 
 export default function ParticleText({ text = '404', host, stage }) {
   const ref = useRef(null);
