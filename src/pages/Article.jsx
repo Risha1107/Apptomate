@@ -3,7 +3,6 @@ import { ArrowLeft } from 'lucide-react';
 import { C, img } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Eyebrow, Icon, SectionHead } from '../components/ui.jsx';
-import GradualBlur from '../rb/GradualBlur/GradualBlur.jsx';
 import { PostCard } from './Listings.jsx';
 import { CtaBlock } from './Home.jsx';
 
@@ -18,8 +17,8 @@ export default function Article({ kind, slug }) {
   const K = KIND[kind];
   const list = K.list();
   const p = list.find(x => x.slug === slug);
-  const bar = useRef(null);
   const [on, setOn] = useState('');
+  const bar = useRef(null);
 
   useEffect(() => {
     if (!p) return undefined;
@@ -55,22 +54,21 @@ export default function Article({ kind, slug }) {
     e.preventDefault();
     const el = document.getElementById(e.currentTarget.dataset.target);
     if (!el) return;
-    window.__lenis ? window.__lenis.scrollTo(el, { offset: -100 }) : el.scrollIntoView({ behavior: 'smooth' });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
     <>
-      <div className="progress" ref={bar} aria-hidden="true" />
+      <div className="read-progress" ref={bar} aria-hidden="true" />
       <Hero
         photo={{ src: img(p.image, 2200), alt: p.title }}
         sideScrim
         title={p.title}
         intro={p.summary}
         foot={false}
-        overlay={<GradualBlur target="parent" position="bottom" height="9rem" strength={2} layers={7} curve="bezier" exponential zIndex={0} />}
         before={
           <>
-            <a className="link back-link" href={`#/${kind}`} style={{ gridColumn: '1 / -1', justifySelf: 'start' }}>
+            <a className="link back-link" href={`#/${kind}`}>
               <ArrowLeft size={16} aria-hidden="true" /> Back to {K.back}
             </a>
             <div className="crumbs">

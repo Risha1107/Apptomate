@@ -1,10 +1,8 @@
-import { useRef } from 'react';
 import { FaFacebookF, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { C } from '../lib/content.js';
 import { useRoute } from '../lib/route.js';
 import { Brand } from './Brand.jsx';
 import { Btn, Icon } from './ui.jsx';
-import VariableProximity from '../rb/VariableProximity/VariableProximity.jsx';
 
 const SOCIAL_ICON = { LinkedIn: FaLinkedinIn, 'X (Twitter)': FaXTwitter, Facebook: FaFacebookF };
 
@@ -17,7 +15,6 @@ const ownsCta = path => {
 };
 
 export function Footer() {
-  const wordRef = useRef(null);
   const { path } = useRoute();
   const f = C.footer;
   return (
@@ -71,18 +68,6 @@ export function Footer() {
               <li><a href="#/industries">View All Industries →</a></li>
             </ul>
           </div>
-        </div>
-
-        <div className="foot-word" ref={wordRef} aria-hidden="true">
-          <VariableProximity
-            label="apptomate"
-            className="variable-proximity"
-            fromFontVariationSettings="'wght' 380, 'wdth' 80"
-            toFontVariationSettings="'wght' 900, 'wdth' 125"
-            containerRef={wordRef}
-            radius={220}
-            falloff="gaussian"
-          />
         </div>
 
         <div className="foot-bottom">

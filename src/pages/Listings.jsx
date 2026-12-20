@@ -2,7 +2,6 @@ import { C, img } from '../lib/content.js';
 import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Card, CardCta, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
-import StarBorder from '../rb/StarBorder/StarBorder.jsx';
 import { CtaBlock } from './Home.jsx';
 
 export function PostCard({ p, base, cta = 'Read More', tags = 3, showCategory }) {
@@ -33,9 +32,7 @@ function Featured({ p, base, badge, cta, tags }) {
         <img src={img(p.image, 1600)} alt={p.title} loading="lazy" />
       </a>
       <div className="featured-text">
-        <StarBorder as="span" className="featured-badge" color="#3D7BFF" trailColor="#6CC4FF" radius={999} thickness={1} duration={5} glow={0.7} hover="none" clickPulse={false} backgroundColor="transparent" textColor="var(--fg)" borderColor="var(--line)">
-          {badge}
-        </StarBorder>
+        <span className="badge">{badge}</span>
         <p className="post-meta">
           <span>{p.date}</span>
           <span className="sep">|</span>
