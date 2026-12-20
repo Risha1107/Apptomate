@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { C, clientLogo, img } from '../lib/content.js';
-import { AutoToggle, Btn, CardCta, Icon, Photo, SectionHead } from '../components/ui.jsx';
-import { Progression } from '../components/SectionLayouts.jsx';
+import { FX } from '../components/fx.jsx';
+import { Btn, CardCta, Heading, IconTile, Photo, SectionHead } from '../components/ui.jsx';
+import { pad2 } from '../lib/format.js';
+import ScrollStack, { ScrollStackItem } from '../rb/ScrollStack/ScrollStack.jsx';
+import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
+import ScrollVelocity from '../rb/ScrollVelocity/ScrollVelocity.jsx';
+import Noise from '../rb/Noise/Noise.jsx';
+import CapabilityRail from '../components/CapabilityRail.jsx';
+import SunriseScene from '../components/SunriseScene.jsx';
 
 const H = C.home;
 const CONSULTANT =
@@ -12,24 +19,45 @@ const SERVICE_PATH = {
   Cloud: '/services/cloud',
   Engineering: '/services/engineering',
 };
-const industryOf = link => C.caseStudies.find(c => link.endsWith('/' + c.slug))?.industry;
+const STACK_THEME = ['t-ink', 't-ember', 't-paper', 't-cream'];
+
+function Ticker() {
+  const [on, setOn] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? -1 : 0));
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = window.setInterval(() => setOn(i => {
+      if (i >= H.ticker.length - 1) { window.clearInterval(id); return -1; }
+      return i + 1;
+    }), 900);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <p className="ticker" aria-label={H.ticker.join(' · ')}>
+      {H.ticker.map((t, i) => (
+        <span key={t} style={{ display: 'contents' }}>
+          {i > 0 && <i aria-hidden="true">·</i>}
+          <b className={i === on ? 'is-on' : ''}>{t}</b>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 export default function Home() {
+  const half = Math.ceil(H.clients.length / 2);
+  const toLogo = c => ({ node: <LogoTile c={c} />, title: c.name, ariaLabel: c.name });
   return (
     <>
-      <section className="hero hero--home" aria-label="Award-Winning Digital Services for Modern Enterprises">
+      <section className="hero" aria-label="Award-Winning Digital Services for Modern Enterprises">
+        <div className="hero-fx">{FX.home()}</div>
+        <div className="hero-scrim" />
         <div className="wrap">
           <div className="hero-body">
-            <p className="hero-services" aria-label={H.ticker.join(', ')}>
-              {H.ticker.map((t, i) => (
-                <span key={t}>
-                  {t.toLowerCase().replace(/(^|\s)\S/g, s => s.toUpperCase()).replace('Ai', 'AI').replace('Devops', 'DevOps')}
-                  {i < H.ticker.length - 1 && <i aria-hidden="true">·</i>}
-                </span>
-              ))}
-            </p>
-            <h1 className="h-display hero-title">Award-Winning Digital Services for Modern Enterprises</h1>
-            <div className="hero-side">
+            <Ticker />
+            <div className="hero-title" style={{ gridColumn: '1 / span 12' }}>
+              <Heading text="Award-Winning Digital Services for Modern Enterprises" tag="h1" className="h-display" trigger="load" delay={60} />
+            </div>
+            <div className="hero-side" data-enter>
               <p className="lead">
                 Digital Engineering, AI, Cloud &amp; Modern Engineering services delivered by our expert onshore team to accelerate your digital transformation.
               </p>
@@ -38,47 +66,38 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
-        <div className="wrap">
-          <LogoMarquee clients={H.clients} />
-        </div>
-      </section>
-
-      {/* What we do */}
-      <section className="sec">
-        <div className="wrap">
-          <SectionHead eyebrow="What We Do" title="Our Capabilities" intro="Comprehensive technology solutions designed to transform your business and drive sustainable growth." />
-          <div className="grid grid--4">
-            {H.capabilities.map(c => (
-              <a key={c.title} href={'#' + SERVICE_PATH[c.title]} className="card cap-card">
-                <Icon name={c.icon} />
-                <h3 className="h3">{c.title}</h3>
-                <p className="small">{c.description}</p>
-                <ul className="tick-list">
-                  {c.items.map(it => <li key={it}>{it}</li>)}
-                </ul>
-                <CardCta>Learn More</CardCta>
-              </a>
-            ))}
+          <div className="hero-foot">
+            <span className="mono">Apptomate</span>
+            <span className="scroll-cue mono"><i /></span>
           </div>
         </div>
       </section>
 
-      {/* Business impact */}
-      <section className="sec sec--tint">
+      {/* What we do */}
+      <section className="sec light cap-sec">
         <div className="wrap">
+          <SectionHead eyebrow="What We Do" title="Our Capabilities" intro="Comprehensive technology solutions designed to transform your business and drive sustainable growth." />
+          <CapabilityRail items={H.capabilities} />
+        </div>
+      </section>
+
+      {/* Business impact */}
+      <section className="sec dark">
+        <div className="noise-layer"><Noise opacity={0.06} size={1.4} fps={12} /></div>
+        <div className="wrap rel">
           <SectionHead
             eyebrow="Business Impact"
             title="Driving Real Business Outcomes"
             intro="We empower organizations to modernize their technology foundations, unlock data intelligence, and build scalable digital platforms that drive measurable business outcomes."
           />
-          <div className="split">
-            <Photo className="split-photo" src={img(CONSULTANT, 1200)} alt="" />
-            <ul className="rows">
-              {H.outcomes.map(o => (
-                <li key={o.text} className="row">
-                  <Icon name={o.icon} />
+          <div className="impact">
+            <Photo className="impact-photo" src={img(CONSULTANT, 1200)} alt="" />
+            <ul className="impact-list">
+              {H.outcomes.map((o, i) => (
+                <li key={o.text} className="impact-row">
+                  <IconTile name={o.icon} />
                   <span>{o.text}</span>
+                  <span className="mono">{pad2(i + 1)}</span>
                 </li>
               ))}
             </ul>
@@ -86,50 +105,55 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Delivery approach */}
-      <section className="sec">
+      <div className="velocity-band" aria-hidden="true">
+        <ScrollVelocity texts={[H.outcomes.map(o => o.text).join(' — ') + ' — ']} velocity={40} numCopies={4} />
+      </div>
+
+      {/* Delivery approach — the scroll moment */}
+      <section className="sec light">
         <div className="wrap">
           <SectionHead
             eyebrow="Modern Engineering Approach"
             title="Our Delivery Approach"
             intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
           />
-          <Progression list={H.approach} />
+          <ScrollStack useWindowScroll smoothScroll={false} itemDistance={72} itemStackDistance={24} stackPosition="14%" baseScale={0.9} itemScale={0.03} dimAmount={0.18}>
+            {H.approach.map((s, i) => (
+              <ScrollStackItem key={s.title} itemClassName={`stack-card ${STACK_THEME[i]}`}>
+                <IconTile name={s.icon} />
+                <span className="stack-num" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="h2">{s.title}</h3>
+                  <p className="body">{s.description}</p>
+                </div>
+              </ScrollStackItem>
+            ))}
+          </ScrollStack>
         </div>
       </section>
 
       {/* Clients */}
-      <section className="sec sec--tint">
+      <section className="sec light-2">
         <div className="wrap">
-          <SectionHead eyebrow="Our Clients" title="Trusted by Innovative Organizations" intro="We partner with forward-thinking companies across industries to deliver transformative digital solutions." />
-          <ul className="logo-grid" aria-label="Client logos">
-            {H.clients.map(c => <LogoTile key={c.name} c={c} />)}
-          </ul>
+          <SectionHead variant="center" eyebrow="Our Clients" title="Trusted by Innovative Organizations" intro="We partner with forward-thinking companies across industries to deliver transformative digital solutions." />
+        </div>
+        <div className="logo-rows">
+          <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={108} gap={14} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
+          <LogoLoop logos={H.clients.slice(half).map(toLogo)} speed={60} direction="right" logoHeight={108} gap={14} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="More client logos" />
         </div>
       </section>
 
       {/* Case studies */}
-      <section className="sec">
+      <section className="sec dark">
         <div className="wrap">
           <SectionHead eyebrow="Case Studies" title="Real-World Impact" intro="Explore how we've helped organizations transform and achieve measurable results." />
-          <div className="grid grid--3">
-            {H.caseStudies.map(s => (
-              <a key={s.title} href={'#' + s.link} className="card card--media">
-                <div className="card-media"><img src={img(s.image, 900)} alt="" loading="lazy" /></div>
-                <div className="card-body">
-                  {industryOf(s.link) && <p className="meta">{industryOf(s.link)}</p>}
-                  <h3 className="h3">{s.title}</h3>
-                  <p className="small">{s.summary}</p>
-                  <CardCta>Read Case Study</CardCta>
-                </div>
-              </a>
-            ))}
-          </div>
+          <CasePanels list={H.caseStudies} />
         </div>
       </section>
 
-      <CtaBlock
-        title="Let's Build the Future Together"
+      <SunriseScene
+        lead="Let's Build the"
+        keyLine="Future Together"
         text="Partner with Apptomate to accelerate innovation and create powerful digital platforms for the digital economy."
         cta="Contact Us"
       />
@@ -137,40 +161,58 @@ export default function Home() {
   );
 }
 
-/** Client logos drifting right to left. Pauses on hover or with the button; still under reduced motion. */
-function LogoMarquee({ clients }) {
-  const [on, setOn] = useState(true);
+const industryOf = link => C.caseStudies.find(c => link.endsWith('/' + c.slug))?.industry;
+
+/** Case studies as expanding photo panels: the active one widens and reveals its summary. */
+function CasePanels({ list }) {
+  const [on, setOn] = useState(0);
   return (
-    <div className={`marquee ${on ? '' : 'is-paused'}`}>
-      <div className="marquee-view">
-        <ul className="marquee-track" aria-label="Client logos">
-          {clients.map(c => <LogoTile key={c.name} c={c} eager />)}
-          {clients.map(c => <LogoTile key={c.name + '-2'} c={c} hidden eager />)}
-        </ul>
-      </div>
-      <AutoToggle on={on} onChange={setOn} what="client logos" className="marquee-toggle" />
+    <div className="cpanels" style={{ '--n': list.length }}>
+      {list.map((s, i) => (
+        <a
+          key={s.title}
+          href={'#' + s.link}
+          className={`cpanel ${i === on ? 'is-on' : ''}`}
+          onPointerEnter={() => setOn(i)}
+          onFocus={() => setOn(i)}
+        >
+          <img src={img(s.image, 1200)} alt="" loading="lazy" />
+          <span className="cpanel-shade" aria-hidden="true" />
+          <span className="cpanel-num mono">{industryOf(s.link) || `${pad2(i + 1)} / ${pad2(list.length)}`}</span>
+          <span className="cpanel-body">
+            <h3 className="cpanel-title">{s.title}</h3>
+            <span className="cpanel-more">
+              <span className="cpanel-more-in">
+                <span className="cpanel-sum">{s.summary}</span>
+                <CardCta>Read Case Study</CardCta>
+              </span>
+            </span>
+          </span>
+        </a>
+      ))}
     </div>
   );
 }
 
-function LogoTile({ c, hidden, eager }) {
+function LogoTile({ c }) {
   const src = clientLogo(c.name);
   return (
-    <li className={`logo-tile ${c.dark ? 'is-dark' : ''}`} aria-hidden={hidden || undefined}>
-      {src ? <img src={src} alt={hidden ? '' : c.name} loading={eager ? 'eager' : 'lazy'} /> : <span>{c.name}</span>}
-    </li>
+    <span className={`logo-tile ${c.dark ? 'is-dark' : ''}`}>
+      {src && <img src={src} alt={c.name} />}
+    </span>
   );
 }
 
-/** Closing call to action: the one dark band on each page. */
+/** Closing call to action with the interactive React Bits DotGrid behind it. */
 export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', secondary }) {
   return (
-    <section className="cta-block">
+    <section className="cta-block dark">
+      <div className="cta-fx">{FX.cta()}</div>
       <div className="wrap cta-inner">
-        <h2 className="h1">{title}</h2>
+        <Heading text={title} className="h-display" />
         {text && <p className="lead">{text}</p>}
-        <div className="btn-row">
-          <Btn to={to} variant="invert">{cta}</Btn>
+        <div className="btn-row" style={{ justifyContent: 'center' }}>
+          <Btn to={to}>{cta}</Btn>
           {secondary}
         </div>
       </div>

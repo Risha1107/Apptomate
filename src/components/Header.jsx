@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { C } from '../lib/content.js';
 import { useRoute } from '../lib/route.js';
-import { Brand } from './Brand.jsx';
+import { Brand, brandMarkUrl } from './Brand.jsx';
 import { Btn, IconTile, TextLink } from './ui.jsx';
+import StaggeredMenu from '../rb/StaggeredMenu/StaggeredMenu.jsx';
 
 // Footer links of each mega panel, as written on the original site.
 const PANEL_LINK = {
@@ -15,8 +16,9 @@ const PANEL_LINK = {
 export function Header() {
   const { path } = useRoute();
   const [open, setOpen] = useState(null);
-  const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
   const closeT = useRef(0);
   const triggers = useRef({});
   const focusIn = useRef(false);
@@ -26,12 +28,14 @@ export function Header() {
   if (shownPath !== path) {
     setShownPath(path);
     setOpen(null);
-    setMenu(false);
   }
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      setHidden(y > 240 && y > last.current && window.innerWidth >= 1024);
+      last.current = y;
     };
     // Escape closes the mega panel and hands focus back to the button that opened it
     const onKey = e => {
@@ -69,7 +73,7 @@ export function Header() {
 
   return (
     <>
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''} ${open ? 'is-open' : ''}`}>
         <div className="wrap">
           <Brand />
           <nav className="nav-main" aria-label="Main">
@@ -150,36 +154,27 @@ export function Header() {
       <div className={`mega-scrim ${open ? 'is-open' : ''}`} onClick={() => setOpen(null)} />
 
       <div className="mobile-menu">
-        <button
-          type="button"
-          className="mobile-toggle"
-          aria-expanded={menu}
-          aria-controls="mobile-panel"
-          aria-label={menu ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenu(m => !m)}
-        >
-          {menu ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-        </button>
-        {menu && (
-          <nav id="mobile-panel" className="mobile-panel" aria-label="Mobile">
-            <ul>
-              {C.nav.map(n => (
-                <li key={n.label}>
-                  <a href={'#' + n.path} className={isActive(n.path) ? 'is-active' : ''}>{n.label}</a>
-                  {n.children && ['Services', 'Industries'].includes(n.label) && (
-                    <ul className="mobile-sub">
-                      {n.children.filter(c => c.path !== n.path).map(c => (
-                        <li key={c.label + c.path}><a href={'#' + c.path}>{c.label}</a></li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-              <li><a href="#/careers">Careers</a></li>
-            </ul>
-            <Btn to="/contact">Contact Us</Btn>
-          </nav>
-        )}
+        <StaggeredMenu
+          key={path}
+          isFixed
+          position="right"
+          colors={['#1A1A1D', '#3D7BFF']}
+          accentColor="#3D7BFF"
+          menuButtonColor="#0B0B0C"
+          openMenuButtonColor="#0B0B0C"
+          changeMenuColorOnOpen={false}
+          logoUrl={brandMarkUrl}
+          displaySocials={false}
+          items={[
+            ...C.nav.map(n => ({ label: n.label, link: '#' + n.path, ariaLabel: n.label })),
+            { label: 'Careers', link: '#/careers', ariaLabel: 'Careers' },
+            { label: 'Contact Us', link: '#/contact', ariaLabel: 'Contact Us' },
+          ]}
+          subLists={['Services', 'Industries'].map(label => {
+            const n = C.nav.find(x => x.label === label);
+            return { title: label, items: n.children.filter(c => c.path !== n.path).map(c => ({ label: c.label, link: '#' + c.path })) };
+          })}
+        />
       </div>
     </>
   );

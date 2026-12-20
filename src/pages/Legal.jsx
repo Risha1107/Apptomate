@@ -8,12 +8,13 @@ export default function Legal({ doc }) {
   const body = html.replace(/^.*?<h1>.*?<\/h1>\s*<p>.*?<\/p>/s, '');
   return (
     <>
-      <section className="hero hero--short">
+      <section className="hero hero--short" style={{ minHeight: '62svh' }}>
+        <div className="hero-scrim" />
         <div className="wrap">
-          <div className="hero-body">
-            <p className="label hero-label">Legal</p>
+          <div className="hero-body" data-enter>
+            <p className="eyebrow">Legal</p>
             <h1 className="h1 hero-title">{title}</h1>
-            <p className="meta">{updated}</p>
+            <p className="mono" style={{ gridColumn: '1 / -1', color: 'var(--on-dark-3)' }}>{updated}</p>
           </div>
         </div>
       </section>
