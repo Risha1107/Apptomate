@@ -23,6 +23,8 @@ export default function Home() {
   return (
     <>
       <Hero
+        bg="pixels"
+        mark={false}
         title="Award-Winning Digital Services for"
         accent="Modern Enterprises"
         intro="Digital Engineering, AI, Cloud & Modern Engineering services delivered by our expert onshore team to accelerate your digital transformation."

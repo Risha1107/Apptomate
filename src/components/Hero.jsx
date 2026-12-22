@@ -1,15 +1,31 @@
 import Particles from '../rb/Particles/Particles.jsx';
 import CursorGrid from '../rb/CursorGrid/CursorGrid.jsx';
+import PixelTrail from '../rb/PixelTrail/PixelTrail.jsx';
 
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
  * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
  * The old `fx`, `sideScrim`, `overlay` and `foot` props are accepted and ignored.
  */
-export function Hero({ bg = 'grid', photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
+export function Hero({ bg = 'grid', mark = true, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
-    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
-      {bg === 'particles' ? (
+    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
+      {bg === 'pixels' ? (
+        <>
+          <div className="vh-grid" aria-hidden="true" />
+          <div className="vh-pixels" aria-hidden="true">
+            <PixelTrail
+              gridSize={50}
+              trailSize={0.1}
+              maxAge={500}
+              interpolate={5}
+              color="#FF173D"
+              trailColor="#FF173D"
+              gooeyFilter={{ strength: 2 }}
+            />
+          </div>
+        </>
+      ) : bg === 'particles' ? (
         <>
           <div className="vh-grid" aria-hidden="true" />
           <div className="vh-particles vh-particles--soft" aria-hidden="true">
@@ -58,7 +74,7 @@ export function Hero({ bg = 'grid', photo, eyebrow, title, accent, tagline, intr
           {actions && <div className="btn-row" data-reveal="load">{actions}</div>}
           {after}
         </div>
-        <div className="vh-media" aria-hidden={photo ? undefined : 'true'}>
+        {(photo || mark) && <div className="vh-media" aria-hidden={photo ? undefined : 'true'}>
           {photo ? (
             <figure className="vh-photo photo">
               <img src={photo.src} alt={photo.alt || ''} />
@@ -67,7 +83,7 @@ export function Hero({ bg = 'grid', photo, eyebrow, title, accent, tagline, intr
           ) : (
             <OrbitMark />
           )}
-        </div>
+        </div>}
       </div>
     </section>
   );
