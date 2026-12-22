@@ -7,7 +7,7 @@ import { CareersForm } from './Forms.jsx';
 // Same steps as before, written as a short title and one line each.
 const STEPS = [
   { title: 'Apply in one step', description: 'Send your profile and resume together in a single form.' },
-  { title: 'Stored securely', description: 'Your resume is kept safe and only seen by our hiring team.' },
+  { title: 'Stored securely', description: 'Your resume is stored safely and securely with us.' },
   { title: 'We review it', description: 'Our team reads your application and looks at your experience.' },
   { title: 'We reach out', description: 'When a role matches your skills, we get in touch with you.' },
   { title: 'Interview', description: 'Talk with us about your background, then a technical discussion.' },
