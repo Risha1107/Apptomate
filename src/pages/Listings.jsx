@@ -1,6 +1,8 @@
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { C, img } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
-import { Btn, Card, CardCta, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
+import { Btn, Card, CardCta, Crumb, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
 import StarBorder from '../rb/StarBorder/StarBorder.jsx';
 import { CtaBlock } from './Home.jsx';
 
@@ -72,22 +74,70 @@ export function CaseStudiesIndex() {
   );
 }
 
+const BLOG_ALL = 'All topics';
+
+function BlogMeta({ p }) {
+  return <p className="bl-meta">{p.readTime}<span aria-hidden="true">·</span>{p.date}</p>;
+}
+
+function BlogMore() {
+  return <span className="bl-more">Read more <ArrowRight size={13} strokeWidth={2.2} aria-hidden="true" /></span>;
+}
+
+/* Blog index in a quiet editorial layout: centred title, topic filters, one wide featured
+   post and a bordered grid. No images: type, tags and a rose panel carry each post. */
 export function BlogIndex() {
-  const [first] = C.blog;
+  const topics = [BLOG_ALL, ...new Set(C.blog.map(p => p.service))];
+  const [topic, setTopic] = useState(BLOG_ALL);
+  const posts = topic === BLOG_ALL ? C.blog : C.blog.filter(p => p.service === topic);
+  const [lead, ...rest] = posts;
   return (
     <>
-      <Hero bg="tile" pattern="chevron" mark={false} eyebrow="Blog" title="Insights &" accent="Perspectives" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
-      <section className="sec light">
-        <div className="wrap">
-          <Featured p={first} base="blog" badge="Latest" cta="Read Article" />
+      <section className="sec light bl-hero">
+        <div className="vh-tile vh-tile--chevron bl-hero-tile" aria-hidden="true" />
+        <div className="wrap bl-hero-in">
+          <Crumb current="Blog" />
+          <h1 className="bl-title">Insights &amp; <mark>Perspectives</mark></h1>
+          <p className="bl-lead">Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team.</p>
         </div>
       </section>
-      <section className="sec light-2">
+      <section className="sec light bl-body">
         <div className="wrap">
-          <SectionHead eyebrow="All Articles" title="From Our Blog" />
-          <div className="listing">
-            {C.blog.map(p => <PostCard key={p.slug} p={p} base="blog" cta="Read Article" />)}
+          <div className="bl-filters" role="group" aria-label="Filter articles by topic">
+            {topics.map(t => (
+              <button key={t} type="button" className={`bl-filter ${t === topic ? 'is-on' : ''}`} aria-pressed={t === topic} onClick={() => setTopic(t)}>{t}</button>
+            ))}
           </div>
+          {lead && (
+            <a className="bl-feature" href={`#/blog/${lead.slug}`} key={lead.slug}>
+              <div className="bl-feature-panel" aria-hidden="true">
+                <span className="bl-feature-label">Latest article</span>
+                <span className="bl-feature-topic">{lead.service}</span>
+                <ul className="bl-feature-tags">{lead.tags.map(x => <li key={x}>{x}</li>)}</ul>
+              </div>
+              <div className="bl-feature-copy">
+                <BlogMeta p={lead} />
+                <h2 className="bl-feature-title">{lead.title}</h2>
+                <p className="bl-sum">{lead.summary}</p>
+              </div>
+              <BlogMore />
+            </a>
+          )}
+          {rest.length > 0 && (
+            <ul className={`bl-grid ${rest.length % 3 !== 0 && rest.length % 2 === 0 ? 'bl-grid--2' : ''}`}>
+              {rest.map((p, i) => (
+                <li key={p.slug} data-reveal style={{ '--d': `${(i % 3) * 70}ms` }}>
+                  <a className="bl-card" href={`#/blog/${p.slug}`}>
+                    <span className="bl-card-topic">{p.service}</span>
+                    <BlogMeta p={p} />
+                    <h3 className="bl-card-title">{p.title}</h3>
+                    <p className="bl-sum">{p.summary}</p>
+                    <BlogMore />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     </>
