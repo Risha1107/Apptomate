@@ -16,6 +16,7 @@ export default function Contact() {
   return (
     <>
       <Hero
+        bg="particles"
         eyebrow="Contact Us"
         title="Let's Start a Conversation"
         intro="Ready to transform your business? Get in touch with our experts to discuss your next project."

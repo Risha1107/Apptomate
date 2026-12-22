@@ -406,3 +406,12 @@ body { background: #fff; color: var(--ink); }
 
 /* hero particles (React Bits Particles), drawn in brand red and ink behind the hero */
 .vh-particles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* hero: React Bits CursorGrid behind every hero; Contact Us keeps the particle hero at reduced opacity */
+.vh-cursor-grid { position: absolute; inset: 0; z-index: -1; }
+.vh-particles--soft { opacity: .45; }
+
+/* business impact without the photo: the rows span the full width in two columns */
+.oc { display: block; }
+.oc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
+.oc-row:nth-child(2) { border-top: 1px solid var(--hair); }
+@media (max-width: 767px) { .oc-list { grid-template-columns: 1fr; } .oc-row:nth-child(2) { border-top: 0; } }

@@ -2,15 +2,13 @@ import SunriseScene from '../components/SunriseScene.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { C, clientLogo, img } from '../lib/content.js';
-import { Btn, CardCta, Heading, Icon, Photo, SectionHead } from '../components/ui.jsx';
+import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
 import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
 
 const H = C.home;
-const CONSULTANT =
-  'https://images.unsplash.com/photo-1758599543154-76ec1c4257df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBtYW4lMjB0ZWNobm9sb2d5JTIwY29uc3VsdGFudCUyMHBvcnRyYWl0fGVufDF8fHx8MTc3Mzg1MjgyNnww&ixlib=rb-4.1.0&q=80&w=1080';
 const SERVICE_PATH = {
   'Digital Engineering': '/services/digital-engineering',
   'Artificial Intelligence': '/services/artificial-intelligence',
@@ -141,13 +139,6 @@ function Outcomes({ list }) {
   }, []);
   return (
     <div className="oc" ref={root}>
-      <div className="oc-media">
-        <Photo src={img(CONSULTANT, 1200)} alt="" />
-        <div className="oc-badge" aria-hidden="true">
-          <span>{pad2(on + 1)}</span>
-          <i style={{ width: `${((on + 1) / list.length) * 100}%` }} />
-        </div>
-      </div>
       <ol className="oc-list">
         {list.map((o, i) => (
           <li key={o.text} className={`oc-row ${i === on ? 'is-on' : ''}`}>
