@@ -6,8 +6,8 @@ import { useEffect, useRef } from 'react';
  * An amber band sweeps across now and then so the settled state still breathes.
  * `host` receives pointer input and holds the canvas; `stage` is the box the word fills.
  */
-const FONT = '"Archivo Variable", Archivo, system-ui, sans-serif';
-const GROUPS = ['rgba(243,241,236,0.30)', 'rgba(243,241,236,0.88)', '#FF5B1F', 'rgba(255,181,71,0.95)'];
+const FONT = '"Geist Variable", Geist, system-ui, sans-serif';
+const GROUPS = ['rgba(248,244,244,0.30)', 'rgba(248,244,244,0.88)', '#FF173D', 'rgba(255,138,156,0.95)'];
 
 export default function ParticleText({ text = '404', host, stage }) {
   const ref = useRef(null);
@@ -119,7 +119,7 @@ export default function ParticleText({ text = '404', host, stage }) {
       for (let i = waves.length - 1; i >= 0; i--) {
         const w = waves[i], a = (now - w.t) / 700;
         if (a >= 1) { waves.splice(i, 1); continue; }
-        ctx.strokeStyle = `rgba(255,91,31,${0.55 * (1 - a)})`;
+        ctx.strokeStyle = `rgba(255,23,61,${0.55 * (1 - a)})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(w.x, w.y, 20 + a * 260, 0, 6.283);

@@ -1,3 +1,4 @@
+import { ScrollFx } from './components/ScrollFx.jsx';
 import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
@@ -146,8 +147,9 @@ export default function App() {
   return (
     <RouterProvider titleFor={titleFor}>
       <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-      <ClickSpark sparkColor="#FF5B1F" sparkSize={11} sparkRadius={22} sparkCount={9} duration={480} style={{ minHeight: '100vh' }}>
+      <ClickSpark sparkColor="#FF173D" sparkSize={11} sparkRadius={22} sparkCount={9} duration={480} style={{ minHeight: '100vh' }}>
         <Header />
+        <ScrollFx />
         <Page />
         <Footer />
       </ClickSpark>

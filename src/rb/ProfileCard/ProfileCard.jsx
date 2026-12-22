@@ -8,7 +8,7 @@ import './ProfileCard.css';
 
 const THEMES = {
   dark: {
-    '--pc-frame': 'rgba(243, 241, 236, 0.04)',
+    '--pc-frame': 'rgba(248, 244, 244, 0.04)',
     '--pc-frame-edge': 'rgba(255, 255, 255, 0.08)',
     '--pc-frame-highlight': 'rgba(255, 255, 255, 0.07)',
     '--pc-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
@@ -16,7 +16,7 @@ const THEMES = {
     '--pc-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--pc-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--pc-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
-    '--pc-ink': '#F3F1EC',
+    '--pc-ink': '#F8F4F4',
     '--pc-muted': 'rgba(244, 244, 245, 0.6)',
     '--pc-hover': 'brightness(1.12)',
     '--pc-press': 'brightness(0.8)',

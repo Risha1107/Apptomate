@@ -43,13 +43,13 @@ const DEFAULT_ITEMS = [
     image: 'https://images.unsplash.com/photo-1514519334989-3d5c8b1a9f91?w=800&q=80&auto=format&fit=crop',
     title: 'Golden Hour',
     subtitle: 'Sky study',
-    accent: '#ff8a4c'
+    accent: '#ff5a74'
   },
   {
     image: 'https://images.unsplash.com/photo-1520930528075-4ea5ead759f5?w=800&q=80&auto=format&fit=crop',
     title: 'Steel Arches',
     subtitle: 'Sculpture',
-    accent: '#ff5a36'
+    accent: '#ff2e50'
   },
   {
     image: 'https://images.unsplash.com/photo-1511300636408-a63a89df3482?w=800&q=80&auto=format&fit=crop',
@@ -61,7 +61,7 @@ const DEFAULT_ITEMS = [
     image: 'https://images.unsplash.com/photo-1524400968894-6e997a66e03f?w=800&q=80&auto=format&fit=crop',
     title: 'Cloud Front',
     subtitle: 'Weather',
-    accent: '#ffb27a'
+    accent: '#ff9dad'
   },
   {
     image: 'https://images.unsplash.com/photo-1778849097774-0ab2a873a858?w=800&q=80&auto=format&fit=crop',

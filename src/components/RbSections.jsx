@@ -20,7 +20,7 @@ import { Icon } from './ui.jsx';
  */
 const pad = n => String(n).padStart(2, '0');
 const isLight = theme => String(theme || '').startsWith('light');
-const EMBER = '#FF5B1F';
+const EMBER = '#FF173D';
 
 function useInView(ref) {
   useEffect(() => {
@@ -60,9 +60,9 @@ export function GlowGrid({ list, theme }) {
         <div key={it.title} className={`glowgrid-cell ${spans[i] === 2 ? 'is-wide' : ''}`} style={{ '--span': spans[i], '--i': i }}>
           <BorderGlow
             className="glowgrid-card"
-            backgroundColor={light ? '#FBFAF7' : '#141416'}
+            backgroundColor={light ? '#FFFFFF' : '#141416'}
             glowColor="18 100 62"
-            colors={[EMBER, '#FFB547', '#FF8A4C']}
+            colors={[EMBER, '#FF8A9C', '#FF5A74']}
             borderRadius={22}
             glowRadius={30}
             edgeSensitivity={26}
@@ -100,7 +100,7 @@ export function PixelSet({ list, theme }) {
           key={it.title}
           className="pixset-card"
           theme={light ? 'light' : 'dark'}
-          colors={light ? ['#FF5B1F', '#FFB547', '#E9C9B4'] : ['#FF5B1F', '#FFB547', '#3A2A22']}
+          colors={light ? ['#FF173D', '#FF8A9C', '#EFC4C7'] : ['#FF173D', '#FF8A9C', '#3A2226']}
           glowColor={EMBER}
           gap={6}
           speed={30}
@@ -230,13 +230,13 @@ export function PlatformCards({ list, center = [] }) {
 /* ---------- Stepper: walk the framework one layer at a time ---------- */
 const STEP_LIGHT = {
   '--stepper-frame': 'rgba(255,255,255,.62)', '--stepper-frame-edge': 'rgba(11,11,12,.08)',
-  '--stepper-tile': 'linear-gradient(180deg, #FFFFFF 0%, #F8F6F1 100%)', '--stepper-well': 'rgba(11,11,12,.05)',
+  '--stepper-tile': 'linear-gradient(180deg, #FFFFFF 0%, #FCF7F7 100%)', '--stepper-well': 'rgba(11,11,12,.05)',
   '--stepper-track': 'rgba(11,11,12,.09)', '--stepper-ink': '#0B0B0C', '--stepper-muted': 'rgba(11,11,12,.66)',
 };
 const STEP_DARK = {
-  '--stepper-frame': 'rgba(243,241,236,.035)', '--stepper-frame-edge': 'rgba(243,241,236,.08)',
-  '--stepper-tile': 'linear-gradient(180deg, #1D1D21 0%, #151518 100%)', '--stepper-well': 'rgba(243,241,236,.06)',
-  '--stepper-track': 'rgba(243,241,236,.1)', '--stepper-ink': '#F3F1EC', '--stepper-muted': 'rgba(243,241,236,.62)',
+  '--stepper-frame': 'rgba(248,244,244,.035)', '--stepper-frame-edge': 'rgba(248,244,244,.08)',
+  '--stepper-tile': 'linear-gradient(180deg, #1D1D21 0%, #151518 100%)', '--stepper-well': 'rgba(248,244,244,.06)',
+  '--stepper-track': 'rgba(248,244,244,.1)', '--stepper-ink': '#F8F4F4', '--stepper-muted': 'rgba(248,244,244,.62)',
 };
 export function LayerStepper({ list, theme }) {
   const [step, setStep] = useState(1);
@@ -293,8 +293,8 @@ export function SolutionGrid({ list, theme }) {
           borderGlow={0.9}
           style={{
             '--i': i,
-            '--spotlight-card-surface': light ? '#FBFAF7' : '#18181B',
-            '--spotlight-card-border': light ? 'rgba(11,11,12,.1)' : 'rgba(243,241,236,.09)',
+            '--spotlight-card-surface': light ? '#FFFFFF' : '#18181B',
+            '--spotlight-card-border': light ? 'rgba(11,11,12,.1)' : 'rgba(248,244,244,.09)',
           }}
         >
           <div className="solgrid-top">

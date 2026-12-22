@@ -158,10 +158,10 @@ export function Header() {
           key={path}
           isFixed
           position="right"
-          colors={['#1A1A1D', '#FF5B1F']}
-          accentColor="#FF5B1F"
-          menuButtonColor="#F3F1EC"
-          openMenuButtonColor="#F3F1EC"
+          colors={['#1A1A1D', '#FF173D']}
+          accentColor="#FF173D"
+          menuButtonColor="#F8F4F4"
+          openMenuButtonColor="#F8F4F4"
           changeMenuColorOnOpen={false}
           logoUrl={brandMarkUrl}
           displaySocials={false}

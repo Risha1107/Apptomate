@@ -49,7 +49,7 @@ export function BentoSection({ list, theme }) {
         rowHeight={220}
         gap={14}
         radius={24}
-        glowColor="#FF5B1F"
+        glowColor="#FF173D"
         textAutoHide={false}
         enableStars
         particleCount={10}

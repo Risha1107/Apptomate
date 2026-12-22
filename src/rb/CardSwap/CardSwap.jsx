@@ -23,19 +23,19 @@ const THEMES = {
     '--swap-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--swap-shadow': '0 30px 60px -24px rgba(0, 0, 0, 0.8), 0 10px 24px -12px rgba(0, 0, 0, 0.55)',
     '--swap-media-edge': 'rgba(255, 255, 255, 0.06)',
-    '--swap-ink': '#F3F1EC',
+    '--swap-ink': '#F8F4F4',
     '--swap-badge': 'rgba(255, 255, 255, 0.08)',
     '--swap-shade': '#0B0B0C'
   },
   light: {
-    '--swap-tile': 'linear-gradient(160deg, #FFFFFF 0%, #F7F4EE 100%)',
+    '--swap-tile': 'linear-gradient(160deg, #FFFFFF 0%, #FBF6F6 100%)',
     '--swap-tile-edge': 'rgba(24, 24, 27, 0.08)',
     '--swap-tile-highlight': 'rgba(255, 255, 255, 1)',
     '--swap-shadow': '0 30px 60px -28px rgba(24, 24, 27, 0.35), 0 10px 24px -14px rgba(24, 24, 27, 0.2)',
     '--swap-media-edge': 'rgba(24, 24, 27, 0.06)',
     '--swap-ink': '#0B0B0C',
     '--swap-badge': 'rgba(24, 24, 27, 0.05)',
-    '--swap-shade': '#F3F1EC'
+    '--swap-shade': '#F8F4F4'
   }
 };
 
