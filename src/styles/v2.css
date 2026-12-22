@@ -728,7 +728,6 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 .ct { padding-top: calc(var(--header-h, 72px) + clamp(40px, 5vw, 72px)); }
 .ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: start; max-width: 1120px; }
 .ct-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 8px; }
-.ct-chip { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border: 1px solid var(--ember); border-radius: 8px; background: var(--rose); color: var(--ember-ink); font-size: 13.5px; font-weight: 600; }
 .ct-title { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -0.045em; font-weight: 650; color: var(--ink); }
 .ct-title span { color: var(--ember); }
 .ct-intro { font-size: 16px; line-height: 1.6; color: var(--on-light-2); max-width: 44ch; }

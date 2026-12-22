@@ -54,7 +54,7 @@ export default function Contact() {
       <section className="sec light ct">
         <div className="wrap ct-grid">
           <div className="ct-copy">
-            <span className="ct-chip">Contact Us</span>
+            <p className="vh-eyebrow"><span>Contact Us</span></p>
             <h1 className="ct-title">Have a project in mind?<br /><span>Let&apos;s talk about it</span>.</h1>
             <p className="ct-intro">Our onshore team reads every message. Tell us what you&apos;re building or fixing, and an engineer will get back to you with next steps.</p>
             <ContactArt />
