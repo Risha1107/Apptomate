@@ -472,3 +472,22 @@ body { background: #fff; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .steps--v .step-card { transition: none; }
 }
+
+/* scrolled header: the bar shrinks into a centred glass pill that floats near the top; the mega menu
+   follows it as a rounded card below. Left/right/top/height animate, so the bar visibly tightens. */
+.site-header { --pill-x: max(16px, calc(50% - 580px)); transition: left .55s var(--ease), right .55s var(--ease), top .55s var(--ease), height .55s var(--ease), border-radius .55s var(--ease), background-color .4s, box-shadow .4s; }
+.site-header.is-scrolled { top: 12px; left: var(--pill-x); right: var(--pill-x); height: 60px; border-radius: 999px; }
+.site-header.is-scrolled .wrap { max-width: none; padding-inline: 26px 8px; }
+.site-header.is-scrolled .nav-cta .btn { height: 44px; }
+.site-header.is-scrolled.is-open { background: rgba(255, 255, 255, .96); }
+.mega--float { top: calc(12px + 60px + 10px); left: max(16px, calc(50% - 580px)); right: max(16px, calc(50% - 580px)); border-radius: 28px;
+  clip-path: inset(0 0 100% 0 round 28px); box-shadow: inset 0 0 0 1px var(--hair), 0 40px 80px -40px rgba(0, 0, 0, .3); }
+.mega--float.is-open { clip-path: inset(0 round 28px); }
+@media (max-width: 1023px) {
+  .site-header { --pill-x: 12px; }
+  .site-header.is-scrolled { height: 56px; top: 10px; }
+  .site-header.is-scrolled .wrap { padding-inline: 20px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: background-color .2s, box-shadow .2s; }
+}

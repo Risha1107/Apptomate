@@ -110,7 +110,7 @@ export function Header() {
 
       <div
         id="mega-panel"
-        className={`mega ${open ? 'is-open' : ''}`}
+        className={`mega ${open ? 'is-open' : ''} ${scrolled ? 'mega--float' : ''}`}
         onMouseEnter={() => enter(open)}
         onMouseLeave={leave}
         onBlur={e => {
