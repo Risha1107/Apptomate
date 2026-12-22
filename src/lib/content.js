@@ -49,7 +49,7 @@ export const img = (url, w = 1600) => (url ? url.replace(/([?&])w=\d+/, `$1w=${w
 // Client logos, inlined by Vite into the single-file build.
 const logoFiles = import.meta.glob('../assets/clients/*', { eager: true, import: 'default' });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-// Client logos traced to one-colour SVG (fill: currentColor), inlined so they take the page's text colour.
+// Client logos traced to SVG in their original colours (white parts drawn in ink for the light page), inlined.
 const logoSvgs = import.meta.glob('../assets/client-svg/*.svg', { eager: true, query: '?raw', import: 'default' });
 export const clientLogoSvg = name => {
   const key = Object.keys(logoSvgs).find(k => k.split('/').pop().replace(/\.svg$/, '') === slug(name));

@@ -288,7 +288,7 @@ function CaseCarousel({ list }) {
   );
 }
 
-/** A client logo as an inline one-colour SVG (no tile): muted ink at rest, full ink on hover. */
+/** A client logo as an inline SVG in its brand colours (no tile); it lifts slightly on hover. */
 function LogoTile({ c }) {
   const svg = clientLogoSvg(c.name);
   // The markup is our own traced SVG from src/assets/client-svg, not user content.
