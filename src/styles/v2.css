@@ -850,3 +850,44 @@ html.is-intro, html.is-intro body { overflow: hidden; }
   .hp-title { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .hp *, .hp-rail span { transition: none !important; } }
+
+/* Careers illustration: jigsaw line art. The red piece slides in and seats, the arm pushes, sparks flash. */
+.cp-art .cp-fit, .cp-art .cp-arm, .cp-art .cp-spark, .cp-art .cp-left { transform-box: fill-box; }
+.cp-fit { animation: cp-fit 5s cubic-bezier(.65, 0, .35, 1) infinite; }
+.cp-arm { transform-origin: 100% 0; animation: cp-arm 5s cubic-bezier(.65, 0, .35, 1) infinite; }
+.cp-spark { opacity: 0; animation: cp-spark 5s ease-out infinite; }
+.cp-left { transform-origin: 50% 100%; animation: cp-sway 5s ease-in-out infinite; }
+@keyframes cp-fit { 0%, 12% { transform: translate(44px, -6px) rotate(8deg); } 45%, 88% { transform: none; } 100% { transform: translate(44px, -6px) rotate(8deg); } }
+@keyframes cp-arm { 0%, 12% { transform: translateX(44px); } 45%, 88% { transform: none; } 100% { transform: translateX(44px); } }
+@keyframes cp-spark { 0%, 44% { opacity: 0; transform: translateX(-4px); } 50% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; transform: translateX(6px); } }
+@keyframes cp-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-1.5deg); } }
+
+/* Hiring stepper: micro-interactions */
+.hp-step { cursor: default; border-radius: 18px; padding: 0 6px 14px; outline: none; transition: opacity .35s, transform .4s var(--ease); }
+.hp.is-pointing .hp-step:not(.is-at) { opacity: .45; }
+.hp-step.is-at { transform: translateY(-6px); }
+.hp-step:focus-visible .hp-node { outline: 2px solid var(--ember); outline-offset: 10px; }
+.hp-node { position: relative; overflow: visible; }
+.hp-num, .hp-ico { grid-area: 1 / 1; display: grid; place-items: center; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .3s; }
+.hp-ico { opacity: 0; transform: translateY(14px) scale(.6); }
+.hp-step.is-at .hp-num { opacity: 0; transform: translateY(-14px) scale(.6); }
+.hp-step.is-at .hp-ico { opacity: 1; transform: none; }
+.hp-step.is-at .hp-node { transform: scale(1.12); background: var(--ink); transition-delay: 0s; }
+.hp-node::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--ember); opacity: 0; pointer-events: none; }
+.hp-step.is-at .hp-node::after { animation: hp-ring 1.2s ease-out infinite; }
+.hp:not(.is-pending) .hp-step .hp-node::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ember); opacity: 0; pointer-events: none; animation: hp-pop .7s ease-out both; animation-delay: calc(var(--i) * 250ms + 350ms); }
+@keyframes hp-ring { 0% { opacity: .7; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes hp-pop { 0% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+.hp-title { transition: color .3s, opacity .5s, transform .5s var(--ease); }
+.hp-step.is-at .hp-title { color: var(--ember-ink); }
+/* rail: fill follows the pointed step, and a pulse travels it on a loop */
+.hp.is-pointing .hp-rail span { transform: scaleX(var(--upto)); transition-duration: .5s; transition-delay: 0s; }
+.hp-rail i { position: absolute; top: 50%; left: 0; width: 46px; height: 6px; margin-top: -3px; border-radius: 99px; background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0)); opacity: 0; }
+.hp:not(.is-pending):not(.is-pointing) .hp-rail i { animation: hp-travel 3.6s cubic-bezier(.45, 0, .55, 1) 2.2s infinite; }
+@keyframes hp-travel { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 46px); opacity: 0; } }
+@media (max-width: 900px) {
+  .hp.is-pointing .hp-rail span { transform: scaleY(var(--upto)); }
+  .hp-rail i { display: none; }
+  .hp-step.is-at { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) { .hp-step, .hp-step * , .hp-rail i, .hp-node::before, .hp-node::after { animation: none !important; transition: none !important; } .hp-step.is-at { transform: none; } }
