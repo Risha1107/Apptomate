@@ -3,6 +3,7 @@ import { FileUp, Mail, MessagesSquare, PartyPopper, Search, ShieldCheck } from '
 import { C } from '../lib/content.js';
 import { Icon, SectionHead } from '../components/ui.jsx';
 import { CareersForm } from './Forms.jsx';
+import teamArt from '../assets/careers-team.webp';
 
 // Same steps as before, written as a short title and one line each.
 const STEPS = [
@@ -24,80 +25,6 @@ const OFFER_NOTE = {
   'Global project exposure': 'Projects for clients across industries and regions.',
   'Collaborative team culture': 'Teammates who share what they know and help each other.',
 };
-
-/** One jigsaw piece path. tabs = [top, right, bottom, left]: 1 knob out, -1 knob in, 0 flat. */
-function piece(x, y, s, tabs) {
-  const pts = [[x, y], [x + s, y], [x + s, y + s], [x, y + s]];
-  const normals = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-  const r = n => Math.round(n * 10) / 10;
-  let d = `M${x} ${y}`;
-  for (let i = 0; i < 4; i++) {
-    const [ax, ay] = pts[i];
-    const [bx, by] = pts[(i + 1) % 4];
-    const at = t => [ax + (bx - ax) * t, ay + (by - ay) * t];
-    const k = tabs[i] * s * 0.3;
-    const [nx, ny] = normals[i];
-    if (k) {
-      const [p0x, p0y] = at(0.36);
-      const [c1x, c1y] = at(0.16);
-      const [c2x, c2y] = at(0.84);
-      const [p3x, p3y] = at(0.64);
-      d += ` L${r(p0x)} ${r(p0y)} C${r(c1x + nx * k)} ${r(c1y + ny * k)} ${r(c2x + nx * k)} ${r(c2y + ny * k)} ${r(p3x)} ${r(p3y)}`;
-    }
-    d += ` L${bx} ${by}`;
-  }
-  return `${d} Z`;
-}
-
-const S = 64;
-const PX = 150;
-const PY = 96;
-
-/** Original line-art illustration: two people fitting a jigsaw together, the last red piece sliding
- *  into place at the top. Ink outlines on white, one red accent. Loops gently; still with reduced motion. */
-function CareersArt() {
-  const ink = '#0b0b0c';
-  const line = { stroke: ink, strokeWidth: 2.4, strokeLinejoin: 'round', strokeLinecap: 'round' };
-  return (
-    <svg className="ct-art cp-art" viewBox="0 0 420 300" role="img" aria-label="Two people fitting a jigsaw puzzle together, placing the last red piece">
-      <ellipse cx="214" cy="270" rx="176" ry="10" fill="#F9DEDF" />
-      <circle cx="78" cy="70" r="5" fill="#F9DEDF" /><circle cx="368" cy="60" r="4" fill="#FFB3C0" /><circle cx="384" cy="196" r="6" fill="#F9DEDF" />
-
-      {/* Puzzle: 2 x 3 grid of pieces; the top-right red piece slides into place */}
-      <path d={piece(PX, PY, S, [0, 1, -1, 0])} fill="#fff" {...line} />
-      <path d={piece(PX, PY + S, S, [1, -1, 1, 0])} fill="#fff" {...line} />
-      <path d={piece(PX + S, PY + S, S, [-1, 0, -1, 1])} fill="#fff" {...line} />
-      <path d={piece(PX, PY + 2 * S, S, [-1, 1, 0, 0])} fill="#fff" {...line} />
-      <path d={piece(PX + S, PY + 2 * S, S, [1, 0, 0, -1])} fill={ink} {...line} />
-      <g className="cp-fit"><path d={piece(PX + S, PY, S, [0, 0, 1, -1])} fill="#FF173D" {...line} /></g>
-      <path className="cp-spark" d="M240 82l-4-9M256 79v-10M272 82l4-9" fill="none" stroke="#FF173D" strokeWidth="2.4" strokeLinecap="round" />
-
-      {/* Left: person kneeling, steadying the puzzle */}
-      <g className="cp-left">
-        <path d="M120 214l22 14v34" fill="none" stroke={ink} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M104 214l-4 48H80" fill="none" stroke={ink} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M134 262h16M66 262h18" fill="none" {...line} strokeWidth="6" />
-        <path d="M96 168q14-7 28 0l4 46H94z" fill="#fff" {...line} />
-        <path d="M118 176q14 6 32 10M102 180q8 22 48 26" fill="none" {...line} />
-        <circle cx="110" cy="150" r="11" fill="#fff" {...line} />
-        <path d="M99 148a11 11 0 0 1 22 0q-5-6-11-5-6-1-11 5z" fill={ink} {...line} />
-        <circle cx="115" cy="152" r="1.6" fill={ink} />
-      </g>
-
-      {/* Right: person standing, pushing the red piece in */}
-      <g className="cp-right">
-        <path d="M334 182l-6 80M348 182l6 80" fill="none" stroke={ink} strokeWidth="12" strokeLinecap="round" />
-        <path d="M318 262h16M350 262h18" fill="none" {...line} strokeWidth="6" />
-        <path d="M322 120q18-7 36 0l4 64h-44z" fill="#fff" {...line} />
-        <g className="cp-arm"><path d="M328 128q-18 4-44 2M334 140q-20 8-50 6" fill="none" {...line} /></g>
-        <circle cx="340" cy="100" r="12" fill="#fff" {...line} />
-        <path d="M328 98a12 12 0 0 1 24 0q-4-9-12-9-8 0-12 9z" fill={ink} {...line} />
-        <path d="M350 92q8 6 4 16" fill="none" {...line} />
-        <circle cx="334" cy="102" r="1.6" fill={ink} />
-      </g>
-    </svg>
-  );
-}
 
 const STEP_ICONS = [FileUp, ShieldCheck, Search, Mail, MessagesSquare, PartyPopper];
 
@@ -137,7 +64,7 @@ export default function Careers() {
             <p className="vh-eyebrow"><span>Careers</span></p>
             <h1 className="ct-title">Do the best work of your career.<br /><span>Build it with us</span>.</h1>
             <p className="ct-intro">We&apos;re always looking for curious engineers, designers, and problem solvers. Share your profile, and we&apos;ll reach out when a role fits your skills.</p>
-            <CareersArt />
+            <img className="ct-art cr-art" src={teamArt} width="1080" height="811" alt="A team fitting puzzle pieces together, one of them placing the red piece" />
           </div>
           <div className="ct-card">
             <CareersForm />

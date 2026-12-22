@@ -851,16 +851,8 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .hp *, .hp-rail span { transition: none !important; } }
 
-/* Careers illustration: jigsaw line art. The red piece slides in and seats, the arm pushes, sparks flash. */
-.cp-art .cp-fit, .cp-art .cp-arm, .cp-art .cp-spark, .cp-art .cp-left { transform-box: fill-box; }
-.cp-fit { animation: cp-fit 5s cubic-bezier(.65, 0, .35, 1) infinite; }
-.cp-arm { transform-origin: 100% 0; animation: cp-arm 5s cubic-bezier(.65, 0, .35, 1) infinite; }
-.cp-spark { opacity: 0; animation: cp-spark 5s ease-out infinite; }
-.cp-left { transform-origin: 50% 100%; animation: cp-sway 5s ease-in-out infinite; }
-@keyframes cp-fit { 0%, 12% { transform: translate(44px, -6px) rotate(8deg); } 45%, 88% { transform: none; } 100% { transform: translate(44px, -6px) rotate(8deg); } }
-@keyframes cp-arm { 0%, 12% { transform: translateX(44px); } 45%, 88% { transform: none; } 100% { transform: translateX(44px); } }
-@keyframes cp-spark { 0%, 44% { opacity: 0; transform: translateX(-4px); } 50% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; transform: translateX(6px); } }
-@keyframes cp-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-1.5deg); } }
+/* Careers illustration: team fitting a jigsaw (image), recoloured to the theme red */
+.cr-art { display: block; width: min(100%, 460px); margin-top: 20px; }
 
 /* Hiring stepper: micro-interactions */
 .hp-step { cursor: default; border-radius: 18px; padding: 0 6px 14px; outline: none; transition: opacity .35s, transform .4s var(--ease); }
