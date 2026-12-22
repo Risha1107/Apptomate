@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Btn, Icon } from '../../components/ui.jsx';
 import { TechLoop } from '../../components/RbSections.jsx';
@@ -22,49 +22,37 @@ function Head({ eyebrow, title, intro, dark }) {
   );
 }
 
-/** One capability in full: icon, position, title, text and its key points. */
-function Detail({ c, i, total }) {
-  return (
-    <div className="fc-detail" key={c.title}>
-      <div className="fc-detail-top">
-        <span className="fc-detail-ico"><Icon name={c.icon} /></span>
-        <span className="fc-detail-num">{pad(i + 1)} / {pad(total)}</span>
-      </div>
-      <h3 className="fc-detail-title">{c.title}</h3>
-      <p className="fc-detail-text">{c.text}</p>
-      <ul className="fc-tags">{c.tags.map(t => <li key={t}><Check size={14} aria-hidden="true" />{t}</li>)}</ul>
-      <svg className="fc-detail-art" viewBox="0 0 320 120" aria-hidden="true">
-        <path d="M0 96 C40 90 60 60 100 66 S160 30 200 40 260 12 320 8" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M0 96 C40 90 60 60 100 66 S160 30 200 40 260 12 320 8 V120 H0z" fill="currentColor" opacity=".08" />
-      </svg>
-    </div>
-  );
-}
-
-/** Capabilities: a list to pick from on the left and a detail panel on the right (inline on phones). */
+/** Capabilities: an accordion. One row is open at a time; it shows the description and key points. */
 function Capabilities() {
   const S = FIN.capabilities;
-  const [at, setAt] = useState(0);
-  const cur = S.items[at];
+  const [open, setOpen] = useState(0);
   return (
     <section className="sec light fs-sec">
       <div className="wrap">
         <Head {...S} />
-        <div className="fc">
-          <ol className="fc-list" data-reveal>
-            {S.items.map((c, i) => (
-              <li key={c.title} className={i === at ? 'is-on' : ''}>
-                <button type="button" className="fc-item" aria-expanded={i === at} onClick={() => setAt(i)} onPointerEnter={e => e.pointerType === 'mouse' && setAt(i)}>
-                  <span className="fc-num">{pad(i + 1)}</span>
-                  <span className="fc-name">{c.title}</span>
-                  <ArrowRight className="fc-go" size={18} aria-hidden="true" />
-                </button>
-                {i === at && <div className="fc-inline"><Detail c={c} i={i} total={S.items.length} /></div>}
+        <ol className="fa" data-reveal>
+          {S.items.map((c, i) => {
+            const on = i === open;
+            return (
+              <li key={c.title} className={`fa-row ${on ? 'is-open' : ''}`}>
+                <h3 className="fa-h">
+                  <button type="button" className="fa-btn" id={`fa-b-${i}`} aria-expanded={on} aria-controls={`fa-p-${i}`} onClick={() => setOpen(on ? -1 : i)}>
+                    <span className="fa-num">{pad(i + 1)}</span>
+                    <span className="fa-ico"><Icon name={c.icon} /></span>
+                    <span className="fa-title">{c.title}</span>
+                    <span className="fa-tog" aria-hidden="true"><Plus size={20} /></span>
+                  </button>
+                </h3>
+                <div className="fa-panel" id={`fa-p-${i}`} role="region" aria-labelledby={`fa-b-${i}`} inert={!on}>
+                  <div className="fa-inner">
+                    <p className="fa-text">{c.text}</p>
+                    <ul className="fa-tags">{c.tags.map(t => <li key={t}><Check size={14} aria-hidden="true" />{t}</li>)}</ul>
+                  </div>
+                </div>
               </li>
-            ))}
-          </ol>
-          <div className="fc-panel" aria-live="polite"><Detail c={cur} i={at} total={S.items.length} /></div>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

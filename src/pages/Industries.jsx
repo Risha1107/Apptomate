@@ -24,7 +24,10 @@ function IndustryHero({ index }) {
       {photo && <img key={it.slug} className="ih-photo" src={img(photo.src, 2000)} alt="" />}
       <div className="ih-scrim" aria-hidden="true" />
       <div className="wrap ih-inner" key={`t-${it.slug}`}>
-        <p className="ih-eyebrow"><i aria-hidden="true" />Industries · {pad(index + 1)} / {pad(LIST.length)}</p>
+        <p className="ih-eyebrow">
+          <span className="ih-chip"><i aria-hidden="true" />Industry focus</span>
+          <span className="ih-pos" aria-label={`Industry ${index + 1} of ${LIST.length}`}><b>{pad(index + 1)}</b><span>/{pad(LIST.length)}</span></span>
+        </p>
         <h1 className="ih-title">{h.titleParts.join(' ')}</h1>
         {h.tagline && <p className="ih-tagline">{h.tagline}</p>}
         {h.intro && <p className="ih-intro">{h.intro}</p>}
@@ -33,10 +36,9 @@ function IndustryHero({ index }) {
         </div>
       </div>
       <div className="wrap ih-foot">
-        <span className="ih-mark">APPTOMATE</span>
         <nav className="ih-step" aria-label="Browse industries">
           <a href={`#/industries/${prev.slug}`} aria-label={`Previous industry: ${prev.title}`}><ArrowLeft size={16} /></a>
-          <span className="ih-count">{pad(index + 1)}<small>/{pad(LIST.length)}</small></span>
+          <span className="ih-count" aria-hidden="true"><b>{pad(index + 1)}</b><small>/{pad(LIST.length)}</small></span>
           <a href={`#/industries/${next.slug}`} aria-label={`Next industry: ${next.title}`}><span className="ih-next">{next.title}</span><ArrowRight size={16} /></a>
         </nav>
       </div>
