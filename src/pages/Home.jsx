@@ -1,7 +1,7 @@
 import SunriseScene from '../components/SunriseScene.jsx';
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { C, clientLogo, img } from '../lib/content.js';
+import { C, clientLogoSvg, img } from '../lib/content.js';
 import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
 import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
@@ -81,8 +81,8 @@ export default function Home() {
           <SectionHead variant="center" eyebrow="Our Clients" title="Trusted by Innovative Organizations" intro="We partner with forward-thinking companies across industries to deliver transformative digital solutions." />
         </div>
         <div className="logo-rows">
-          <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={108} gap={14} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
-          <LogoLoop logos={H.clients.slice(half).map(toLogo)} speed={60} direction="right" logoHeight={108} gap={14} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="More client logos" />
+          <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
+          <LogoLoop logos={H.clients.slice(half).map(toLogo)} speed={60} direction="right" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="More client logos" />
         </div>
       </section>
 
@@ -288,13 +288,11 @@ function CaseCarousel({ list }) {
   );
 }
 
+/** A client logo as an inline one-colour SVG (no tile): muted ink at rest, full ink on hover. */
 function LogoTile({ c }) {
-  const src = clientLogo(c.name);
-  return (
-    <span className={`logo-tile ${c.dark ? 'is-dark' : ''}`}>
-      {src && <img src={src} alt={c.name} />}
-    </span>
-  );
+  const svg = clientLogoSvg(c.name);
+  // The markup is our own traced SVG from src/assets/client-svg, not user content.
+  return svg ? <span className="logo-svg" dangerouslySetInnerHTML={{ __html: svg }} /> : <span className="logo-svg logo-svg--text">{c.name}</span>;
 }
 
 /** Closing call to action: a dusty-rose panel with the brand mark drawn large behind the headline. */

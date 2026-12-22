@@ -810,3 +810,11 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 .flow-orb--c { width: 360px; height: 360px; bottom: -4%; left: 30%; background: rgba(255, 23, 61, .09); animation-duration: 26s; animation-delay: -4s; }
 @keyframes flow-drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, -40px) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .flow-orb { animation: none; } }
+
+/* Our clients: bare one-colour SVG logos, no tiles */
+.logo-svg { display: grid; place-items: center; height: 64px; width: 170px; color: #0b0b0c; opacity: .7; transition: opacity .35s, color .35s, transform .4s var(--ease); }
+.logo-svg svg { display: block; width: 100%; height: 46px; }
+.logo-svg--text { font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
+.logoloop__item:hover .logo-svg, .logo-svg:hover { opacity: 1; color: var(--ember); transform: translateY(-2px); }
+.logo-rows { gap: 36px; }
+@media (max-width: 720px) { .logo-svg { width: 130px; height: 52px; } .logo-svg svg { height: 36px; } }
