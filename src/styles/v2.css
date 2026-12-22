@@ -403,3 +403,6 @@ body { background: #fff; color: var(--ink); }
 .scene-after .btn { --b-bg: var(--ember); --b-fg: var(--ink); }
 .scene-after .btn::after { background: #fff; }
 .scene-after .btn .btn-ico { background: var(--ink); color: #fff; }
+
+/* hero particles (React Bits Particles), drawn in brand red and ink behind the hero */
+.vh-particles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }

@@ -1,3 +1,5 @@
+import Particles from '../rb/Particles/Particles.jsx';
+
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
  * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
@@ -7,6 +9,19 @@ export function Hero({ photo, eyebrow, title, accent, tagline, intro, actions, s
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
       <div className="vh-grid" aria-hidden="true" />
+      <div className="vh-particles" aria-hidden="true">
+        <Particles
+          particleColors={['#FF173D', '#FF173D', '#0B0B0C']}
+          particleCount={320}
+          particleSpread={10}
+          speed={0.1}
+          particleBaseSize={520}
+          glow={0}
+          twinkle={0.3}
+          moveParticlesOnHover
+          hoverEffect="parallax"
+        />
+      </div>
       <div className="wrap vh-inner">
         <div className="vh-text">
           {before}
