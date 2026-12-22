@@ -41,15 +41,19 @@ function Done({ children }) {
 
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
+const INTERESTS = ['Digital Engineering', 'Artificial Intelligence', 'Cloud', 'Engineering', 'Other'];
+
 export function ContactForm() {
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState({});
+  const [interest, setInterest] = useState('');
   const submit = e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
     const next = {};
-    if (!f.name?.trim()) next.name = 'Full Name is required';
+    if (!f.first?.trim()) next.first = 'First name is required';
+    if (!f.last?.trim()) next.last = 'Last name is required';
     if (!emailOk(f.email || '')) next.email = 'Enter a valid email';
     if (!f.message?.trim()) next.message = 'Message is required';
     setErr(next);
@@ -62,25 +66,31 @@ export function ContactForm() {
     return (
       <Done>
         <p className="body">Your message has been sent successfully. Our team will get back to you shortly.</p>
-        <button className="link link--accent" onClick={() => setDone(false)}>Send another message</button>
+        <button className="link link--accent" onClick={() => { setDone(false); setInterest(''); }}>Send another message</button>
       </Done>
     );
   }
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <Field id="c-name" label="Full Name *" error={err.name}><input id="c-name" name="name" placeholder="John Doe" autoComplete="name" /></Field>
-      <Field id="c-email" label="Email *" error={err.email}><input id="c-email" name="email" type="email" placeholder="john@company.com" autoComplete="email" /></Field>
+    <form className="form ct-form" onSubmit={submit} noValidate>
+      <Field id="c-first" label="First name *" error={err.first}><input id="c-first" name="first" placeholder="John" autoComplete="given-name" /></Field>
+      <Field id="c-last" label="Last name *" error={err.last}><input id="c-last" name="last" placeholder="Doe" autoComplete="family-name" /></Field>
+      <Field id="c-email" label="Work email *" error={err.email} full><input id="c-email" name="email" type="email" placeholder="john@company.com" autoComplete="email" /></Field>
       <Field id="c-company" label="Company"><input id="c-company" name="company" placeholder="Company name" autoComplete="organization" /></Field>
       <Field id="c-phone" label="Phone"><input id="c-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" /></Field>
-      <Field id="c-service" label="Service Interested In" full>
-        <select id="c-service" name="service" defaultValue="">
-          <option value="">Select a service</option>
-          {['Digital Engineering', 'Artificial Intelligence', 'Cloud', 'Engineering', 'Other'].map(o => <option key={o} value={o}>{o}</option>)}
-        </select>
-      </Field>
+      <fieldset className="field field--full ct-pick">
+        <legend className="label">I&apos;m interested in</legend>
+        <div className="ct-pills">
+          {INTERESTS.map(o => (
+            <label key={o} className={`ct-pill ${interest === o ? 'is-on' : ''}`}>
+              <input type="radio" name="service" value={o} checked={interest === o} onChange={() => setInterest(o)} />
+              {o}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <Field id="c-msg" label="Message *" error={err.message} full><textarea id="c-msg" name="message" placeholder="Tell us about your project..." /></Field>
       <div className="field--full">
-        <Btn type="submit" magnet={false} disabled={busy} aria-busy={busy || undefined}>{busy ? 'Sending...' : 'Send Message'}</Btn>
+        <Btn type="submit" magnet={false} disabled={busy} aria-busy={busy || undefined} className="ct-submit">{busy ? 'Sending...' : 'Send message'}</Btn>
       </div>
     </form>
   );
