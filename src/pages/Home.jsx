@@ -15,7 +15,6 @@ const SERVICE_PATH = {
   Cloud: '/services/cloud',
   Engineering: '/services/engineering',
 };
-const PILL = { 'DIGITAL ENGINEERING': 'Digital Engineering', AI: 'AI', CLOUD: 'Cloud', DATA: 'Data', DEVOPS: 'DevOps' };
 
 export default function Home() {
   const half = Math.ceil(H.clients.length / 2);
@@ -26,15 +25,10 @@ export default function Home() {
         bg="rings"
         mark={false}
         center
-        title="Award-Winning Digital Services for"
-        accent="Modern Enterprises"
-        intro="Digital Engineering, AI, Cloud & Modern Engineering services delivered by our expert onshore team to accelerate your digital transformation."
+        title="Ship Enterprise Software"
+        accent="Faster"
+        intro="Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner."
         actions={<Btn to="/contact">Let&apos;s Talk</Btn>}
-        before={
-          <ul className="vh-pills" aria-label="What we do">
-            {H.ticker.map(t => <li key={t}>{PILL[t] || t}</li>)}
-          </ul>
-        }
       />
 
       {/* What we do */}
@@ -65,7 +59,7 @@ export default function Home() {
             title="Our Delivery Approach"
             intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
           />
-          <TimelineSection list={H.approach} />
+          <TimelineSection list={H.approach} vertical />
         </div>
       </section>
 
