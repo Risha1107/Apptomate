@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { C, img } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Card, CardCta, Crumb, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
@@ -81,7 +81,12 @@ function BlogMeta({ p }) {
 }
 
 function BlogMore() {
-  return <span className="bl-more">Read more <ArrowRight size={13} strokeWidth={2.2} aria-hidden="true" /></span>;
+  return (
+    <span className="bl-more">
+      Read more
+      <span className="bl-more-ico" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
+    </span>
+  );
 }
 
 /* Blog index in a quiet editorial layout: centred title, topic filters, one wide featured
@@ -119,8 +124,8 @@ export function BlogIndex() {
                 <BlogMeta p={lead} />
                 <h2 className="bl-feature-title">{lead.title}</h2>
                 <p className="bl-sum">{lead.summary}</p>
+                <BlogMore />
               </div>
-              <BlogMore />
             </a>
           )}
           {rest.length > 0 && (
