@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { C, img } from '../lib/content.js';
-import { Btn, Icon } from '../components/ui.jsx';
+import { Btn, Crumb, Icon } from '../components/ui.jsx';
 import { IndustrySections } from './IndustryDetail.jsx';
 import FinanceSections from './industry/Finance.jsx';
 import { FIN } from './industry/financeCopy.js';
@@ -24,10 +24,7 @@ function IndustryHero({ index }) {
       {photo && <img key={it.slug} className="ih-photo" src={img(photo.src, 2000)} alt="" />}
       <div className="ih-scrim" aria-hidden="true" />
       <div className="wrap ih-inner" key={`t-${it.slug}`}>
-        <p className="ih-eyebrow">
-          <span className="ih-chip"><i aria-hidden="true" />Industry focus</span>
-          <span className="ih-pos" aria-label={`Industry ${index + 1} of ${LIST.length}`}><b>{pad(index + 1)}</b><span>/{pad(LIST.length)}</span></span>
-        </p>
+        <Crumb current="Industry focus" dark />
         <h1 className="ih-title">{h.titleParts.join(' ')}</h1>
         {h.tagline && <p className="ih-tagline">{h.tagline}</p>}
         {h.intro && <p className="ih-intro">{h.intro}</p>}

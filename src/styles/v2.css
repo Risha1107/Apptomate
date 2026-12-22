@@ -1106,7 +1106,7 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .fcard-num, .irow-num, .tab-num, .tabs-count, .spot-big, .spot-item-num, .acc-num, .step-num, .capx-count, .oc-num, .svc-card-num,
 .stat-value, .stat-value small, .stat-count, .stat-count > span, .capb-num, .ocg-num, .hp-num, .vp-num, .vp-big, .cap-num, .swap-num, .swap-card-count,
 .tl-num, .mv-num, .tl-node-num, .cpanel-num, .glow-num, .pixset-num, .platform-num, .solgrid-num,
-.ih-pos, .ih-count, .fa-num, .fb-num, .fg-num {
+.fa-num, .fb-num, .fg-num {
   font-family: var(--num) !important; font-weight: 700; font-style: normal; letter-spacing: .01em; font-variant-numeric: normal; font-feature-settings: normal;
 }
 /* the face is tall and narrow: small numeric labels need more size to read */
@@ -1116,13 +1116,6 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .fg-num { font-size: 64px; -webkit-text-stroke: 1.2px rgba(200, 16, 46, .55); }
 
 /* Industry hero: eyebrow chip + position, foot navigation */
-.ih-eyebrow { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
-.ih-chip { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 15px 0 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #fff;
-  background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.ih-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 4px rgba(255, 23, 61, .25); }
-.ih-pos { display: inline-flex; align-items: baseline; gap: 2px; line-height: 1; color: #fff; }
-.ih-pos b { font-size: 40px; font-weight: inherit; color: var(--ember); }
-.ih-pos span { font-size: 22px; color: rgba(255, 255, 255, .55); }
 .ih-count { display: inline-flex; align-items: baseline; gap: 2px; line-height: 1; color: #fff; }
 .ih-count b { font-size: 34px; font-weight: inherit; }
 .ih-count small { font-size: 20px; color: rgba(255, 255, 255, .5); }
@@ -1162,8 +1155,30 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
   .fa-num { font-size: 32px !important; }
   .fa-tog { width: 40px; height: 40px; }
   .fa-inner { padding-left: 66px; padding-right: 8px; }
-  .ih-pos b { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .fa-panel, .fa-text, .fa-tags, .fa-tog, .fa-row::before { transition: none; } }
 .stat-value--word, .stat-word, .stat-value .stat-word { font-family: var(--font) !important; font-weight: 700; letter-spacing: -0.02em; }
 .stat-value small, .stat-count small { font-family: var(--font) !important; font-weight: 600; letter-spacing: -0.01em; text-transform: none; font-size: 22px; }
+
+/* Breadcrumb page marker (replaces the hero chips) */
+.crumb ol { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 500; letter-spacing: -0.005em; }
+.crumb li { display: inline-flex; align-items: center; gap: 12px; }
+.crumb li + li::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .35; }
+.crumb a { color: var(--on-light-3); text-decoration: none; transition: color .25s; }
+.crumb a:hover { color: var(--ink); }
+.crumb a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 2px; }
+.crumb li { color: var(--on-light-3); }
+.crumb [aria-current] span { position: relative; padding-bottom: 4px; color: var(--ink); font-weight: 600; }
+.crumb [aria-current] span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--ember);
+  transform-origin: left; animation: crumb-line .8s .25s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes crumb-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.crumb--dark li, .crumb--dark a { color: rgba(255, 255, 255, .6); }
+.crumb--dark a:hover { color: #fff; }
+.crumb--dark [aria-current] span { color: #fff; }
+.ih .crumb { margin-bottom: 26px; }
+@media (prefers-reduced-motion: reduce) { .crumb [aria-current] span::after { animation: none; } }
+
+/* Industry hero foot count: plain system face */
+.ih-count { display: inline-flex; align-items: baseline; gap: 3px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Roboto, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; color: #fff; line-height: 1; }
+.ih-count b { font-size: 17px; font-weight: 600; }
+.ih-count small { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .5); }

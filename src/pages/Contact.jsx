@@ -1,5 +1,5 @@
 import { ArrowUpRight, Clock } from 'lucide-react';
-import { Icon } from '../components/ui.jsx';
+import { Crumb, Icon } from '../components/ui.jsx';
 import { ContactForm } from './Forms.jsx';
 
 const MAP =
@@ -54,7 +54,7 @@ export default function Contact() {
       <section className="sec light ct">
         <div className="wrap ct-grid">
           <div className="ct-copy">
-            <p className="vh-eyebrow"><span>Contact Us</span></p>
+            <Crumb current="Contact Us" />
             <h1 className="ct-title">Have a project in mind?<br /><span>Let&apos;s talk about it</span>.</h1>
             <p className="ct-intro">Our onshore team reads every message. Tell us what you&apos;re building or fixing, and an engineer will get back to you with next steps.</p>
             <ContactArt />

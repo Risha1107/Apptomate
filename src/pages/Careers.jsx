@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FileUp, Mail, MessagesSquare, PartyPopper, Search, ShieldCheck } from 'lucide-react';
 import { C } from '../lib/content.js';
-import { Icon, SectionHead } from '../components/ui.jsx';
+import { Crumb, Icon, SectionHead } from '../components/ui.jsx';
 import { CareersForm } from './Forms.jsx';
 import teamArt from '../assets/careers-team.webp';
 
@@ -61,7 +61,7 @@ export default function Careers() {
       <section className="sec light ct">
         <div className="wrap ct-grid">
           <div className="ct-copy">
-            <p className="vh-eyebrow"><span>Careers</span></p>
+            <Crumb current="Careers" />
             <h1 className="ct-title">Do the best work of your career.<br /><span>Build it with us</span>.</h1>
             <p className="ct-intro">We&apos;re always looking for curious engineers, designers, and problem solvers. Share your profile, and we&apos;ll reach out when a role fits your skills.</p>
             <img className="ct-art cr-art" src={teamArt} width="1080" height="811" alt="A team fitting puzzle pieces together, one of them placing the red piece" />

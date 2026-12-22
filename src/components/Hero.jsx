@@ -1,6 +1,7 @@
 import Particles from '../rb/Particles/Particles.jsx';
 import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
+import { Crumb } from './ui.jsx';
 
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
@@ -58,7 +59,7 @@ export function Hero({ bg = 'none', mark = true, center = false, photo, eyebrow,
       <div className="wrap vh-inner">
         <div className="vh-text">
           {before}
-          {eyebrow && <p className="vh-eyebrow"><span>{eyebrow}</span></p>}
+          {eyebrow && <Crumb current={eyebrow} />}
           <h1 className="vh-title" data-reveal="load">
             {title}
             {accent && <> <span className="vh-accent">{accent}</span></>}
