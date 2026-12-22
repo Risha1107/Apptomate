@@ -12,7 +12,7 @@ export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, cent
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
       {bg === 'pattern' ? (
-        <div className={`vh-pattern vh-pattern--${pattern}`} aria-hidden="true" />
+        <div className={`vh-shapes vh-shapes--${pattern}`} aria-hidden="true"><i /><i /><i /><i /></div>
       ) : bg === 'photo' && bgPhoto ? (
         <div className="vh-photo-bg" aria-hidden="true"><img src={bgPhoto} alt="" /></div>
       ) : bg === 'lines' ? (
