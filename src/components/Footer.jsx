@@ -66,6 +66,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <div className="foot-word" aria-hidden="true"><span>APPTOMATE</span></div>
     </footer>
   );
 }
