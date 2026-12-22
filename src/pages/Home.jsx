@@ -1,5 +1,5 @@
 import SunriseScene from '../components/SunriseScene.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { C, clientLogo, img } from '../lib/content.js';
 import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
@@ -34,8 +34,8 @@ export default function Home() {
       {/* What we do */}
       <section className="sec light">
         <div className="wrap">
-          <SectionHead eyebrow="What We Do" title="Our Capabilities" intro="Comprehensive technology solutions designed to transform your business and drive sustainable growth." />
-          <CapabilityExplorer items={H.capabilities} />
+          <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end technology services that transform your business and keep it growing." />
+          <Capabilities items={H.capabilities} />
         </div>
       </section>
 
@@ -43,9 +43,10 @@ export default function Home() {
       <section className="sec light-3">
         <div className="wrap">
           <SectionHead
+            variant="center"
             eyebrow="Business Impact"
             title="Driving Real Business Outcomes"
-            intro="We empower organizations to modernize their technology foundations, unlock data intelligence, and build scalable digital platforms that drive measurable business outcomes."
+            intro="We help organizations modernize their technology, put their data to work, and build digital platforms that scale, with results you can measure."
           />
           <Outcomes list={H.outcomes} />
         </div>
@@ -55,6 +56,7 @@ export default function Home() {
       <section className="sec light">
         <div className="wrap">
           <SectionHead
+            variant="center"
             eyebrow="Modern Engineering Approach"
             title="Our Delivery Approach"
             intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
@@ -91,61 +93,60 @@ export default function Home() {
   );
 }
 
-/** Capabilities as a segmented switcher: pick a capability, its card shows what it covers. */
-function CapabilityExplorer({ items }) {
-  const [on, setOn] = useState(0);
-  const c = items[on];
+// Plain-language rewrites of the capability and outcome copy (same meaning as content.json).
+const CAP_COPY = {
+  'Digital Engineering': 'Modernize your technology landscape with end-to-end digital solutions, from strategy to delivery.',
+  'Artificial Intelligence': 'Use AI and data to make smarter decisions and automate everyday work.',
+  Cloud: 'Move to AWS, Azure, or GCP faster with proven migration strategies.',
+  Engineering: 'Build quality software that scales, with modern engineering practices and a DevOps culture.',
+};
+const OUTCOME_COPY = {
+  'Accelerate innovation': 'Turn ideas into working products sooner.',
+  'Modernize legacy systems': 'Bring aging systems up to modern standards.',
+  'Build AI-powered platforms': 'Put AI to work inside your products and operations.',
+  'Enable cloud scalability': 'Scale capacity up or down as demand changes.',
+  'Enhance digital customer experiences': 'Give customers faster, simpler digital journeys.',
+  'Drive operational efficiency': 'Cut manual effort and run operations leaner.',
+};
+const sentence = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Capabilities as a bento of four cards: icon, plain summary, the services inside, and a link. */
+function Capabilities({ items }) {
   return (
-    <div className="capx" data-reveal>
-      <div className="capx-tabs" role="tablist" aria-label="Capabilities">
-        {items.map((x, i) => (
-          <button key={x.title} type="button" role="tab" aria-selected={i === on} className={`capx-tab ${i === on ? 'is-on' : ''}`} onClick={() => setOn(i)}>
-            <Icon name={x.icon} />
-            <span>{x.title}</span>
-          </button>
-        ))}
-      </div>
-      <div className="capx-panel" role="tabpanel" key={on}>
-        <div className="capx-main">
-          <span className="capx-count">{pad2(on + 1)} / {pad2(items.length)}</span>
-          <h3 className="capx-title">{c.title}</h3>
-          <p className="capx-text">{c.description}</p>
-          <Btn to={SERVICE_PATH[c.title] || '/services'} variant="ghost">Explore {c.title}</Btn>
-        </div>
-        <ul className="capx-list">
-          {c.items.map((s, i) => (
-            <li key={s} style={{ '--d': `${i * 45}ms` }}><span>{pad2(i + 1)}</span>{s}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <ul className="capb">
+      {items.map((c, i) => (
+        <li key={c.title} className="capb-card" data-reveal style={{ '--d': `${i * 80}ms` }}>
+          <a href={'#' + (SERVICE_PATH[c.title] || '/services')}>
+            <span className="capb-top">
+              <span className="capb-ico"><Icon name={c.icon} /></span>
+              <span className="capb-num">{pad2(i + 1)}</span>
+            </span>
+            <h3 className="capb-title">{c.title}</h3>
+            <p className="capb-text">{CAP_COPY[c.title] || c.description}</p>
+            <span className="capb-tags">
+              {c.items.map(s => <span key={s}>{s}</span>)}
+            </span>
+            <CardCta>Explore {c.title}</CardCta>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** Outcomes beside a sticky photo; the row in the middle of the screen is highlighted as you scroll. */
+/** Business outcomes as a grid of tiles that rise in one after another. */
 function Outcomes({ list }) {
-  const root = useRef(null);
-  const [on, setOn] = useState(0);
-  useEffect(() => {
-    const rows = [...root.current.querySelectorAll('.oc-row')];
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => { if (e.isIntersecting) setOn(rows.indexOf(e.target)); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    rows.forEach(r => io.observe(r));
-    return () => io.disconnect();
-  }, []);
   return (
-    <div className="oc" ref={root}>
-      <ol className="oc-list">
-        {list.map((o, i) => (
-          <li key={o.text} className={`oc-row ${i === on ? 'is-on' : ''}`}>
-            <span className="oc-num">{pad2(i + 1)}</span>
-            <span className="chip-ico"><Icon name={o.icon} /></span>
-            <span className="oc-text">{o.text}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol className="ocg">
+      {list.map((o, i) => (
+        <li key={o.text} className="ocg-tile" data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
+          <span className="ocg-ico"><Icon name={o.icon} /></span>
+          <span className="ocg-num">{pad2(i + 1)}</span>
+          <h3 className="ocg-title">{sentence(o.text)}</h3>
+          {OUTCOME_COPY[o.text] && <p className="ocg-text">{OUTCOME_COPY[o.text]}</p>}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -168,7 +169,7 @@ function CaseCarousel({ list }) {
   return (
     <div className="cc">
       <div className="cc-head">
-        <SectionHead eyebrow="Case Studies" title="Real-World Impact" intro="Explore how we've helped organizations transform and achieve measurable results." />
+        <SectionHead variant="center" eyebrow="Case Studies" title="Real-World Impact" intro="Explore how we've helped organizations transform and achieve measurable results." />
         <div className="cc-nav">
           <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label="Previous case studies"><ArrowLeft size={18} /></button>
           <button type="button" onClick={() => move(1)} disabled={at.end} aria-label="Next case studies"><ArrowRight size={18} /></button>

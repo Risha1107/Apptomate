@@ -491,3 +491,54 @@ body { background: #fff; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: background-color .2s, box-shadow .2s; }
 }
+
+/* home: centred section heads */
+.sec-head--center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sec-head--center .h2, .sec-head--center .lead { margin-inline: auto; }
+.sec-head--center .lead { max-width: 62ch; }
+.cc-head:has(.sec-head--center) { flex-direction: column; align-items: center; gap: 0; }
+.cc-head:has(.sec-head--center) .sec-head { width: 100%; }
+.cc-head:has(.sec-head--center) .cc-nav { margin: -16px 0 28px; }
+
+/* What we do: bento of four capability cards (wide / narrow, then narrow / wide) */
+.capb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.capb-card { grid-column: span 7; }
+.capb-card:nth-child(2), .capb-card:nth-child(3) { grid-column: span 5; }
+.capb-card a { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; padding: clamp(26px, 3vw, 40px); border-radius: 26px; background: #fff;
+  box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.capb-card a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 100% 0%, var(--rose) 0%, rgba(249, 222, 223, 0) 60%); opacity: 0; transition: opacity .5s var(--ease); }
+.capb-card a:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(255, 23, 61, .25), 0 28px 50px -30px rgba(200, 16, 46, .35); }
+.capb-card a:hover::before { opacity: 1; }
+.capb-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.capb-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--rose); color: var(--ember); transition: background .4s, color .4s, transform .5s var(--ease); }
+.capb-ico svg { width: 24px; height: 24px; }
+.capb-card a:hover .capb-ico { background: var(--ember); color: #fff; transform: rotate(-6deg) scale(1.05); }
+.capb-num { font-size: 13px; font-weight: 600; color: var(--on-light-3); font-variant-numeric: tabular-nums; }
+.capb-title { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600; color: var(--ink); }
+.capb-text { font-size: 16.5px; line-height: 1.6; color: var(--on-light-2); max-width: 46ch; }
+.capb-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.capb-tags span { height: 32px; display: inline-flex; align-items: center; padding: 0 13px; border-radius: 999px; background: var(--soft); font-size: 13.5px; font-weight: 500; color: var(--ink); transition: background .4s; }
+.capb-card a:hover .capb-tags span { background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
+.capb-card .card-cta { margin-top: auto; }
+
+/* Business impact: 3 x 2 outcome tiles */
+.ocg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ocg-tile { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 30px 28px 32px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.ocg-tile::after { content: ""; position: absolute; left: 28px; right: 28px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.ocg-tile:hover { transform: translateY(-5px); box-shadow: inset 0 0 0 1px rgba(255, 23, 61, .2), 0 24px 44px -28px rgba(200, 16, 46, .3); }
+.ocg-tile:hover::after { transform: scaleX(1); }
+.ocg-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--rose); color: var(--ember); margin-bottom: 14px; transition: background .4s, color .4s; }
+.ocg-ico svg { width: 22px; height: 22px; }
+.ocg-tile:hover .ocg-ico { background: var(--ember); color: #fff; }
+.ocg-num { position: absolute; top: 30px; right: 28px; font-size: 13px; font-weight: 600; color: var(--on-light-3); font-variant-numeric: tabular-nums; }
+.ocg-title { font-size: 22px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; color: var(--ink); }
+.ocg-text { font-size: 15.5px; line-height: 1.55; color: var(--on-light-2); }
+@media (max-width: 1023px) {
+  .capb-card, .capb-card:nth-child(2), .capb-card:nth-child(3) { grid-column: span 12; }
+  .ocg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) { .ocg { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .capb-card a, .capb-ico, .ocg-tile, .ocg-tile::after { transition: none; }
+}
