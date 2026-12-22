@@ -693,3 +693,29 @@ body { background: #fff; color: var(--ink); }
   100% { transform: translate(16px, -14px) scale(.94); }
 }
 @media (prefers-reduced-motion: reduce) { .capd-blob { animation: none; } }
+
+/* Our Capabilities: keep clear space between the cards and the vertical guide lines */
+.sec--grid { --fx: max(12px, calc(50% - 480px)); }
+.frame-rule--mid .frame-cross--l { left: max(12px, calc(50vw - 480px)); }
+.frame-rule--mid .frame-cross--r { left: calc(100vw - max(12px, calc(50vw - 480px))); }
+@media (max-width: 1000px) { .sec--grid .capd { padding-inline: 20px; } }
+
+/* Opening animation */
+html.is-intro, html.is-intro body { overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #fff; color: var(--ink);
+  clip-path: inset(0 0 0 0); transition: clip-path .85s cubic-bezier(.77, 0, .18, 1); }
+.intro.is-lift { clip-path: inset(0 0 100% 0); }
+.intro-mark { display: flex; align-items: baseline; font-size: clamp(44px, 8vw, 96px); font-weight: 650; letter-spacing: -0.045em; line-height: 1; transition: transform .85s cubic-bezier(.77, 0, .18, 1), opacity .5s; }
+.intro.is-lift .intro-mark { transform: translateY(-40px); opacity: 0; }
+.intro-loop { width: .66em; height: .66em; transform: translateY(.08em); overflow: visible; }
+.intro-loop path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw .8s cubic-bezier(.65, 0, .35, 1) .15s forwards; }
+.intro-loop circle { fill: var(--ember); transform-origin: 24.6px 7.4px; transform: scale(0); animation: intro-pop .5s cubic-bezier(.34, 1.56, .64, 1) .8s forwards; }
+.intro-word { display: inline-block; }
+.intro-word > span { display: inline-block; }
+.intro-word--l { clip-path: inset(-10% 0 -25% 100%); animation: intro-wipe .75s cubic-bezier(.22, 1, .36, 1) 1s forwards; }
+.intro-word--r { clip-path: inset(-10% 100% -25% 0); animation: intro-wipe .75s cubic-bezier(.22, 1, .36, 1) 1s forwards; }
+.intro-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ember); transform: scaleX(0); transform-origin: left; animation: intro-bar 1.6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-pop { to { transform: scale(1); } }
+@keyframes intro-wipe { to { clip-path: inset(-10% 0 -25% 0); } }
+@keyframes intro-bar { to { transform: scaleX(1); } }

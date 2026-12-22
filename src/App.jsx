@@ -8,6 +8,7 @@ import { C, titleFor } from './lib/content.js';
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
 import { BrandMark } from './components/Brand.jsx';
+import { Intro } from './components/Intro.jsx';
 // Pages load as separate chunks; all of them are fetched in the background once the first page is up.
 function lazyPage(load, name = 'default') {
   let promise;
@@ -115,6 +116,7 @@ export default function App() {
 
   return (
     <RouterProvider titleFor={titleFor}>
+      <Intro />
       <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <Header />
       <ScrollFx />
