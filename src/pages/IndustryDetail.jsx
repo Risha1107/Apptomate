@@ -1,7 +1,5 @@
-import { SiGooglecloud, SiKubernetes, SiNodedotjs, SiPython, SiReact, SiTensorflow, SiTerraform } from 'react-icons/si';
-import { FaAws } from 'react-icons/fa6';
-import { VscAzure } from 'react-icons/vsc';
 import { C, img } from '../lib/content.js';
+import { BRAND } from '../lib/brands.js';
 import { Btn, Eyebrow, Heading, Photo, SectionHead } from '../components/ui.jsx';
 import { BentoSection, SwapSection } from '../components/SectionLayouts.jsx';
 import { GlowGrid, PixelSet, SolutionGrid, TechLoop, TechStack } from '../components/RbSections.jsx';
@@ -9,12 +7,6 @@ import { CtaBlock } from './Home.jsx';
 import { ProofSection } from '../components/Proof.jsx';
 import { casesFor } from '../lib/cases.js';
 
-// Real brand marks for the technology loop (in their own colours).
-const BRAND = {
-  AWS: [FaAws, '#FF9900'], Azure: [VscAzure, '#0078D4'], GCP: [SiGooglecloud, '#4285F4'], Kubernetes: [SiKubernetes, '#326CE5'],
-  Terraform: [SiTerraform, '#844FBA'], Python: [SiPython, '#3776AB'], React: [SiReact, '#58C4DC'], 'Node.js': [SiNodedotjs, '#5FA04E'],
-  TensorFlow: [SiTensorflow, '#FF6F00'],
-};
 const blocks = (s, t) => s.blocks.filter(b => b.type === t);
 
 function Body({ s, tone }) {

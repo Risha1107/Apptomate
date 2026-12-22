@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import { C, img } from '../lib/content.js';
 import { Btn, Icon } from '../components/ui.jsx';
 import { IndustrySections } from './IndustryDetail.jsx';
+import FinanceSections from './industry/Finance.jsx';
+import { FIN } from './industry/financeCopy.js';
 
 const LIST = C.industriesIndex.map(it => ({ ...it, slug: it.link.split('/').pop() })).filter(it => C.industries[it.slug]);
 const pad = n => String(n).padStart(2, '0');
@@ -12,7 +14,8 @@ const pad = n => String(n).padStart(2, '0');
  *  position in the list and arrows to the previous and next industry. */
 function IndustryHero({ index }) {
   const it = LIST[index];
-  const h = C.industries[it.slug].hero;
+  const base = C.industries[it.slug].hero;
+  const h = it.slug === 'financial-services' ? { ...base, ...FIN.hero } : base;
   const photo = h.images[0];
   const prev = LIST[(index - 1 + LIST.length) % LIST.length];
   const next = LIST[(index + 1) % LIST.length];
@@ -71,7 +74,7 @@ export default function Industries({ slug }) {
     <>
       <IndustryHero index={index} />
       <IndustryTabs index={index} />
-      <IndustrySections key={LIST[index].slug} slug={LIST[index].slug} />
+      {LIST[index].slug === 'financial-services' ? <FinanceSections /> : <IndustrySections key={LIST[index].slug} slug={LIST[index].slug} />}
     </>
   );
 }
