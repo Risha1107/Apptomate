@@ -1,5 +1,6 @@
 import Particles from '../rb/Particles/Particles.jsx';
 import MagicRings from '../rb/MagicRings/MagicRings.jsx';
+import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
 
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
@@ -9,7 +10,21 @@ import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 export function Hero({ bg = 'none', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
-      {bg === 'rings' ? (
+      {bg === 'lines' ? (
+        <div className="vh-lines" aria-hidden="true">
+          <FloatingLines
+            lightMode
+            linesGradient={['#FF173D', '#C8102E']}
+            lineWidth={1.6}
+            enabledWaves={['top', 'middle', 'bottom']}
+            lineCount={10}
+            lineDistance={6}
+            bendStrength={-0.5}
+            interactive
+            clickSwirl
+          />
+        </div>
+      ) : bg === 'rings' ? (
         <div className="vh-rings" aria-hidden="true">
           <MagicRings
             theme="light"

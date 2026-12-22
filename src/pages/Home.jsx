@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <>
       <Hero
-        bg="rings"
+        bg="lines"
         mark={false}
         center
         title="Ship Enterprise Software"

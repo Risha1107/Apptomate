@@ -542,3 +542,5 @@ body { background: #fff; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .capb-card a, .capb-ico, .ocg-tile, .ocg-tile::after { transition: none; }
 }
+.vh-lines { position: absolute; inset: 0; z-index: -1; }
+.vh-lines ~ .vh-inner .vh-intro { text-shadow: 0 0 2px #fff, 0 0 10px #fff, 0 0 18px #fff; }
