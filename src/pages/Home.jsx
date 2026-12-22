@@ -110,43 +110,92 @@ const OUTCOME_COPY = {
 };
 const sentence = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Capabilities as a bento of four cards: icon, plain summary, the services inside, and a link. */
+// Short subtitle per capability, drawn from its description.
+const CAP_SUB = {
+  'Digital Engineering': 'From strategy to delivery',
+  'Artificial Intelligence': 'Smarter decisions, automated work',
+  Cloud: 'AWS, Azure, and GCP',
+  Engineering: 'Quality software at scale',
+};
+
+/** Capabilities as tall paired cards (red / black, alternating): name, subtitle, summary, a button,
+ *  then the services inside as a list. */
 function Capabilities({ items }) {
   return (
-    <ul className="capb">
-      {items.map((c, i) => (
-        <li key={c.title} className="capb-card" data-reveal style={{ '--d': `${i * 80}ms` }}>
-          <a href={'#' + (SERVICE_PATH[c.title] || '/services')}>
-            <span className="capb-top">
-              <span className="capb-ico"><Icon name={c.icon} /></span>
-              <span className="capb-num">{pad2(i + 1)}</span>
-            </span>
-            <h3 className="capb-title">{c.title}</h3>
-            <p className="capb-text">{CAP_COPY[c.title] || c.description}</p>
-            <span className="capb-tags">
-              {c.items.map(s => <span key={s}>{s}</span>)}
-            </span>
-            <CardCta>Explore {c.title}</CardCta>
-          </a>
-        </li>
-      ))}
+    <ul className="capd">
+      {items.map((c, i) => {
+        const tone = (i === 0 || i === 3) ? 'red' : 'dark';
+        return (
+          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${(i % 2) * 90}ms` }}>
+            <div className="capd-head">
+              <span className="capd-ico"><Icon name={c.icon} /></span>
+              <h3 className="capd-title">{c.title}</h3>
+              <p className="capd-sub">{CAP_SUB[c.title]}</p>
+              <p className="capd-text">{CAP_COPY[c.title] || c.description}</p>
+              <a className="capd-btn" href={'#' + (SERVICE_PATH[c.title] || '/services')}>Explore {c.title}<ArrowRight size={16} aria-hidden="true" /></a>
+            </div>
+            <ol className="capd-list">
+              {c.items.map((s, k) => (
+                <li key={s} style={{ '--k': k }}><span>{pad2(k + 1)}</span>{s}</li>
+              ))}
+            </ol>
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-/** Business outcomes as a grid of tiles that rise in one after another. */
-function Outcomes({ list }) {
+// Outcomes grouped into three themes; each links to the service that delivers it.
+const OUTCOME_GROUPS = [
+  { name: 'Grow faster', tone: 'red', items: ['Accelerate innovation', 'Enhance digital customer experiences'] },
+  { name: 'Modernize the core', tone: 'ink', items: ['Modernize legacy systems', 'Enable cloud scalability'] },
+  { name: 'Run smarter', tone: 'deep', items: ['Build AI-powered platforms', 'Drive operational efficiency'] },
+];
+const OUTCOME_LINK = {
+  'Accelerate innovation': '/services/digital-engineering',
+  'Enhance digital customer experiences': '/services/digital-engineering',
+  'Modernize legacy systems': '/services/digital-engineering',
+  'Enable cloud scalability': '/services/cloud',
+  'Build AI-powered platforms': '/services/artificial-intelligence',
+  'Drive operational efficiency': '/services/engineering',
+};
+
+/** A small stepped block of bars that fades out to the right and down; the bars draw in on reveal. */
+function Bars() {
+  const rows = [[1, .75, .5, .28, .1], [.75, .5, .28, .1], [.5, .28, .1], [.28, .1]];
   return (
-    <ol className="ocg">
-      {list.map((o, i) => (
-        <li key={o.text} className="ocg-tile" data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
-          <span className="ocg-ico"><Icon name={o.icon} /></span>
-          <span className="ocg-num">{pad2(i + 1)}</span>
-          <h3 className="ocg-title">{sentence(o.text)}</h3>
-          {OUTCOME_COPY[o.text] && <p className="ocg-text">{OUTCOME_COPY[o.text]}</p>}
-        </li>
+    <span className="ocx-bars" aria-hidden="true">
+      {rows.map((r, y) => (
+        <span key={y}>{r.map((a, x) => <i key={x} style={{ opacity: a, '--x': x, '--y': y }} />)}</span>
       ))}
-    </ol>
+    </span>
+  );
+}
+
+/** Business outcomes as ruled rows: a theme with its bar mark on the left, its outcomes in two columns. */
+function Outcomes({ list }) {
+  const byText = Object.fromEntries(list.map(o => [o.text, o]));
+  return (
+    <div className="ocx">
+      {OUTCOME_GROUPS.map(g => (
+        <section key={g.name} className={`ocx-row ocx-row--${g.tone}`} data-reveal>
+          <div className="ocx-side">
+            <h3 className="ocx-name">{g.name}</h3>
+            <Bars />
+          </div>
+          <ul className="ocx-items">
+            {g.items.filter(t => byText[t]).map(t => (
+              <li key={t}>
+                <h4 className="ocx-title">{sentence(t)}</h4>
+                <p className="ocx-text">{OUTCOME_COPY[t]}</p>
+                <a className="ocx-link" href={'#' + OUTCOME_LINK[t]}>Learn more <ArrowRight size={14} aria-hidden="true" /></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 
