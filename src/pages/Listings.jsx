@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { C, img } from '../lib/content.js';
-import { Hero } from '../components/Hero.jsx';
 import { Btn, Card, CardCta, Crumb, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
 import StarBorder from '../rb/StarBorder/StarBorder.jsx';
 import { CtaBlock } from './Home.jsx';
@@ -55,7 +54,7 @@ export function CaseStudiesIndex() {
   const [first] = C.caseStudies;
   return (
     <>
-      <Hero bg="tile" pattern="hex" mark={false} eyebrow="Case Studies" title="Real Results." accent="Real Impact." intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
+      <CenterHero page="Case Studies" title="Real Results." accent="Real Impact." tile="hex" intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
       <section className="sec light">
         <div className="wrap">
           <Featured p={first} base="case-studies" badge="Featured" cta="Read Case Study" tags />
@@ -89,6 +88,21 @@ function BlogMore() {
   );
 }
 
+/* Centred listing hero: page name, title with the accent words on a red highlight, intro,
+   and a faint repeating pattern framing it. Used by Blog, Case Studies and Solutions. */
+function CenterHero({ page, title, accent, intro, tile }) {
+  return (
+    <section className="sec light bl-hero">
+      <div className={`vh-tile vh-tile--${tile} bl-hero-tile`} aria-hidden="true" />
+      <div className="wrap bl-hero-in">
+        <Crumb current={page} />
+        <h1 className="bl-title">{title} <mark>{accent}</mark></h1>
+        <p className="bl-lead">{intro}</p>
+      </div>
+    </section>
+  );
+}
+
 /* Blog index in a quiet editorial layout: centred title, topic filters, one wide featured
    post and a bordered grid. No images: type, tags and a rose panel carry each post. */
 export function BlogIndex() {
@@ -98,14 +112,7 @@ export function BlogIndex() {
   const [lead, ...rest] = posts;
   return (
     <>
-      <section className="sec light bl-hero">
-        <div className="vh-tile vh-tile--chevron bl-hero-tile" aria-hidden="true" />
-        <div className="wrap bl-hero-in">
-          <Crumb current="Blog" />
-          <h1 className="bl-title">Insights &amp; <mark>Perspectives</mark></h1>
-          <p className="bl-lead">Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team.</p>
-        </div>
-      </section>
+      <CenterHero page="Blog" title="Insights &" accent="Perspectives" tile="chevron" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
       <section className="sec light bl-body">
         <div className="wrap">
           <div className="bl-filters" role="group" aria-label="Filter articles by topic">
@@ -152,7 +159,7 @@ export function BlogIndex() {
 export function SolutionsIndex() {
   return (
     <>
-      <Hero bg="tile" pattern="cubes" mark={false} eyebrow="Solutions" title="Accelerate with" accent="Proven Solutions" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
+      <CenterHero page="Solutions" title="Accelerate with" accent="Proven Solutions" tile="cubes" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
       <section className="sec light">
         <div className="wrap sol-rows">
           {C.solutions.map(p => (

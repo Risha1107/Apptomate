@@ -1253,10 +1253,11 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .bl-hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .bl-hero .crumb { margin-bottom: 22px; }
 .bl-title { margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 1; letter-spacing: -.045em; font-weight: 600; color: var(--ink); }
-.bl-title mark { background: var(--ember); color: #fff; padding: 0 .16em .05em; display: inline-block; line-height: 1.02; border-radius: .14em; }
+.bl-title mark { background: var(--ember); color: #fff; padding: 0 .16em .05em; display: inline-block; line-height: 1.02; border-radius: 0; }
 .bl-lead { max-width: 560px; margin: 26px auto 0; font-size: 17px; line-height: 1.6; color: var(--on-light-2); }
 
-.bl-body { padding-top: 0; }
+.bl-body { padding-top: clamp(40px, 5vw, 64px); }
+.bl-title { max-width: 16ch; text-wrap: balance; }
 .bl-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px; }
 .bl-filter { height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair);
   font: 500 14.5px/1 var(--font); letter-spacing: -.01em; color: var(--on-light-2); cursor: pointer;
@@ -1302,3 +1303,4 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
   .bl-filters { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .bl-card, .bl-feature, .bl-more-ico { transition: none; } }
+.bl-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff); }
