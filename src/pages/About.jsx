@@ -11,15 +11,75 @@ const face = (i, w, h) => `https://images.unsplash.com/${FACES[i % FACES.length]
 const TEAM_PHOTO =
   'https://images.unsplash.com/photo-1770777843445-2a1621b1201d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB0ZWFtd29yayUyMGNvbGxhYm9yYXRpb258ZW58MXx8fHwxNzczMTIyOTU4fDA&ixlib=rb-4.1.0&q=80&w=1080';
 
-// Stat values: a number gets its suffix set smaller ("6 Continents" → 6 + Continents); words stay as they are.
+// Stat values: a number gets its suffix set smaller ("6 Continents" -> 6 + Continents) and counts up when it
+// scrolls into view (a year counts the last 20 years up to it); words just rise in.
 function StatValue({ value }) {
   const m = String(value).match(/^(\d+)(\+?)\s*(.*)$/);
-  if (!m) return value;
+  const ref = useRef(null);
+  const target = m ? Number(m[1]) : 0;
+  const from = target >= 1900 ? target - 20 : 0;
+  const [n, setN] = useState(m ? target : 0);
+  const isNum = Boolean(m);
+  useEffect(() => {
+    const el = ref.current;
+    if (!isNum || !el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    setN(from);
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const dur = 1600;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 4);
+        setN(Math.round(from + (target - from) * eased));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [isNum, from, target]);
+  if (!m) return <span className="stat-word">{value}</span>;
   return (
-    <>
-      {m[1]}{m[2]}
-      {m[3] && <small>{m[3]}</small>}
-    </>
+    <span ref={ref} className="stat-count" aria-label={String(value)}>
+      <span aria-hidden="true" style={{ minWidth: `${m[1].length}ch` }}>{n}{m[2]}</span>
+      {m[3] && <small aria-hidden="true">{m[3]}</small>}
+    </span>
+  );
+}
+
+/** A sentence whose words light up from faint to ink one by one as it scrolls through the viewport. */
+function ScrollWords({ text, accent = [] }) {
+  const ref = useRef(null);
+  const words = text.split(' ');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const spans = [...el.querySelectorAll('.sw-word')];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { spans.forEach(s => s.style.setProperty('--lit', 1)); return undefined; }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.3 + r.height * 0.4)));
+      const pos = p * spans.length;
+      spans.forEach((s, i) => s.style.setProperty('--lit', Math.min(1, Math.max(0, pos - i)).toFixed(3)));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+  }, [text]);
+  return (
+    <span ref={ref} className="sw">
+      {words.map((w, i) => (
+        <span key={i} className={`sw-word ${accent.includes(i) ? 'is-accent' : ''}`}>{w}{i < words.length - 1 ? ' ' : ''}</span>
+      ))}
+    </span>
   );
 }
 
@@ -113,7 +173,7 @@ export default function About() {
             <blockquote className="manifesto-quote">
               <span className="manifesto-mark" aria-hidden="true">“</span>
               <p className="manifesto-text">
-                We redefine organizational user experience and make our clients reimagine their future with uplifting of their business values from unexpected to expected.
+                <ScrollWords text="We redefine organizational user experience and make our clients reimagine their future with uplifting of their business values from unexpected to expected." accent={[19, 20, 21]} />
               </p>
             </blockquote>
           </div>

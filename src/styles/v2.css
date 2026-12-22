@@ -946,3 +946,12 @@ html.is-intro, html.is-intro body { overflow: hidden; }
   opacity: 0; transform: translateY(-40%) translateX(30px); transition: opacity .5s, transform .8s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
 .vp-panel.is-open .vp-big { opacity: 1; transform: translateY(-58%); transition-delay: .3s; }
 @media (max-width: 900px) { .vp-big { font-size: 120px; top: auto; bottom: -18px; transform: none; } .vp-panel.is-open .vp-big { transform: none; } }
+
+/* About: counting stats and the scroll-lit statement */
+.stat-count > span { display: inline-block; font-variant-numeric: tabular-nums; text-align: left; }
+.stat-word { display: inline-block; animation: stat-word-in .9s cubic-bezier(.22, 1, .36, 1) both; }
+.sec--stats .is-pending .stat-word { animation: none; opacity: 0; }
+@keyframes stat-word-in { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+.sw-word { --lit: 0; color: color-mix(in srgb, var(--ink) calc(14% + var(--lit) * 86%), transparent); transition: color .15s linear; }
+.sw-word.is-accent { color: color-mix(in srgb, var(--ember) calc(14% + var(--lit) * 86%), transparent); }
+@media (prefers-reduced-motion: reduce) { .stat-word { animation: none; } }
