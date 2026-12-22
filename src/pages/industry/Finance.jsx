@@ -57,31 +57,23 @@ function Capabilities() {
   );
 }
 
-/** Solutions: a bento grid, the first and last tiles wide and dark. */
+/** Solutions: a plain three-column grid. Each solution leads with a large number in the number face;
+ *  hovering fills the number red and draws a line under the card. */
 function Solutions() {
   const S = FIN.solutions;
   return (
     <section className="sec light-3 fs-sec">
       <div className="wrap">
         <Head {...S} />
-        <ul className="fb">
+        <ol className="fn">
           {S.items.map((s, i) => (
-            <li key={s.title} className={`fb-card fb-card--${i}`} data-reveal style={{ '--d': `${(i % 3) * 80}ms` }}>
-              <div className="fb-top">
-                <span className="fb-ico"><Icon name={s.icon} /></span>
-                <span className="fb-num">{pad(i + 1)}</span>
-              </div>
-              <h3 className="fb-title">{s.title}</h3>
-              <p className="fb-text">{s.text}</p>
-              <ArrowUpRight className="fb-go" size={20} aria-hidden="true" />
-              {(i === 0 || i === 5) && (
-                <svg className="fb-art" viewBox="0 0 200 80" aria-hidden="true">
-                  {[14, 26, 20, 38, 30, 50, 44, 62, 56, 72].map((h, k) => <rect key={k} x={k * 20 + 4} y={80 - h} width="12" height={h} rx="3" />)}
-                </svg>
-              )}
+            <li key={s.title} className="fn-item" data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
+              <span className="fn-num" aria-hidden="true">{pad(i + 1)}</span>
+              <h3 className="fn-title">{s.title}</h3>
+              <p className="fn-text">{s.text}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

@@ -1019,33 +1019,19 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .fs-head--dark .fs-title { color: #fff; }
 .fs-head--dark .fs-intro { color: rgba(255, 255, 255, .66); }
 
-/* Solutions: bento */
-.fb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.fb-card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 250px; padding: 28px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair);
-  transition: transform .45s var(--ease), box-shadow .45s, opacity .7s, translate .8s cubic-bezier(.22, 1, .36, 1); transition-delay: 0s, 0s, var(--d, 0s), var(--d, 0s); }
-.fb-card--0 { grid-column: span 2; background: var(--ink); color: #fff; box-shadow: none; }
-.fb-card--5 { grid-column: span 3; background: linear-gradient(110deg, var(--ember) 0%, #c8102e 100%); color: #fff; box-shadow: none; min-height: 210px; }
-.fb-card.is-pending { opacity: 0; translate: 0 24px; }
-.fb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
-.fb-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--rose); color: var(--ember-ink); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
-.fb-ico svg { width: 22px; height: 22px; }
-.fb-card--0 .fb-ico, .fb-card--5 .fb-ico { background: rgba(255, 255, 255, .14); color: #fff; }
-.fb-num { font-size: 13px; font-weight: 600; color: var(--on-light-3); font-variant-numeric: tabular-nums; }
-.fb-card--0 .fb-num, .fb-card--5 .fb-num { color: rgba(255, 255, 255, .6); }
-.fb-title { margin: 40px 0 0; font-size: 21px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 650; max-width: 22ch; position: relative; z-index: 1; }
-.fb-card--0 .fb-title, .fb-card--5 .fb-title { font-size: clamp(24px, 2.2vw, 30px); }
-.fb-text { margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--on-light-2); max-width: 46ch; position: relative; z-index: 1; }
-.fb-card--0 .fb-text, .fb-card--5 .fb-text { color: rgba(255, 255, 255, .78); }
-.fb-go { position: absolute; right: 26px; bottom: 26px; color: var(--ember); opacity: 0; transform: translate(-6px, 6px); transition: opacity .3s, transform .4s var(--ease); }
-.fb-card--0 .fb-go, .fb-card--5 .fb-go { color: #fff; }
-.fb-art { position: absolute; right: 24px; bottom: 24px; width: 42%; max-width: 260px; height: auto; fill: currentColor; opacity: .12; transition: opacity .4s; }
-.fb-card--0 .fb-art { fill: var(--ember); opacity: .55; }
-.fb-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(11, 11, 12, .35), inset 0 0 0 1px var(--hair); }
-.fb-card--0:hover, .fb-card--5:hover { box-shadow: 0 24px 48px -24px rgba(200, 16, 46, .45); }
-.fb-card:hover .fb-ico { transform: rotate(-8deg) scale(1.08); }
-.fb-card:hover .fb-go { opacity: 1; transform: none; }
-.fb-card--0:hover .fb-go, .fb-card--5:hover .fb-go { opacity: 0; }
-.fb-card:hover .fb-art { opacity: .8; }
+/* Solutions: numbered three-column grid */
+.fn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); row-gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.fn-item { position: relative; padding: 28px 0 36px; border-top: 1px solid var(--hair); transition: opacity .7s, translate .8s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0s); }
+.fn-item.is-pending { opacity: 0; translate: 0 24px; }
+.fn-item::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.fn-num { display: block; font-size: clamp(88px, 8vw, 128px) !important; line-height: .8; color: transparent; -webkit-text-stroke: 1.4px rgba(200, 16, 46, .45); transition: color .45s, -webkit-text-stroke-color .45s, transform .6s var(--ease); transform-origin: left bottom; }
+.fn-title { margin: 28px 0 0; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); max-width: 22ch; }
+.fn-text { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--on-light-2); max-width: 38ch; }
+.fn-item:hover::before { transform: scaleX(1); }
+.fn-item:hover .fn-num { color: var(--ember); -webkit-text-stroke-color: var(--ember); transform: translateY(-4px); }
+@media (max-width: 1000px) { .fn { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .fn { grid-template-columns: 1fr; } .fn-num { font-size: 80px !important; } .fn-title { margin-top: 20px; } }
+@media (prefers-reduced-motion: reduce) { .fn-item, .fn-num, .fn-item::before { transition: none; } }
 
 /* Technology: dark grid */
 .ft { position: relative; padding-block: clamp(80px, 9vw, 128px); background: #0b0b0c; color: #fff; overflow: hidden; }
@@ -1083,21 +1069,17 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 
 @media (max-width: 1000px) {
   .fs-head { grid-template-columns: 1fr; gap: 18px; }
-  .fb { grid-template-columns: 1fr 1fr; }
-  .fb-card--0, .fb-card--5 { grid-column: span 2; }
   .ft-grid { grid-template-columns: 1fr 1fr; }
   .fg { grid-template-columns: 1fr; }
   .fg-side { position: static; }
 }
 @media (max-width: 640px) {
-  .fb { grid-template-columns: 1fr; }
-  .fb-card--0, .fb-card--5 { grid-column: auto; }
   .ft-grid { grid-template-columns: 1fr; }
   .fg-row { grid-template-columns: 48px 1fr; }
   .fg-num { font-size: 34px; }
   .fg-ico { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .fb-card, .ft-cell, .fg-row { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ft-cell, .fg-row { transition: none; } }
 .ft-loop { color: var(--ink); }
 
 /* Numbers: Humane (falls back to Bebas Neue until a licensed Humane file is added) */
@@ -1106,12 +1088,12 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .fcard-num, .irow-num, .tab-num, .tabs-count, .spot-big, .spot-item-num, .acc-num, .step-num, .capx-count, .oc-num, .svc-card-num,
 .stat-value, .stat-value small, .stat-count, .stat-count > span, .capb-num, .ocg-num, .hp-num, .vp-num, .vp-big, .cap-num, .swap-num, .swap-card-count,
 .tl-num, .mv-num, .tl-node-num, .cpanel-num, .glow-num, .pixset-num, .platform-num, .solgrid-num,
-.fh-num, .fb-num, .fg-num {
+.fh-num, .fn-num, .fg-num {
   font-family: var(--num) !important; font-weight: 700; font-style: normal; letter-spacing: .01em; font-variant-numeric: normal; font-feature-settings: normal;
 }
 /* the face is tall and narrow: small numeric labels need more size to read */
 .fcard-num, .irow-num, .tab-num, .spot-item-num, .acc-num, .step-num, .oc-num, .svc-card-num, .capb-num, .ocg-num, .vp-num, .cap-num, .swap-num,
-.tl-num, .mv-num, .cpanel-num, .glow-num, .pixset-num, .platform-num, .solgrid-num, .fb-num { font-size: 22px !important; line-height: 1; }
+.tl-num, .mv-num, .cpanel-num, .glow-num, .pixset-num, .platform-num, .solgrid-num { font-size: 22px !important; line-height: 1; }
 .hp-num { font-size: 26px !important; }
 .fg-num { font-size: 64px; -webkit-text-stroke: 1.2px rgba(200, 16, 46, .55); }
 
