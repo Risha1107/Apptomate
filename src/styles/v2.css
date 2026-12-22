@@ -1433,3 +1433,11 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
   .bl-grid:not(.bl-grid--2) > li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 }
 @media (min-width: 721px) { .bl-grid--2 > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Home Real-World Impact: case study cards in the Solutions card style */
+.cc-card a.cc-sl { gap: 0; }
+.cc-sl-title { font-size: clamp(24px, 2.2vw, 30px); }
+.cc-sl .sl-points li { align-items: flex-start; font-weight: 500; line-height: 1.5; }
+.cc-sl .sl-points svg { margin-top: 1px; }
+.cc-sl .bl-more { margin-top: auto; }
+.cc-track { padding: 4px 2px 18px; }

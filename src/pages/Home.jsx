@@ -1,7 +1,8 @@
 import SunriseScene from '../components/SunriseScene.jsx';
 import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { C, clientLogoSvg, img } from '../lib/content.js';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { C, clientLogoSvg } from '../lib/content.js';
+import { outcomeOf } from '../lib/cases.js';
 import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
 import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
@@ -246,7 +247,8 @@ function Outcomes({ list }) {
   );
 }
 
-const industryOf = link => C.caseStudies.find(c => link.endsWith('/' + c.slug))?.industry;
+const caseOf = link => C.caseStudies.find(c => link.endsWith('/' + c.slug));
+const CASE_SHAPES = ['hexagon', 'circle', 'diamond', 'plus', 'triangle', 'square'];
 
 /** Case studies in a scroll-snap row with previous / next buttons. */
 function CaseCarousel({ list }) {
@@ -273,18 +275,34 @@ function CaseCarousel({ list }) {
       </div>
       <ul className="cc-track" ref={track} onScroll={sync}>
         {list.map((s, i) => (
-          <li key={s.title} className="cc-card" data-reveal style={{ '--d': `${i * 60}ms` }}>
-            <a href={'#' + s.link}>
-              <div className="photo cc-photo"><img src={img(s.image, 900)} alt="" loading="lazy" decoding="async" /></div>
-              <span className="cc-tag">{industryOf(s.link) || `${pad2(i + 1)} / ${pad2(list.length)}`}</span>
-              <h3 className="cc-title">{s.title}</h3>
-              <p className="cc-sum">{s.summary}</p>
-              <CardCta>Read Case Study</CardCta>
-            </a>
-          </li>
+          <CaseCard key={s.title} s={s} i={i} />
         ))}
       </ul>
     </div>
+  );
+}
+
+/** One case study in the Solutions card style: faint shape mark, industry pill, title, summary,
+ *  its outcome as a checked line, tags, and the red arrow chip. The first card is ink. */
+function CaseCard({ s, i }) {
+  const cs = caseOf(s.link);
+  const outcome = cs && outcomeOf(cs);
+  return (
+    <li className="cc-card" data-reveal style={{ '--d': `${i * 60}ms` }}>
+      <a className={`sl-card cc-sl ${i === 0 ? 'sl-card--ink' : ''}`} href={'#' + s.link}>
+        <span className={`sl-mark fh-shape--${CASE_SHAPES[i % CASE_SHAPES.length]}`} aria-hidden="true" />
+        <span className="bl-card-topic sl-pill">{cs?.industry || 'Case study'}</span>
+        <h3 className="sl-title cc-sl-title">{s.title}</h3>
+        <p className="sl-sum">{s.summary}</p>
+        {outcome && (
+          <ul className="sl-points">
+            <li><Check size={16} strokeWidth={2.4} aria-hidden="true" />{outcome}</li>
+          </ul>
+        )}
+        {cs?.tags && <ul className="sl-tags">{cs.tags.slice(0, 3).map(x => <li key={x}>{x}</li>)}</ul>}
+        <span className="bl-more">Read case study<span className="bl-more-ico" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span></span>
+      </a>
+    </li>
   );
 }
 
