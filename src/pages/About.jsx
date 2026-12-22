@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { C, img } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
-import { Btn, Eyebrow, Heading, Icon, Photo, SectionHead } from '../components/ui.jsx';
+import { Btn, Heading, Icon, Photo, SectionHead } from '../components/ui.jsx';
 import { CtaBlock } from './Home.jsx';
 
 // Placeholder portraits (Unsplash) until the client sends real headshots.
@@ -103,7 +103,6 @@ function ValuePanels({ list }) {
       {list.map((v, i) => (
         <li key={v.title} className={`vp-panel ${open === i ? 'is-open' : ''}`} style={{ '--i': i }}>
           <button type="button" className="vp-hit" aria-expanded={open === i} onPointerEnter={() => pick(i)} onFocus={() => pick(i)} onClick={() => pick(i)}>
-            <span className="vp-num">{String(i + 1).padStart(2, '0')}</span>
             <span className="vp-ico"><Icon name={v.icon} /></span>
             <span className="vp-title">{v.title}</span>
             <span className="vp-body"><span className="vp-desc">{v.description}</span></span>
@@ -121,29 +120,44 @@ export default function About() {
   return (
     <>
       <Hero
+        bg="photo"
+        bgPhoto={img(TEAM_PHOTO, 2000)}
+        mark={false}
         eyebrow="About Us"
         title="Pioneering Digital Transformation"
         intro="A Global IT & Software Consulting Company with roots dating back to 2009, focused on bringing conventional and digital solutions for diversified businesses across the planet."
       />
 
-      <section className="sec light">
-        <div className="wrap story">
-          <div className="story-text">
-            <Eyebrow>Our Story</Eyebrow>
-            <Heading text="Building Tomorrow's Technology Today" />
-            <p className="lead">
-              Apptomate is a Global IT / Software Consulting and Management Company with roots dated back to 2009 focused on bringing conventional and digital solutions for diversified businesses across the planet. We have proven tracks transforming Engineering, Technology and process of defining both with consistent innovation and renovation.
+      <section className="sec light ast">
+        <div className="wrap">
+          <h2 className="ast-title" data-reveal>Building Tomorrow's <span>Technology Today</span></h2>
+          <div className="ast-grid">
+            <p className="ast-lead" data-reveal>
+              Apptomate is a global IT and software consulting and management company, founded in 2009. We bring conventional and
+              digital solutions to diversified businesses around the world, with a proven record of transforming engineering,
+              technology and process through constant innovation.
             </p>
-            <p className="body">
-              Comprehensive portfolio of our services with global presence stretched over 6 continents serving clients making us globally recognized to withstand our values in promise and modern solutions.
-            </p>
-            <p className="body">
-              Our idea preneurs have strong and deep rooted command over technology, making us alienated for our products and services quality over competitors. We joined hands from 140+ countries serving the following areas — ERP, IT infrastructure, Engineering, R&amp;D and Business services bring expertise under a single roof to help the clients in breaking the stereotypes with heirloom to fill the space which is unaddressed.
-            </p>
+            <div className="ast-cols">
+              <div className="ast-col" data-reveal style={{ '--d': '80ms' }}>
+                <span className="ast-ico"><Icon name={{ icon: 'globe' }} /></span>
+                <h3>Recognized worldwide</h3>
+                <p>Our services reach clients on six continents, and we're known for standing by our values and delivering modern solutions.</p>
+              </div>
+              <div className="ast-col" data-reveal style={{ '--d': '160ms' }}>
+                <span className="ast-ico"><Icon name={{ icon: 'lightbulb' }} /></span>
+                <h3>Quality that sets us apart</h3>
+                <p>Our idea-preneurs bring a deep command of technology, and that sets the quality of our products and services apart.</p>
+              </div>
+              <div className="ast-col" data-reveal style={{ '--d': '240ms' }}>
+                <span className="ast-ico"><Icon name={{ icon: 'layers' }} /></span>
+                <h3>Everything under one roof</h3>
+                <p>With people from 140+ countries, we help clients break with convention and fill the gaps others leave unaddressed.</p>
+              </div>
+            </div>
           </div>
-          <div className="story-photo">
-            <Photo src={img(TEAM_PHOTO, 1200)} alt="Apptomate Team" />
-          </div>
+          <ul className="ast-areas" data-reveal aria-label="Areas we serve">
+            {['ERP', 'IT infrastructure', 'Engineering', 'R&D', 'Business services'].map(a => <li key={a}>{a}</li>)}
+          </ul>
         </div>
       </section>
 
