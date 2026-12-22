@@ -12,7 +12,9 @@ import { HeroShapes } from './HeroShapes.jsx';
 export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
-      {bg === 'pattern' ? (
+      {bg === 'tile' ? (
+        <div className={`vh-tile vh-tile--${pattern}`} aria-hidden="true" />
+      ) : bg === 'pattern' ? (
         <HeroShapes variant={pattern} />
       ) : bg === 'photo' && bgPhoto ? (
         <div className="vh-photo-bg" aria-hidden="true"><img src={bgPhoto} alt="" /></div>
