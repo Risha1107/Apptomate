@@ -1,11 +1,5 @@
 import { C, img } from '../lib/content.js';
 import { BRAND } from '../lib/brands.js';
-
-// Illustrations for the mission card (unDraw, free for commercial use, recoloured to the brand red).
-const ART = Object.fromEntries(
-  Object.entries(import.meta.glob('../assets/illustrations/*.svg', { eager: true, query: '?url', import: 'default' }))
-    .map(([path, url]) => [path.split('/').pop().replace('.svg', ''), url])
-);
 import { Btn, Eyebrow, Heading, Photo, SectionHead } from '../components/ui.jsx';
 import { BentoSection, SwapSection } from '../components/SectionLayouts.jsx';
 import { GlowGrid, PixelSet, SolutionGrid, TechLoop, TechStack } from '../components/RbSections.jsx';
@@ -64,9 +58,7 @@ export function IndustrySections({ slug }) {
                   <p className="lead">{s.intro}</p>
                   {cta && <Btn to={cta.to}>{cta.label}</Btn>}
                 </div>
-                {ART[slug] ? (
-                  <div className="mission-art"><img src={ART[slug]} alt={im?.alt || ''} width="800" height="600" loading="lazy" /></div>
-                ) : im && <div className="mission-photo"><Photo src={img(im.src, 1200)} alt={im.alt} /></div>}
+                {im && <div className="mission-photo"><Photo src={img(im.src, 1200)} alt={im.alt} /></div>}
               </div>
             </section>
           );
