@@ -59,6 +59,7 @@ export default function Careers() {
   return (
     <>
       <section className="sec light ct">
+        <div className="vh-pattern vh-pattern--grid" aria-hidden="true" />
         <div className="wrap ct-grid">
           <div className="ct-copy">
             <Crumb current="Careers" />

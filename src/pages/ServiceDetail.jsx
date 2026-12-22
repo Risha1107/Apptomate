@@ -80,17 +80,14 @@ function SectionBody({ s }) {
   );
 }
 
-// Hero background overrides where the page's own photo carries a third-party logo.
-const HERO_BG = { cloud: C.caseStudies[3].image };
-
 export default function ServiceDetail({ slug }) {
   const P = C.services[slug];
   const h = P.hero;
   return (
     <>
       <Hero
-        bg="photo"
-        bgPhoto={img(HERO_BG[slug] || h.images?.[0]?.src, 2000)}
+        bg="pattern"
+        pattern="dots"
         mark={false}
         eyebrow={h.eyebrow}
         title={h.titleParts[0]}

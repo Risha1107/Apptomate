@@ -8,10 +8,12 @@ import { Crumb } from './ui.jsx';
  * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
  * The old `fx`, `sideScrim`, `overlay` and `foot` props are accepted and ignored.
  */
-export function Hero({ bg = 'none', bgPhoto, mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
+export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
-      {bg === 'photo' && bgPhoto ? (
+      {bg === 'pattern' ? (
+        <div className={`vh-pattern vh-pattern--${pattern}`} aria-hidden="true" />
+      ) : bg === 'photo' && bgPhoto ? (
         <div className="vh-photo-bg" aria-hidden="true"><img src={bgPhoto} alt="" /></div>
       ) : bg === 'lines' ? (
         <div className="vh-lines" aria-hidden="true">

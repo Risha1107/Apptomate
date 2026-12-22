@@ -52,6 +52,7 @@ export default function Contact() {
   return (
     <>
       <section className="sec light ct">
+        <div className="vh-pattern vh-pattern--dots" aria-hidden="true" />
         <div className="wrap ct-grid">
           <div className="ct-copy">
             <Crumb current="Contact Us" />

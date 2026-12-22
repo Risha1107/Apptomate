@@ -1,4 +1,4 @@
-import { C, img } from '../lib/content.js';
+import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { CardCta, Icon } from '../components/ui.jsx';
 import { pad2 } from '../lib/format.js';
@@ -8,8 +8,8 @@ export default function ServicesIndex() {
   return (
     <>
       <Hero
-        bg="photo"
-        bgPhoto={img(C.services['digital-engineering'].hero.images[0].src, 2000)}
+        bg="pattern"
+        pattern="grid"
         mark={false}
         eyebrow="Our Services"
         title="Technology Solutions That Drive Growth"
