@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { C, clientLogo, img } from '../lib/content.js';
 import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
+import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
@@ -25,8 +26,8 @@ export default function Home() {
         bg="lines"
         mark={false}
         center
-        title="Ship Enterprise Software"
-        accent="Faster"
+        title="Your Onshore Partner for"
+        accent={<WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" />}
         intro="Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner."
         actions={<Btn to="/contact">Let&apos;s Talk</Btn>}
       />
@@ -56,7 +57,13 @@ export default function Home() {
       </section>
 
       {/* Delivery approach */}
-      <section className="sec light">
+      <section className="sec light sec--flow">
+        <div className="flow-bg" aria-hidden="true">
+          <span className="flow-dots" />
+          <span className="flow-orb flow-orb--a" />
+          <span className="flow-orb flow-orb--b" />
+          <span className="flow-orb flow-orb--c" />
+        </div>
         <div className="wrap">
           <SectionHead
             variant="center"
