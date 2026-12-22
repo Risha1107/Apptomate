@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { C, img } from '../lib/content.js';
+import { outcomeOf } from '../lib/cases.js';
 import { Btn, Card, CardCta, Crumb, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
 import StarBorder from '../rb/StarBorder/StarBorder.jsx';
 import { CtaBlock } from './Home.jsx';
@@ -50,22 +51,57 @@ function Featured({ p, base, badge, cta, tags }) {
   );
 }
 
+/* Case Studies without photos: topic filters, a dark featured story with its outcome on a rose
+   panel, then the rest as cards that each show the industry, service and outcome. */
 export function CaseStudiesIndex() {
-  const [first] = C.caseStudies;
+  const ALL = 'All work';
+  const topics = [ALL, ...new Set(C.caseStudies.map(p => p.service))];
+  const [topic, setTopic] = useState(ALL);
+  const list = topic === ALL ? C.caseStudies : C.caseStudies.filter(p => p.service === topic);
+  const [lead, ...rest] = list;
+  const leadOut = lead && outcomeOf(lead);
   return (
     <>
       <CenterHero page="Case Studies" title="Real Results." accent="Real Impact." tile="hex" intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
-      <section className="sec light">
+      <section className="sec light bl-body">
         <div className="wrap">
-          <Featured p={first} base="case-studies" badge="Featured" cta="Read Case Study" tags />
-        </div>
-      </section>
-      <section className="sec light-2">
-        <div className="wrap">
-          <SectionHead eyebrow="All Case Studies" title="Explore Our Work" />
-          <div className="listing">
-            {C.caseStudies.map(p => <PostCard key={p.slug} p={p} base="case-studies" />)}
+          <div className="bl-filters" role="group" aria-label="Filter case studies by service">
+            {topics.map(t => (
+              <button key={t} type="button" className={`bl-filter ${t === topic ? 'is-on' : ''}`} aria-pressed={t === topic} onClick={() => setTopic(t)}>{t}</button>
+            ))}
           </div>
+          {lead && (
+            <a className="cs-feature" href={`#/case-studies/${lead.slug}`} key={lead.slug}>
+              <div className="cs-feature-main">
+                <span className="cs-ring" aria-hidden="true" />
+                <p className="cs-pills"><span>Featured</span><span>{lead.industry}</span><span>{lead.service}</span></p>
+                <h2 className="cs-feature-title">{lead.title}</h2>
+                <p className="cs-feature-sum">{lead.summary}</p>
+                <p className="bl-meta cs-meta">{lead.readTime}<span aria-hidden="true">·</span>{lead.date}</p>
+              </div>
+              <div className="cs-feature-side">
+                {leadOut && (<><span className="cs-out-k">The outcome</span><p className="cs-out">{leadOut}</p></>)}
+                <ul className="bl-feature-tags">{lead.tags.map(x => <li key={x}>{x}</li>)}</ul>
+                <BlogMore label="Read case study" />
+              </div>
+            </a>
+          )}
+          {rest.length > 0 && (
+            <ul className={`bl-grid ${rest.length % 3 !== 0 && rest.length % 2 === 0 ? 'bl-grid--2' : ''}`}>
+              {rest.map((p, i) => (
+                <li key={p.slug} data-reveal style={{ '--d': `${(i % 3) * 70}ms` }}>
+                  <a className="bl-card cs-card" href={`#/case-studies/${p.slug}`}>
+                    <span className="bl-card-topic">{p.industry}</span>
+                    <p className="bl-meta">{p.service}<span aria-hidden="true">·</span>{p.readTime}</p>
+                    <h3 className="bl-card-title">{p.title}</h3>
+                    <p className="bl-sum">{p.summary}</p>
+                    {outcomeOf(p) && <p className="cs-card-out"><b>The outcome</b>{outcomeOf(p)}</p>}
+                    <BlogMore label="Read case study" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
       <CtaBlock title="Have a Similar Challenge?" text="Let's discuss how Apptomate can help solve your technology challenges and drive measurable business outcomes." cta="Contact Us" />
@@ -79,10 +115,10 @@ function BlogMeta({ p }) {
   return <p className="bl-meta">{p.readTime}<span aria-hidden="true">·</span>{p.date}</p>;
 }
 
-function BlogMore() {
+function BlogMore({ label = 'Read more' }) {
   return (
     <span className="bl-more">
-      Read more
+      {label}
       <span className="bl-more-ico" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span>
     </span>
   );
@@ -156,28 +192,35 @@ export function BlogIndex() {
   );
 }
 
+const SOL_SHAPES = ['hexagon', 'circle', 'diamond', 'plus'];
+
+/* Solutions without photos: a 2 x 2 grid of cards. Each shows its service, summary, the first
+   three things it covers and its tags, with a large faint shape as its mark. */
 export function SolutionsIndex() {
   return (
     <>
       <CenterHero page="Solutions" title="Accelerate with" accent="Proven Solutions" tile="cubes" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
-      <section className="sec light">
-        <div className="wrap sol-rows">
-          {C.solutions.map(p => (
-            <a key={p.slug} href={`#/solutions/${p.slug}`} className="sol-row">
-              <Photo src={img(p.image, 1400)} alt={p.title} />
-              <div className="sol-text">
-                <Eyebrow>{p.service}</Eyebrow>
-                <h2 className="h2">{p.title}</h2>
-                <p className="body">{p.summary}</p>
-                <ul className="sol-points">
-                  {p.content.sections.slice(0, 3).map(s => (
-                    <li key={s.heading}><Icon name="ph-check-circle" />{s.heading}</li>
-                  ))}
-                </ul>
-                <span className="link link--accent">Learn More</span>
-              </div>
-            </a>
-          ))}
+      <section className="sec light bl-body">
+        <div className="wrap">
+          <ul className="sl-grid">
+            {C.solutions.map((p, i) => (
+              <li key={p.slug} data-reveal style={{ '--d': `${(i % 2) * 80}ms` }}>
+                <a className={`sl-card ${i === 0 ? 'sl-card--ink' : ''}`} href={`#/solutions/${p.slug}`}>
+                  <span className={`sl-mark fh-shape--${SOL_SHAPES[i % SOL_SHAPES.length]}`} aria-hidden="true" />
+                  <span className="bl-card-topic sl-pill">{p.service}</span>
+                  <h2 className="sl-title">{p.title}</h2>
+                  <p className="sl-sum">{p.summary}</p>
+                  <ul className="sl-points">
+                    {p.content.sections.slice(0, 3).map(s => (
+                      <li key={s.heading}><Check size={16} strokeWidth={2.4} aria-hidden="true" />{s.heading}</li>
+                    ))}
+                  </ul>
+                  <ul className="sl-tags">{p.tags.map(x => <li key={x}>{x}</li>)}</ul>
+                  <BlogMore label="Explore solution" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <CtaBlock title="Need a Custom Solution?" text="Our solutions are designed to be adapted to your specific business context. Let's discuss how we can tailor our frameworks to your needs." cta="Get in Touch" />

@@ -2,13 +2,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { Btn, Icon } from '../../components/ui.jsx';
 import { TechLoop } from '../../components/RbSections.jsx';
-import { ProofSection } from '../../components/Proof.jsx';
-import { casesFor } from '../../lib/cases.js';
+import { C } from '../../lib/content.js';
+import { casesFor, outcomeOf } from '../../lib/cases.js';
 import { CtaBlock } from '../Home.jsx';
 import { BRAND } from '../../lib/brands.js';
 import { FIN } from './financeCopy.js';
 
 const pad = n => String(n).padStart(2, '0');
+const SHAPES = ['circle', 'square', 'triangle', 'hexagon', 'diamond', 'plus', 'ring'];
 
 function Head({ title, intro, dark }) {
   return (
@@ -37,7 +38,7 @@ function Capabilities() {
               <li key={c.title} className={`fh-row ${on ? 'is-open' : ''}`} onPointerEnter={e => e.pointerType === 'mouse' && setOpen(i)}>
                 <h3 className="fh-h">
                   <button type="button" className="fh-btn" id={`fh-b-${i}`} aria-expanded={on} aria-controls={`fh-p-${i}`} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>
-                    <span className="fh-num">{pad(i + 1)}</span>
+                    <span className={`fh-shape fh-shape--${SHAPES[i % SHAPES.length]}`} aria-hidden="true" />
                     <span className="fh-title">{c.title}</span>
                     <ArrowUpRight className="fh-arrow" size={22} aria-hidden="true" />
                   </button>
@@ -115,7 +116,6 @@ function Benefits() {
         <ol className="fg-list">
           {S.items.map((b, i) => (
             <li key={b.title} className="fg-row" data-reveal style={{ '--d': `${i * 60}ms` }}>
-              <span className="fg-num">{pad(i + 1)}</span>
               <span className="fg-ico"><Icon name={b.icon} /></span>
               <div>
                 <h3 className="fg-title">{b.title}</h3>
@@ -129,6 +129,60 @@ function Benefits() {
   );
 }
 
+/** Case studies from financial services, without photos: a dark featured story with its outcome,
+ *  the other stories as cards, and the services as a row of pills. */
+function FinProof() {
+  const [cs, ...rest] = casesFor({ industry: 'Financial Services' });
+  if (!cs) return null;
+  const outcome = outcomeOf(cs);
+  return (
+    <section className="sec light-3 fs-sec fp">
+      <div className="wrap">
+        <Head title="Proof From Financial Services" intro="Real projects we've delivered for financial services organizations, and what changed for them." />
+        <div className={`fp-grid ${rest.length ? '' : 'fp-grid--solo'}`}>
+          <a className="fp-feature" href={`#/case-studies/${cs.slug}`} data-reveal>
+            <span className="fp-ring" aria-hidden="true" />
+            <p className="fp-pills"><span>{cs.industry}</span><span>{cs.service}</span></p>
+            <h3 className="fp-title">{cs.title}</h3>
+            <p className="fp-sum">{cs.summary}</p>
+            {outcome && (
+              <div className="fp-outcome">
+                <span className="fp-outcome-k">The outcome</span>
+                <p>{outcome}</p>
+              </div>
+            )}
+            <ul className="fp-tags">{cs.tags.map(x => <li key={x}>{x}</li>)}</ul>
+            <span className="fp-more">Read case study<span className="fp-more-ico" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span></span>
+          </a>
+          {rest.length > 0 && (
+            <ul className="fp-side">
+              {rest.map((r, i) => (
+                <li key={r.slug} data-reveal style={{ '--d': `${(i + 1) * 80}ms` }}>
+                  <a className="fp-card" href={`#/case-studies/${r.slug}`}>
+                    <span className="fp-card-pill">{r.service}</span>
+                    <h3 className="fp-card-title">{r.title}</h3>
+                    <p className="fp-card-sum">{r.summary}</p>
+                    {outcomeOf(r) && <p className="fp-card-out"><b>The outcome</b>{outcomeOf(r)}</p>}
+                    <span className="fp-more fp-more--ink">Read case study<span className="fp-more-ico" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <nav className="fp-svcs" aria-label="Our services">
+          <span className="fp-svcs-k">Our services</span>
+          <ul>
+            {C.servicesIndex.map(s => (
+              <li key={s.title}><a href={'#' + s.link}>{s.title}<ArrowUpRight size={15} aria-hidden="true" /></a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  );
+}
+
 export default function FinanceSections() {
   return (
     <>
@@ -136,7 +190,7 @@ export default function FinanceSections() {
       <Solutions />
       <Technology />
       <Benefits />
-      <ProofSection cases={casesFor({ industry: 'Financial Services' })} tone="light-3" services />
+      <FinProof />
       <CtaBlock title={FIN.close.title} text={FIN.close.text} cta={FIN.close.cta.label} to={FIN.close.cta.to} />
     </>
   );
