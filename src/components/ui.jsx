@@ -127,12 +127,11 @@ export function AutoToggle({ on, onChange, what = 'auto-advance', className = ''
   );
 }
 
-/** Page marker for hero sections: a one-step breadcrumb (Home, then the current page highlighted). */
+/** Page marker for hero sections: the current page name, highlighted with a red underline. */
 export function Crumb({ current, dark = false }) {
   return (
     <nav className={`crumb ${dark ? 'crumb--dark' : ''}`} aria-label="Breadcrumb">
       <ol>
-        <li><a href="#/">Home</a></li>
         <li aria-current="page"><span>{current}</span></li>
       </ol>
     </nav>

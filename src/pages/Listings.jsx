@@ -53,7 +53,7 @@ export function CaseStudiesIndex() {
   const [first] = C.caseStudies;
   return (
     <>
-      <Hero eyebrow="Case Studies" title="Real Results." accent="Real Impact." intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
+      <Hero bg="photo" bgPhoto={img(C.caseStudies[1].image, 2000)} mark={false} eyebrow="Case Studies" title="Real Results." accent="Real Impact." intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
       <section className="sec light">
         <div className="wrap">
           <Featured p={first} base="case-studies" badge="Featured" cta="Read Case Study" tags />
@@ -76,7 +76,7 @@ export function BlogIndex() {
   const [first] = C.blog;
   return (
     <>
-      <Hero eyebrow="Blog" title="Insights &" accent="Perspectives" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
+      <Hero bg="photo" bgPhoto={img(C.blog[1].image, 2000)} mark={false} eyebrow="Blog" title="Insights &" accent="Perspectives" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
       <section className="sec light">
         <div className="wrap">
           <Featured p={first} base="blog" badge="Latest" cta="Read Article" />
@@ -97,7 +97,7 @@ export function BlogIndex() {
 export function SolutionsIndex() {
   return (
     <>
-      <Hero eyebrow="Solutions" title="Accelerate with" accent="Proven Solutions" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
+      <Hero bg="photo" bgPhoto={img(C.solutions[2].image, 2000)} mark={false} eyebrow="Solutions" title="Accelerate with" accent="Proven Solutions" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
       <section className="sec light">
         <div className="wrap sol-rows">
           {C.solutions.map(p => (
