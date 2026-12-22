@@ -659,3 +659,37 @@ body { background: #fff; color: var(--ink); }
   .capd-card, .capd-card.is-pending { transform: none; filter: none; }
   .capd-card:hover { transform: none; }
 }
+
+/* Our Capabilities: smaller, translucent cards with soft blurred shapes drifting inside */
+.capd { max-width: 880px; gap: 16px; }
+.sec--grid { --fx: max(16px, calc(50% - 440px)); }
+.frame-rule--mid .frame-cross--l { left: max(16px, calc(50vw - 440px)); }
+.frame-rule--mid .frame-cross--r { left: calc(100vw - max(16px, calc(50vw - 440px))); }
+.capd-card { gap: 20px; padding: 24px 24px 16px; border-radius: 20px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.capd-card--red { background: rgba(255, 23, 61, .82); }
+.capd-card--dark { background: rgba(11, 11, 12, .84); }
+.capd-ico { width: 36px; height: 36px; border-radius: 10px; margin-bottom: 4px; }
+.capd-ico svg { width: 18px; height: 18px; }
+.capd-title { font-size: clamp(21px, 1.9vw, 25px); }
+.capd-sub { font-size: 14.5px; }
+.capd-text { font-size: 13.5px; margin-bottom: 8px; }
+.capd-btn { height: 36px; padding: 0 14px; font-size: 13px; gap: 8px; }
+.capd-list li { padding: 9px 24px 9px 0; font-size: 14.5px; gap: 10px; }
+.capd-list li span { font-size: 11px; }
+.capd-blob { position: absolute; z-index: -1; border-radius: 50%; filter: blur(38px); pointer-events: none; animation: blob-drift 14s ease-in-out infinite alternate; }
+.capd-blob--a { width: 220px; height: 220px; top: -70px; right: -60px; }
+.capd-blob--b { width: 180px; height: 160px; bottom: -50px; left: -40px; animation-duration: 18s; animation-delay: -6s; }
+.capd-blob--c { width: 120px; height: 120px; top: 42%; right: 18%; border-radius: 40% 60% 55% 45%; animation-duration: 11s; animation-delay: -3s; }
+.capd-card--red .capd-blob--a { background: rgba(255, 255, 255, .55); }
+.capd-card--red .capd-blob--b { background: rgba(140, 6, 28, .7); }
+.capd-card--red .capd-blob--c { background: rgba(249, 222, 223, .5); }
+.capd-card--dark .capd-blob--a { background: rgba(255, 23, 61, .55); }
+.capd-card--dark .capd-blob--b { background: rgba(249, 222, 223, .22); }
+.capd-card--dark .capd-blob--c { background: rgba(200, 16, 46, .45); }
+.capd-card:hover .capd-blob { animation-duration: 6s; }
+@keyframes blob-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-24px, 18px) scale(1.12); }
+  100% { transform: translate(16px, -14px) scale(.94); }
+}
+@media (prefers-reduced-motion: reduce) { .capd-blob { animation: none; } }

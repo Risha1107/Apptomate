@@ -164,6 +164,9 @@ function Capabilities({ items }) {
         return (
           <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)} onPointerMove={tilt} onPointerLeave={untilt}>
             <span className="capd-glow" aria-hidden="true" />
+            <span className="capd-blob capd-blob--a" aria-hidden="true" />
+            <span className="capd-blob capd-blob--b" aria-hidden="true" />
+            <span className="capd-blob capd-blob--c" aria-hidden="true" />
             <div className="capd-head">
               <span className="capd-ico"><Icon name={c.icon} /></span>
               <h3 className="capd-title">{c.title}</h3>
