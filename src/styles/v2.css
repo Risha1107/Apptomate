@@ -603,3 +603,23 @@ body { background: #fff; color: var(--ink); }
   .ocx-row.is-pending .ocx-bars i { transform: none; }
 }
 .capd-card--red .capd-text, .capd-card--red .capd-sub { opacity: .92; }
+
+/* Our Capabilities: hairline guide grid. Two vertical lines frame the content column; full-width rules
+   run along the top, under the heading and along the bottom, with + marks where they cross. */
+.sec--grid { --fx: max(16px, calc(50% - 560px)); position: relative; isolation: isolate; background-color: #fbfaf9;
+  background-image: linear-gradient(var(--hair), var(--hair)), linear-gradient(var(--hair), var(--hair));
+  background-size: 1px 100%, 1px 100%; background-repeat: no-repeat;
+  background-position: var(--fx) 0, calc(100% - var(--fx)) 0; }
+.frame-rule { position: relative; height: 1px; background: var(--hair); pointer-events: none; }
+.frame-rule--top, .frame-rule--bottom { position: absolute; left: 0; right: 0; }
+.frame-rule--top { top: 0; }
+.frame-rule--bottom { bottom: 0; }
+.frame-rule--mid { width: 100vw; margin: 0 0 clamp(40px, 5vw, 64px) calc(50% - 50vw); margin-top: calc(clamp(40px, 5vw, 64px) * -0.5); }
+.frame-cross { position: absolute; top: 0; width: 15px; height: 15px; transform: translate(-50%, -50%); }
+.frame-cross::before, .frame-cross::after { content: ""; position: absolute; background: var(--on-light-3); }
+.frame-cross::before { left: 7px; top: 0; width: 1px; height: 15px; }
+.frame-cross::after { top: 7px; left: 0; width: 15px; height: 1px; }
+.frame-cross--l { left: var(--fx); }
+.frame-cross--r { left: calc(100% - var(--fx)); }
+.frame-rule--mid .frame-cross--l { left: max(16px, calc(50vw - 560px)); }
+.frame-rule--mid .frame-cross--r { left: calc(100vw - max(16px, calc(50vw - 560px))); }

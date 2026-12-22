@@ -32,9 +32,12 @@ export default function Home() {
       />
 
       {/* What we do */}
-      <section className="sec light">
+      <section className="sec light sec--grid">
+        <FrameRule className="frame-rule--top" />
+        <FrameRule className="frame-rule--bottom" />
         <div className="wrap">
           <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end technology services that transform your business and keep it growing." />
+          <FrameRule className="frame-rule--mid" />
           <Capabilities items={H.capabilities} />
         </div>
       </section>
@@ -109,6 +112,16 @@ const OUTCOME_COPY = {
   'Drive operational efficiency': 'Cut manual effort and run operations leaner.',
 };
 const sentence = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** A full-width hairline with small + marks where it crosses the section's two vertical guide lines. */
+function FrameRule({ className = '' }) {
+  return (
+    <div className={`frame-rule ${className}`} aria-hidden="true">
+      <i className="frame-cross frame-cross--l" />
+      <i className="frame-cross frame-cross--r" />
+    </div>
+  );
+}
 
 // Short subtitle per capability, drawn from its description.
 const CAP_SUB = {
