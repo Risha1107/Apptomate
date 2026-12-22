@@ -1,3 +1,4 @@
+import SunriseScene from '../components/SunriseScene.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { C, clientLogo, img } from '../lib/content.js';
@@ -85,8 +86,9 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBlock
-        title="Let's Build the Future Together"
+      <SunriseScene
+        lead="Let's Build the"
+        keyLine="Future Together"
         text="Partner with Apptomate to accelerate innovation and create powerful digital platforms for the digital economy."
         cta="Contact Us"
       />

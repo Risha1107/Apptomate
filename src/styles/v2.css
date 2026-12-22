@@ -398,3 +398,8 @@ body { background: #fff; color: var(--ink); }
 }
 .site-footer .brand { color: #fff; }
 .spot-feature .chip-ico--solid, .light-2 .spot-feature .chip-ico--solid { background: var(--ember); color: #fff; }
+
+/* closing sunrise scene (same animation as main): keep main's red button on the night ending */
+.scene-after .btn { --b-bg: var(--ember); --b-fg: var(--ink); }
+.scene-after .btn::after { background: #fff; }
+.scene-after .btn .btn-ico { background: var(--ink); color: #fff; }
