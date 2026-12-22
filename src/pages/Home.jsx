@@ -1,14 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { C, clientLogo, img } from '../lib/content.js';
-import { FX } from '../components/fx.jsx';
-import { Btn, CardCta, Heading, IconTile, Photo, SectionHead } from '../components/ui.jsx';
+import { Btn, CardCta, Heading, Icon, Photo, SectionHead } from '../components/ui.jsx';
+import { Hero } from '../components/Hero.jsx';
+import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
-import ScrollStack, { ScrollStackItem } from '../rb/ScrollStack/ScrollStack.jsx';
 import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
-import ScrollVelocity from '../rb/ScrollVelocity/ScrollVelocity.jsx';
-import Noise from '../rb/Noise/Noise.jsx';
-import CapabilityRail from '../components/CapabilityRail.jsx';
-import SunriseScene from '../components/SunriseScene.jsx';
 
 const H = C.home;
 const CONSULTANT =
@@ -19,97 +16,46 @@ const SERVICE_PATH = {
   Cloud: '/services/cloud',
   Engineering: '/services/engineering',
 };
-const STACK_THEME = ['t-ink', 't-ember', 't-paper', 't-cream'];
-
-function Ticker() {
-  const [on, setOn] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? -1 : 0));
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = window.setInterval(() => setOn(i => {
-      if (i >= H.ticker.length - 1) { window.clearInterval(id); return -1; }
-      return i + 1;
-    }), 900);
-    return () => window.clearInterval(id);
-  }, []);
-  return (
-    <p className="ticker" aria-label={H.ticker.join(' · ')}>
-      {H.ticker.map((t, i) => (
-        <span key={t} style={{ display: 'contents' }}>
-          {i > 0 && <i aria-hidden="true">·</i>}
-          <b className={i === on ? 'is-on' : ''}>{t}</b>
-        </span>
-      ))}
-    </p>
-  );
-}
+const PILL = { 'DIGITAL ENGINEERING': 'Digital Engineering', AI: 'AI', CLOUD: 'Cloud', DATA: 'Data', DEVOPS: 'DevOps' };
 
 export default function Home() {
   const half = Math.ceil(H.clients.length / 2);
   const toLogo = c => ({ node: <LogoTile c={c} />, title: c.name, ariaLabel: c.name });
   return (
     <>
-      <section className="hero" aria-label="Award-Winning Digital Services for Modern Enterprises">
-        <div className="hero-fx">{FX.home()}</div>
-        <div className="hero-scrim" />
-        <div className="wrap">
-          <div className="hero-body">
-            <Ticker />
-            <div className="hero-title" style={{ gridColumn: '1 / span 12' }}>
-              <Heading text="Award-Winning Digital Services for Modern Enterprises" tag="h1" className="h-display" trigger="load" delay={60} />
-            </div>
-            <div className="hero-side" data-enter>
-              <p className="lead">
-                Digital Engineering, AI, Cloud &amp; Modern Engineering services delivered by our expert onshore team to accelerate your digital transformation.
-              </p>
-              <div className="btn-row">
-                <Btn to="/contact">Let&apos;s Talk</Btn>
-              </div>
-            </div>
-          </div>
-          <div className="hero-foot">
-            <span className="mono">Apptomate</span>
-            <span className="scroll-cue mono"><i /></span>
-          </div>
-        </div>
-      </section>
+      <Hero
+        title="Award-Winning Digital Services for"
+        accent="Modern Enterprises"
+        intro="Digital Engineering, AI, Cloud & Modern Engineering services delivered by our expert onshore team to accelerate your digital transformation."
+        actions={<Btn to="/contact">Let&apos;s Talk</Btn>}
+        before={
+          <ul className="vh-pills" aria-label="What we do">
+            {H.ticker.map(t => <li key={t}>{PILL[t] || t}</li>)}
+          </ul>
+        }
+      />
 
       {/* What we do */}
-      <section className="sec light cap-sec">
+      <section className="sec light">
         <div className="wrap">
           <SectionHead eyebrow="What We Do" title="Our Capabilities" intro="Comprehensive technology solutions designed to transform your business and drive sustainable growth." />
-          <CapabilityRail items={H.capabilities} />
+          <CapabilityExplorer items={H.capabilities} />
         </div>
       </section>
 
       {/* Business impact */}
-      <section className="sec dark">
-        <div className="noise-layer"><Noise opacity={0.06} size={1.4} fps={12} /></div>
-        <div className="wrap rel">
+      <section className="sec light-3">
+        <div className="wrap">
           <SectionHead
             eyebrow="Business Impact"
             title="Driving Real Business Outcomes"
             intro="We empower organizations to modernize their technology foundations, unlock data intelligence, and build scalable digital platforms that drive measurable business outcomes."
           />
-          <div className="impact">
-            <Photo className="impact-photo" src={img(CONSULTANT, 1200)} alt="" />
-            <ul className="impact-list">
-              {H.outcomes.map((o, i) => (
-                <li key={o.text} className="impact-row">
-                  <IconTile name={o.icon} />
-                  <span>{o.text}</span>
-                  <span className="mono">{pad2(i + 1)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Outcomes list={H.outcomes} />
         </div>
       </section>
 
-      <div className="velocity-band" aria-hidden="true">
-        <ScrollVelocity texts={[H.outcomes.map(o => o.text).join(' — ') + ' — ']} velocity={40} numCopies={4} />
-      </div>
-
-      {/* Delivery approach — the scroll moment */}
+      {/* Delivery approach */}
       <section className="sec light">
         <div className="wrap">
           <SectionHead
@@ -117,18 +63,7 @@ export default function Home() {
             title="Our Delivery Approach"
             intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
           />
-          <ScrollStack useWindowScroll smoothScroll={false} itemDistance={72} itemStackDistance={24} stackPosition="14%" baseScale={0.9} itemScale={0.03} dimAmount={0.18}>
-            {H.approach.map((s, i) => (
-              <ScrollStackItem key={s.title} itemClassName={`stack-card ${STACK_THEME[i]}`}>
-                <IconTile name={s.icon} />
-                <span className="stack-num" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h3 className="h2">{s.title}</h3>
-                  <p className="body">{s.description}</p>
-                </div>
-              </ScrollStackItem>
-            ))}
-          </ScrollStack>
+          <TimelineSection list={H.approach} />
         </div>
       </section>
 
@@ -144,16 +79,14 @@ export default function Home() {
       </section>
 
       {/* Case studies */}
-      <section className="sec dark">
+      <section className="sec light">
         <div className="wrap">
-          <SectionHead eyebrow="Case Studies" title="Real-World Impact" intro="Explore how we've helped organizations transform and achieve measurable results." />
-          <CasePanels list={H.caseStudies} />
+          <CaseCarousel list={H.caseStudies} />
         </div>
       </section>
 
-      <SunriseScene
-        lead="Let's Build the"
-        keyLine="Future Together"
+      <CtaBlock
+        title="Let's Build the Future Together"
         text="Partner with Apptomate to accelerate innovation and create powerful digital platforms for the digital economy."
         cta="Contact Us"
       />
@@ -161,35 +94,109 @@ export default function Home() {
   );
 }
 
+/** Capabilities as a segmented switcher: pick a capability, its card shows what it covers. */
+function CapabilityExplorer({ items }) {
+  const [on, setOn] = useState(0);
+  const c = items[on];
+  return (
+    <div className="capx" data-reveal>
+      <div className="capx-tabs" role="tablist" aria-label="Capabilities">
+        {items.map((x, i) => (
+          <button key={x.title} type="button" role="tab" aria-selected={i === on} className={`capx-tab ${i === on ? 'is-on' : ''}`} onClick={() => setOn(i)}>
+            <Icon name={x.icon} />
+            <span>{x.title}</span>
+          </button>
+        ))}
+      </div>
+      <div className="capx-panel" role="tabpanel" key={on}>
+        <div className="capx-main">
+          <span className="capx-count">{pad2(on + 1)} / {pad2(items.length)}</span>
+          <h3 className="capx-title">{c.title}</h3>
+          <p className="capx-text">{c.description}</p>
+          <Btn to={SERVICE_PATH[c.title] || '/services'} variant="ghost">Explore {c.title}</Btn>
+        </div>
+        <ul className="capx-list">
+          {c.items.map((s, i) => (
+            <li key={s} style={{ '--d': `${i * 45}ms` }}><span>{pad2(i + 1)}</span>{s}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Outcomes beside a sticky photo; the row in the middle of the screen is highlighted as you scroll. */
+function Outcomes({ list }) {
+  const root = useRef(null);
+  const [on, setOn] = useState(0);
+  useEffect(() => {
+    const rows = [...root.current.querySelectorAll('.oc-row')];
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) setOn(rows.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach(r => io.observe(r));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="oc" ref={root}>
+      <div className="oc-media">
+        <Photo src={img(CONSULTANT, 1200)} alt="" />
+        <div className="oc-badge" aria-hidden="true">
+          <span>{pad2(on + 1)}</span>
+          <i style={{ width: `${((on + 1) / list.length) * 100}%` }} />
+        </div>
+      </div>
+      <ol className="oc-list">
+        {list.map((o, i) => (
+          <li key={o.text} className={`oc-row ${i === on ? 'is-on' : ''}`}>
+            <span className="oc-num">{pad2(i + 1)}</span>
+            <span className="chip-ico"><Icon name={o.icon} /></span>
+            <span className="oc-text">{o.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 const industryOf = link => C.caseStudies.find(c => link.endsWith('/' + c.slug))?.industry;
 
-/** Case studies as expanding photo panels: the active one widens and reveals its summary. */
-function CasePanels({ list }) {
-  const [on, setOn] = useState(0);
+/** Case studies in a scroll-snap row with previous / next buttons. */
+function CaseCarousel({ list }) {
+  const track = useRef(null);
+  const [at, setAt] = useState({ start: true, end: false });
+  const sync = () => {
+    const el = track.current;
+    if (!el) return;
+    setAt({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  const move = d => {
+    const el = track.current;
+    const card = el.querySelector('.cc-card');
+    el.scrollBy({ left: d * (card ? card.offsetWidth + 20 : el.clientWidth * 0.8), behavior: 'smooth' });
+  };
   return (
-    <div className="cpanels" style={{ '--n': list.length }}>
-      {list.map((s, i) => (
-        <a
-          key={s.title}
-          href={'#' + s.link}
-          className={`cpanel ${i === on ? 'is-on' : ''}`}
-          onPointerEnter={() => setOn(i)}
-          onFocus={() => setOn(i)}
-        >
-          <img src={img(s.image, 1200)} alt="" loading="lazy" />
-          <span className="cpanel-shade" aria-hidden="true" />
-          <span className="cpanel-num mono">{industryOf(s.link) || `${pad2(i + 1)} / ${pad2(list.length)}`}</span>
-          <span className="cpanel-body">
-            <h3 className="cpanel-title">{s.title}</h3>
-            <span className="cpanel-more">
-              <span className="cpanel-more-in">
-                <span className="cpanel-sum">{s.summary}</span>
-                <CardCta>Read Case Study</CardCta>
-              </span>
-            </span>
-          </span>
-        </a>
-      ))}
+    <div className="cc">
+      <div className="cc-head">
+        <SectionHead eyebrow="Case Studies" title="Real-World Impact" intro="Explore how we've helped organizations transform and achieve measurable results." />
+        <div className="cc-nav">
+          <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label="Previous case studies"><ArrowLeft size={18} /></button>
+          <button type="button" onClick={() => move(1)} disabled={at.end} aria-label="Next case studies"><ArrowRight size={18} /></button>
+        </div>
+      </div>
+      <ul className="cc-track" ref={track} onScroll={sync}>
+        {list.map((s, i) => (
+          <li key={s.title} className="cc-card" data-reveal style={{ '--d': `${i * 60}ms` }}>
+            <a href={'#' + s.link}>
+              <div className="photo cc-photo"><img src={img(s.image, 900)} alt="" loading="lazy" decoding="async" /></div>
+              <span className="cc-tag">{industryOf(s.link) || `${pad2(i + 1)} / ${pad2(list.length)}`}</span>
+              <h3 className="cc-title">{s.title}</h3>
+              <p className="cc-sum">{s.summary}</p>
+              <CardCta>Read Case Study</CardCta>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -203,17 +210,22 @@ function LogoTile({ c }) {
   );
 }
 
-/** Closing call to action with the interactive React Bits DotGrid behind it. */
+/** Closing call to action: a dusty-rose panel with the brand mark drawn large behind the headline. */
 export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', secondary }) {
   return (
-    <section className="cta-block dark">
-      <div className="cta-fx">{FX.cta()}</div>
-      <div className="wrap cta-inner">
-        <Heading text={title} className="h-display" />
-        {text && <p className="lead">{text}</p>}
-        <div className="btn-row" style={{ justifyContent: 'center' }}>
-          <Btn to={to}>{cta}</Btn>
-          {secondary}
+    <section className="sec light cta-sec">
+      <div className="wrap">
+        <div className="cta-panel" data-reveal>
+          <svg className="cta-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" strokeWidth="3.6" strokeLinecap="round" />
+            <circle cx="24.6" cy="7.4" r="2.9" />
+          </svg>
+          <Heading text={title} className="cta-title" />
+          {text && <p className="cta-text">{text}</p>}
+          <div className="btn-row">
+            <Btn to={to}>{cta}</Btn>
+            {secondary}
+          </div>
         </div>
       </div>
     </section>

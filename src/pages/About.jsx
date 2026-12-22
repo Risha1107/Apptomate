@@ -1,13 +1,7 @@
 import { C, img } from '../lib/content.js';
-import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Eyebrow, Heading, Icon, Photo, SectionHead } from '../components/ui.jsx';
 import { GlowGrid } from '../components/RbSections.jsx';
-import { useRoute } from '../lib/route.js';
-import ProfileCard from '../rb/ProfileCard/ProfileCard.jsx';
-import CountUp from '../rb/CountUp/CountUp.jsx';
-import BlurText from '../rb/BlurText/BlurText.jsx';
-import DecryptedText from '../rb/DecryptedText/DecryptedText.jsx';
 import { CtaBlock } from './Home.jsx';
 
 // Placeholder portraits (Unsplash) until the client sends real headshots.
@@ -17,29 +11,23 @@ const face = (i, w, h) => `https://images.unsplash.com/${FACES[i % FACES.length]
 const TEAM_PHOTO =
   'https://images.unsplash.com/photo-1770777843445-2a1621b1201d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB0ZWFtd29yayUyMGNvbGxhYm9yYXRpb258ZW58MXx8fHwxNzczMTIyOTU4fDA&ixlib=rb-4.1.0&q=80&w=1080';
 
-// "2009" counts up from 1990; "6 Continents" and "140+" count from zero; "Diversified" decrypts.
+// Stat values: a number gets its suffix set smaller ("6 Continents" → 6 + Continents); words stay as they are.
 function StatValue({ value }) {
-  if (/^\d{4}$/.test(value)) return <CountUp from={1990} to={Number(value)} duration={2.2} separator="" />;
-  const m = value.match(/^(\d+)(\+?)\s*(.*)$/);
-  if (m) {
-    return (
-      <>
-        <CountUp to={Number(m[1])} duration={2} />
-        {m[2]}
-        {m[3] && <small>{m[3]}</small>}
-      </>
-    );
-  }
-  return <DecryptedText text={value} animateOn="view" sequential speed={45} revealDirection="start" />;
+  const m = String(value).match(/^(\d+)(\+?)\s*(.*)$/);
+  if (!m) return value;
+  return (
+    <>
+      {m[1]}{m[2]}
+      {m[3] && <small>{m[3]}</small>}
+    </>
+  );
 }
 
 export default function About() {
   const A = C.about;
-  const { go } = useRoute();
   return (
     <>
       <Hero
-        fx={FX.about()}
         eyebrow="About Us"
         title="Pioneering Digital Transformation"
         intro="A Global IT & Software Consulting Company with roots dating back to 2009, focused on bringing conventional and digital solutions for diversified businesses across the planet."
@@ -66,7 +54,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec dark sec--stats">
+      <section className="sec light-3 sec--stats">
         <div className="wrap">
           <ul className="statband">
             {A.stats.map(s => (
@@ -83,7 +71,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec dark sec--after-stats">
+      <section className="sec light sec--after-stats">
         <div className="wrap">
           <div className="manifesto">
             <div className="manifesto-head">
@@ -91,16 +79,9 @@ export default function About() {
             </div>
             <blockquote className="manifesto-quote">
               <span className="manifesto-mark" aria-hidden="true">“</span>
-              <BlurText
-                text="We redefine organizational user experience and make our clients reimagine their future with uplifting of their business values from unexpected to expected."
-                animateBy="words"
-                direction="bottom"
-                delay={45}
-                stepDuration={0.4}
-                blur={8}
-                distance={18}
-                className="manifesto-text"
-              />
+              <p className="manifesto-text">
+                We redefine organizational user experience and make our clients reimagine their future with uplifting of their business values from unexpected to expected.
+              </p>
             </blockquote>
           </div>
           <div className="mv mt-l">
@@ -125,28 +106,19 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec dark-2">
+      <section className="sec light-3">
         <div className="wrap">
           <SectionHead eyebrow="Leadership" title="Our Team" />
           <ul className="team">
             {A.team.map((m, i) => (
               <li key={m.name}>
-                <ProfileCard
-                  avatarUrl={face(i, 680, 850)}
-                  miniAvatarUrl={face(i, 96, 96)}
-                  name={m.name}
-                  title={m.role}
-                  handle=""
-                  status="Apptomate"
-                  statusColor="#FF173D"
-                  contactText="Contact"
-                  onContactClick={() => go('/contact')}
-                  theme="dark"
-                  radius={18}
-                  holo={0.6}
-                  glare={0.45}
-                  tiltStrength={10}
-                />
+                <figure className="person" data-reveal style={{ '--d': `${i * 80}ms` }}>
+                  <div className="photo person-photo"><img src={face(i, 680, 820)} alt={m.name} loading="lazy" decoding="async" /></div>
+                  <figcaption>
+                    <span className="person-name">{m.name}</span>
+                    <span className="person-role">{m.role}</span>
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>

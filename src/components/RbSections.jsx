@@ -1,170 +1,108 @@
-import { useEffect, useRef, useState } from 'react';
-import BorderGlow from '../rb/BorderGlow/BorderGlow.jsx';
-import PixelCard from '../rb/PixelCard/PixelCard.jsx';
-import ScrollStack, { ScrollStackItem } from '../rb/ScrollStack/ScrollStack.jsx';
-import TiltedCard from '../rb/TiltedCard/TiltedCard.jsx';
-import Stepper, { Step } from '../rb/Stepper/Stepper.jsx';
-import SpotlightCard from '../rb/SpotlightCard/SpotlightCard.jsx';
-import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
+import { useState } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { Icon } from './ui.jsx';
 
 /*
- * Section layouts built on free React Bits components, one per kind of content:
- *   GlowGrid       – Border Glow: offset grid, edge light follows the cursor (capability lists)
- *   PixelSet       – Pixel Card: staggered tall cards, ember pixels on hover (short sets of 3–4)
- *   TechStack      – Scroll Stack: numbered cards pin and stack while scrolling (technology stacks)
- *   PlatformCards  – Tilted Card: photo cards in a bento, copy on each photo (platforms)
- *   LayerStepper   – Stepper, one layer per step (layered frameworks)
- *   SolutionGrid   – Spotlight Card tiles, cursor light follows the pointer (solution catalogues)
- *   TechLoop       – Logo Loop of brand marks
+ * apptomate01 section components (light theme). One data shape everywhere:
+ * { title, description, icon, layer?, stage?, step?, image?, tags? }.
+ * The export names are kept so every page picks the new components up:
+ *   GlowGrid      → FeatureGrid   hairline cards, icon chip, number; border turns red on hover
+ *   PixelSet      → IndexRows     editorial numbered rows (title left, text right)
+ *   TechStack     → TabPanel      vertical tabs and one large panel (click / arrow keys)
+ *   LayerStepper  → TabPanel      same, with each layer's tag
+ *   PlatformCards → PhotoCards    photo cards with copy under the image
+ *   SolutionGrid  → Spotlight     one featured card in dusty rose plus a compact list
+ *   TechLoop      → LogoChips     static chips with each technology's own mark
  */
 const pad = n => String(n).padStart(2, '0');
-const isLight = theme => String(theme || '').startsWith('light');
-const EMBER = '#FF173D';
 
-function useInView(ref) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); }
-    }, { threshold: 0.12 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
-}
-
-/* ---------- Border Glow grid: rows alternate wide-left / wide-right, odd counts get one row of three ---------- */
-function spanPlan(n) {
-  if (n <= 1) return [3];
-  if (n === 3) return [1, 1, 1];
-  const odd = n % 2 === 1;
-  const rows = (odd ? (n - 3) / 2 : n / 2) + (odd ? 1 : 0);
-  const out = [];
-  let k = 0;
-  for (let r = 0; r < rows; r++) {
-    if (odd && r === 1) { out.push(1, 1, 1); continue; }
-    out.push(...(k++ % 2 ? [1, 2] : [2, 1]));
-  }
-  return out;
-}
-
-export function GlowGrid({ list, theme }) {
-  const root = useRef(null);
-  useInView(root);
-  const light = isLight(theme);
-  const spans = spanPlan(list.length);
+/* ---------- feature grid ---------- */
+export function FeatureGrid({ list }) {
   return (
-    <div ref={root} className="glowgrid">
+    <ul className={`fgrid fgrid--${list.length % 3 === 0 ? 3 : list.length % 2 === 0 ? 2 : 3}`}>
       {list.map((it, i) => (
-        <div key={it.title} className={`glowgrid-cell ${spans[i] === 2 ? 'is-wide' : ''}`} style={{ '--span': spans[i], '--i': i }}>
-          <BorderGlow
-            className="glowgrid-card"
-            backgroundColor={light ? '#FFFFFF' : '#141416'}
-            glowColor="18 100 62"
-            colors={[EMBER, '#FF8A9C', '#FF5A74']}
-            borderRadius={22}
-            glowRadius={30}
-            edgeSensitivity={26}
-            coneSpread={22}
-            fillOpacity={light ? 0.22 : 0.35}
-            glowIntensity={light ? 0.8 : 1}
-          >
-            <div className="glow-body">
-              <div className="glow-top">
-                <span className="glow-icon"><Icon name={it.icon} /></span>
-                <span className="glow-num mono" aria-hidden="true">{pad(i + 1)}</span>
-              </div>
-              <div className="glow-copy">
-                <h3 className="glow-title">{it.title}</h3>
-                <p className="glow-text">{it.description}</p>
-                {it.tags && <div className="chips glow-tags">{it.tags.map(t => <span key={t} className="chip">{t}</span>)}</div>}
-              </div>
-            </div>
-          </BorderGlow>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* ---------- Pixel Card set: tall cards, staggered, pixels bloom from the pointer ---------- */
-export function PixelSet({ list, theme }) {
-  const root = useRef(null);
-  useInView(root);
-  const light = isLight(theme);
-  return (
-    <div ref={root} className="pixset" style={{ '--n': list.length }}>
-      {list.map((it, i) => (
-        <PixelCard
-          key={it.title}
-          className="pixset-card"
-          theme={light ? 'light' : 'dark'}
-          colors={light ? ['#FF173D', '#FF8A9C', '#EFC4C7'] : ['#FF173D', '#FF8A9C', '#3A2226']}
-          glowColor={EMBER}
-          gap={6}
-          speed={30}
-          radius={22}
-          noFocus
-          introDelay={i * 140}
-          style={{ '--i': i }}
-        >
-          <div className="pixset-body">
-            <div className="pixset-top">
-              <span className="pixset-num mono" aria-hidden="true">{pad(i + 1)}</span>
-              <span className="pixset-icon"><Icon name={it.icon} /></span>
-            </div>
-            <div>
-              <h3 className="pixset-title">{it.title}</h3>
-              <p className="pixset-text">{it.description}</p>
-              {it.tags && <div className="chips pixset-tags">{it.tags.map(t => <span key={t} className="chip">{t}</span>)}</div>}
-            </div>
+        <li key={it.title} className="fcard" data-reveal style={{ '--d': `${(i % 3) * 70}ms` }}>
+          <div className="fcard-top">
+            <span className="chip-ico"><Icon name={it.icon} /></span>
+            <span className="fcard-num">{pad(i + 1)}</span>
           </div>
-        </PixelCard>
+          <h3 className="fcard-title">{it.title}</h3>
+          {it.description && <p className="fcard-text">{it.description}</p>}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
+export const GlowGrid = FeatureGrid;
 
-/* ---------- Scroll Stack: technology cards pin and stack as the page scrolls ---------- */
-export function TechStack({ list, theme, label }) {
-  const light = isLight(theme);
-  const n = list.length;
+/* ---------- numbered editorial rows ---------- */
+export function IndexRows({ list }) {
   return (
-    <div className={`techstack ${light ? 'is-light' : 'is-dark'}`} role="group" aria-label={label}>
-      <ScrollStack
-        useWindowScroll
-        smoothScroll={false}
-        stackPosition={112}
-        itemDistance={56}
-        itemStackDistance={44}
-        itemScale={0.035}
-        baseScale={0.86}
-        dimAmount={light ? 0.06 : 0.12}
-        holdDistance={120}
-      >
-        {list.map((it, i) => (
-          <ScrollStackItem key={it.title} itemClassName="techstack-card">
-            <div className="techstack-tab mono" aria-hidden="true">
-              <span>{pad(i + 1)}</span>
-              <span className="techstack-tab-title">{it.title}</span>
-              <span className="techstack-tab-count">{pad(i + 1)} / {pad(n)}</span>
-            </div>
-            <div className="techstack-main">
-              <h3 className="techstack-title">{it.title}</h3>
-              <div className="techstack-side">
-                <p className="techstack-text">{it.description}</p>
-              </div>
-            </div>
-            <span className="techstack-bar" style={{ '--p': (i + 1) / n }} aria-hidden="true" />
-          </ScrollStackItem>
+    <ol className="irows">
+      {list.map((it, i) => (
+        <li key={it.title} className="irow" data-reveal>
+          <span className="irow-num">{pad(i + 1)}</span>
+          <h3 className="irow-title">
+            <span className="chip-ico chip-ico--sm"><Icon name={it.icon} /></span>
+            {it.title}
+          </h3>
+          <p className="irow-text">{it.description}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+export const PixelSet = IndexRows;
+
+/* ---------- tabs ---------- */
+export function TabPanel({ list, label = 'Topics' }) {
+  const [on, setOn] = useState(0);
+  const it = list[on];
+  const key = e => {
+    const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = (on + d + list.length) % list.length;
+    setOn(n);
+    e.currentTarget.parentElement.children[n]?.focus();
+  };
+  return (
+    <div className="tabs" data-reveal>
+      <div className="tabs-list" role="tablist" aria-label={label} aria-orientation="vertical">
+        {list.map((t, i) => (
+          <button
+            key={t.title}
+            type="button"
+            role="tab"
+            id={`tab-${pad(i)}-${t.title.length}`}
+            aria-selected={i === on}
+            tabIndex={i === on ? 0 : -1}
+            className={`tab ${i === on ? 'is-on' : ''}`}
+            onClick={() => setOn(i)}
+            onKeyDown={key}
+          >
+            <span className="tab-num">{pad(i + 1)}</span>
+            <span className="tab-title">{t.title}</span>
+          </button>
         ))}
-      </ScrollStack>
+      </div>
+      <div className="tabs-panel" role="tabpanel" key={on}>
+        <div className="tabs-panel-top">
+          <span className="chip-ico chip-ico--lg"><Icon name={it.icon} /></span>
+          <span className="tabs-count">{pad(on + 1)} / {pad(list.length)}</span>
+        </div>
+        {it.layer && <p className="tabs-tag">{it.layer}</p>}
+        <h3 className="tabs-title">{it.title}</h3>
+        <p className="tabs-text">{it.description}</p>
+        <div className="tabs-progress" aria-hidden="true"><i style={{ width: `${((on + 1) / list.length) * 100}%` }} /></div>
+      </div>
     </div>
   );
 }
+export const TechStack = ({ list, label }) => <TabPanel list={list} label={label} />;
+export const LayerStepper = ({ list }) => <TabPanel list={list} label="Layers" />;
 
-/* ---------- Tilted Card: photo cards with 3D tilt, every platform's copy on its photo ---------- */
+/* ---------- photo cards ---------- */
 const PLATFORM_PHOTOS = {
   'Enterprise Digital Platforms': 'photo-1634824993305-cf654e017b5c',
   'Customer Experience Platforms': 'photo-1759661966728-4a02e3c6ed91',
@@ -176,157 +114,102 @@ const PLATFORM_PHOTOS = {
 const FALLBACK_PHOTOS = Object.values(PLATFORM_PHOTOS);
 const photoFor = (title, i, w, h) =>
   `https://images.unsplash.com/${PLATFORM_PHOTOS[title] || FALLBACK_PHOTOS[i % FALLBACK_PHOTOS.length]}?auto=format&fit=crop&w=${w}&h=${h}&q=78`;
-const PLATFORM_SPANS = ['7', '5', '4', '4', '4', '12'];
 
-export function PlatformCards({ list, center = [] }) {
-  const root = useRef(null);
-  useInView(root);
+export function PhotoCards({ list, center = [] }) {
   return (
-    <div className="platforms">
-      {center.length > 0 && <p className="platforms-kicker mono">{center.join(' ')}</p>}
-      <ul ref={root} className="platforms-grid">
-        {list.map((it, i) => {
-          const span = list.length === 6 ? PLATFORM_SPANS[i] : '4';
-          const wide = span === '12';
-          return (
-            <li key={it.title} className={`platforms-cell${wide ? ' is-wide' : ''}`} style={{ '--span': span, '--i': i }}>
-              <TiltedCard
-                className="platform-card"
-                imageSrc={photoFor(it.title, i, wide ? 1800 : 1100, wide ? 760 : 900)}
-                altText=""
-                containerWidth="100%"
-                containerHeight="100%"
-                imageWidth="100%"
-                imageHeight="100%"
-                rotateAmplitude={wide ? 3 : 7}
-                scaleOnHover={1.02}
-                showTooltip={false}
-                displayOverlayContent
-                overlayDepth={34}
-                radius={24}
-                glare={0.35}
-                shadow={0.45}
-                parallax={0.7}
-                gyroscope={false}
-                introDelay={i * 90}
-                overlayContent={
-                  <div className="platform-copy">
-                    <span className="platform-num mono">{pad(i + 1)} / {pad(list.length)}</span>
-                    <h3 className="platform-title">{it.title}</h3>
-                    <p className="platform-text">{it.description}</p>
-                  </div>
-                }
-              >
-                <span className="platform-scrim" aria-hidden="true" />
-              </TiltedCard>
-            </li>
-          );
-        })}
+    <>
+      {center.length > 0 && (
+        <ul className="pc-labels">{center.map(c => <li key={c}>{c}</li>)}</ul>
+      )}
+      <ul className="pcards">
+        {list.map((it, i) => (
+          <li key={it.title} className="pcard" data-reveal style={{ '--d': `${(i % 3) * 70}ms` }}>
+            <div className="photo pcard-photo">
+              <img src={photoFor(it.title, i, 900, 640)} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div className="pcard-body">
+              <h3 className="pcard-title">{it.title}</h3>
+              <p className="pcard-text">{it.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+export const PlatformCards = PhotoCards;
+
+/* ---------- spotlight: one featured, the rest as a compact list ---------- */
+export function Spotlight({ list }) {
+  const [on, setOn] = useState(0);
+  const it = list[on];
+  return (
+    <div className="spot" data-reveal>
+      <div className="spot-feature" key={on}>
+        <span className="spot-big" aria-hidden="true">{pad(on + 1)}</span>
+        <span className="chip-ico chip-ico--lg chip-ico--solid"><Icon name={it.icon} /></span>
+        <h3 className="spot-title">{it.title}</h3>
+        <p className="spot-text">{it.description}</p>
+      </div>
+      <ul className="spot-list">
+        {list.map((x, i) => (
+          <li key={x.title}>
+            <button type="button" className={`spot-item ${i === on ? 'is-on' : ''}`} aria-pressed={i === on} onClick={() => setOn(i)} onPointerEnter={() => setOn(i)}>
+              <span className="spot-item-num">{pad(i + 1)}</span>
+              <span className="spot-item-title">{x.title}</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
       </ul>
     </div>
   );
 }
+export const SolutionGrid = Spotlight;
 
-/* ---------- Stepper: walk the framework one layer at a time ---------- */
-const STEP_LIGHT = {
-  '--stepper-frame': 'rgba(255,255,255,.62)', '--stepper-frame-edge': 'rgba(11,11,12,.08)',
-  '--stepper-tile': 'linear-gradient(180deg, #FFFFFF 0%, #FCF7F7 100%)', '--stepper-well': 'rgba(11,11,12,.05)',
-  '--stepper-track': 'rgba(11,11,12,.09)', '--stepper-ink': '#0B0B0C', '--stepper-muted': 'rgba(11,11,12,.66)',
-};
-const STEP_DARK = {
-  '--stepper-frame': 'rgba(248,244,244,.035)', '--stepper-frame-edge': 'rgba(248,244,244,.08)',
-  '--stepper-tile': 'linear-gradient(180deg, #1D1D21 0%, #151518 100%)', '--stepper-well': 'rgba(248,244,244,.06)',
-  '--stepper-track': 'rgba(248,244,244,.1)', '--stepper-ink': '#F8F4F4', '--stepper-muted': 'rgba(248,244,244,.62)',
-};
-export function LayerStepper({ list, theme }) {
-  const [step, setStep] = useState(1);
-  const light = isLight(theme);
+/* ---------- accordion ---------- */
+export function Accordion({ list }) {
+  const [open, setOpen] = useState(0);
   return (
-    <div className="layers">
-      <Stepper
-        className="layers-stepper"
-        step={step}
-        onStepChange={setStep}
-        onFinalStepCompleted={() => setStep(1)}
-        theme={light ? 'light' : 'dark'}
-        accentColor={EMBER}
-        width="100%"
-        radius={26}
-        style={light ? STEP_LIGHT : STEP_DARK}
-        backButtonText="Previous layer"
-        nextButtonText="Next layer"
-        completeButtonText="Back to Layer 1"
-      >
-        {list.map(l => (
-          <Step key={l.title} title={l.title}>
-            <div className="layer-pane">
-              <span className="layer-icon"><Icon name={l.icon} /></span>
-              <div>
-                <p className="layer-tag mono">{l.layer}</p>
-                <h3 className="layer-title">{l.title}</h3>
-                <p className="layer-text">{l.description}</p>
+    <ul className="acc" data-reveal>
+      {list.map((it, i) => {
+        const on = i === open;
+        const id = `acc-${pad(i)}-${it.title.length}`;
+        return (
+          <li key={it.title} className={`acc-item ${on ? 'is-open' : ''}`}>
+            <h3>
+              <button type="button" className="acc-btn" aria-expanded={on} aria-controls={id} onClick={() => setOpen(on ? -1 : i)}>
+                <span className="acc-num">{pad(i + 1)}</span>
+                <span className="acc-title">{it.title}</span>
+                <span className="acc-plus" aria-hidden="true"><Plus size={18} strokeWidth={2.2} /></span>
+              </button>
+            </h3>
+            <div className="acc-panel" id={id} role="region">
+              <div className="acc-inner">
+                <span className="chip-ico"><Icon name={it.icon} /></span>
+                <p>{it.description}</p>
               </div>
             </div>
-          </Step>
-        ))}
-      </Stepper>
-    </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-/* ---------- Spotlight Card tiles: all solutions on show; with seven, the first spans two columns of a four-column grid ---------- */
-export function SolutionGrid({ list, theme }) {
-  const root = useRef(null);
-  useInView(root);
-  const light = isLight(theme);
-  const lead = list.length === 7;
-  return (
-    <div ref={root} className={`solgrid ${lead ? 'solgrid--lead' : ''}`}>
-      {list.map((it, i) => (
-        <SpotlightCard
-          key={it.title}
-          className={`solgrid-card ${lead && i === 0 ? 'is-lead' : ''}`}
-          theme={light ? 'light' : 'dark'}
-          spotlightColor={EMBER}
-          intensity={light ? 0.5 : 0.22}
-          spotlightSize={280}
-          borderGlow={0.9}
-          style={{
-            '--i': i,
-            '--spotlight-card-surface': light ? '#FFFFFF' : '#18181B',
-            '--spotlight-card-border': light ? 'rgba(11,11,12,.1)' : 'rgba(248,244,244,.09)',
-          }}
-        >
-          <div className="solgrid-top">
-            <span className="solgrid-icon"><Icon name={it.icon} /></span>
-            <span className="solgrid-num mono" aria-hidden="true">{pad(i + 1)}</span>
-          </div>
-          <h3 className="solgrid-title">{it.title}</h3>
-          <p className="solgrid-text">{it.description}</p>
-        </SpotlightCard>
-      ))}
-    </div>
-  );
-}
-
-/* ---------- Logo Loop of technology marks ---------- */
+/* ---------- static technology chips ---------- */
 export function TechLoop({ items, brands = {} }) {
-  const logos = items.map(name => {
-    const [I, col] = brands[name] || [];
-    return {
-      node: (
-        <span className="tech-logo">
-          {I ? <I style={{ color: col }} aria-hidden="true" /> : <span className="tech-logo-dot" aria-hidden="true" />}
-          <span>{name}</span>
-        </span>
-      ),
-      title: name,
-      ariaLabel: name,
-    };
-  });
   return (
-    <div className="techloop">
-      <LogoLoop logos={logos} speed={44} direction="left" logoHeight={44} gap={16} pauseOnHover fadeOut fadeOutWidth={0.1} ariaLabel="Technologies" />
-    </div>
+    <ul className="lchips" aria-label="Technologies">
+      {items.map(name => {
+        const [I, col] = brands[name] || [];
+        return (
+          <li key={name} className="lchip">
+            {I ? <I style={{ color: col }} aria-hidden="true" /> : <span className="lchip-dot" aria-hidden="true" />}
+            <span>{name}</span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

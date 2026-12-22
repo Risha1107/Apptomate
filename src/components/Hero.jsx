@@ -1,56 +1,54 @@
-import { Eyebrow, Heading } from './ui.jsx';
-import ShinyText from '../rb/ShinyText/ShinyText.jsx';
-
 /**
- * Page hero: one React Bits background (or a photo), title that splits in on load,
- * tagline/intro and actions. Fills the first screen alone.
+ * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
+ * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
+ * The old `fx`, `sideScrim`, `overlay` and `foot` props are accepted and ignored.
  */
-export function Hero({ fx, photo, eyebrow, title, accent, tagline, intro, actions, short, sideScrim, before, after, overlay, foot = true }) {
+export function Hero({ photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
-    <section className={`hero ${short ? 'hero--short' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
-      {photo && (
-        <div className="hero-photo">
-          <img src={photo.src} alt={photo.alt || ''} />
-        </div>
-      )}
-      {fx && <div className="hero-fx">{fx}</div>}
-      <div className={`hero-scrim ${sideScrim ? 'hero-scrim--side' : ''}`} />
-      {overlay}
-      <div className="wrap">
-        <div className="hero-body">
+    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
+      <div className="vh-grid" aria-hidden="true" />
+      <div className="wrap vh-inner">
+        <div className="vh-text">
           {before}
-          {eyebrow && (
-            <Eyebrow>
-              <ShinyText text={eyebrow} color="rgba(248,244,244,.62)" shineColor="#FF8A9C" speed={3.2} delay={1} />
-            </Eyebrow>
-          )}
-          {/* One h1 carries the whole title (accent included); the animated lines are presentational. */}
-          <h1 className="hero-title" aria-label={accent ? `${title} ${accent}` : title}>
-            <span className="hero-line" aria-hidden="true">
-              <Heading text={title} tag="span" className="h1" trigger="load" delay={55} />
-            </span>
-            {accent && (
-              <span className="hero-line" aria-hidden="true">
-                <Heading text={accent} tag="span" className="h1 accent-line" trigger="load" delay={55} />
-              </span>
-            )}
+          {eyebrow && <p className="vh-eyebrow"><span>{eyebrow}</span></p>}
+          <h1 className="vh-title" data-reveal="load">
+            {title}
+            {accent && <> <span className="vh-accent">{accent}</span></>}
           </h1>
-          <div className="hero-side" data-enter>
-            {tagline && <p className="hero-tagline">{tagline}</p>}
-            {intro && <p className="lead">{intro}</p>}
-            {actions && <div className="btn-row">{actions}</div>}
-          </div>
+          {tagline && <p className="vh-tagline" data-reveal="load">{tagline}</p>}
+          {intro && <p className="vh-intro" data-reveal="load">{intro}</p>}
+          {actions && <div className="btn-row" data-reveal="load">{actions}</div>}
           {after}
         </div>
-        {foot && (
-          <div className="hero-foot">
-            <span className="mono">Apptomate</span>
-            <span className="scroll-cue mono">
-              <i />
-            </span>
-          </div>
-        )}
+        <div className="vh-media" aria-hidden={photo ? undefined : 'true'}>
+          {photo ? (
+            <figure className="vh-photo photo">
+              <img src={photo.src} alt={photo.alt || ''} />
+              <figcaption className="vh-photo-tag"><i />{typeof title === 'string' && title.length < 40 ? title : 'Apptomate'}</figcaption>
+            </figure>
+          ) : (
+            <OrbitMark />
+          )}
+        </div>
       </div>
     </section>
+  );
+}
+
+/** The loop-and-node mark at hero scale: three hairline rings and the open loop closing on a red node. */
+export function OrbitMark() {
+  return (
+    <svg className="orbit" viewBox="0 0 400 400" fill="none">
+      <circle className="orbit-ring" cx="200" cy="200" r="190" />
+      <circle className="orbit-ring orbit-ring--dash" cx="200" cy="200" r="150" />
+      <circle className="orbit-ring" cx="200" cy="200" r="110" />
+      <g className="orbit-spin">
+        <path className="orbit-loop" d="M200 68.75A131.25 131.25 0 1 0 331.25 200" />
+        <circle className="orbit-node" cx="307.5" cy="92.5" r="32" />
+      </g>
+      <circle className="orbit-dot" cx="200" cy="10" r="5" />
+      <circle className="orbit-dot" cx="390" cy="200" r="4" />
+      <circle className="orbit-dot" cx="56" cy="306" r="4" />
+    </svg>
   );
 }

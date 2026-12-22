@@ -1,5 +1,4 @@
 import { C, img } from '../lib/content.js';
-import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Card, CardCta, Eyebrow, Heading, Icon, Photo, SectionHead, TextLink } from '../components/ui.jsx';
 import StarBorder from '../rb/StarBorder/StarBorder.jsx';
@@ -54,7 +53,7 @@ export function CaseStudiesIndex() {
   const [first] = C.caseStudies;
   return (
     <>
-      <Hero fx={FX['case-studies']()} eyebrow="Case Studies" title="Real Results." accent="Real Impact." intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
+      <Hero eyebrow="Case Studies" title="Real Results." accent="Real Impact." intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
       <section className="sec light">
         <div className="wrap">
           <Featured p={first} base="case-studies" badge="Featured" cta="Read Case Study" tags />
@@ -77,7 +76,7 @@ export function BlogIndex() {
   const [first] = C.blog;
   return (
     <>
-      <Hero fx={FX.blog()} eyebrow="Blog" title="Insights &" accent="Perspectives" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
+      <Hero eyebrow="Blog" title="Insights &" accent="Perspectives" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
       <section className="sec light">
         <div className="wrap">
           <Featured p={first} base="blog" badge="Latest" cta="Read Article" />
@@ -98,7 +97,7 @@ export function BlogIndex() {
 export function SolutionsIndex() {
   return (
     <>
-      <Hero fx={FX.solutions()} eyebrow="Solutions" title="Accelerate with" accent="Proven Solutions" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
+      <Hero eyebrow="Solutions" title="Accelerate with" accent="Proven Solutions" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
       <section className="sec light">
         <div className="wrap sol-rows">
           {C.solutions.map(p => (

@@ -1,5 +1,4 @@
 import { C } from '../lib/content.js';
-import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Card, Eyebrow, Heading, IconTile, SectionHead } from '../components/ui.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
@@ -18,7 +17,6 @@ export default function Careers() {
   return (
     <>
       <Hero
-        fx={FX.careers()}
         eyebrow="Careers"
         title="Join Our Team"
         intro="We are always looking for passionate engineers, designers, and innovators. Share your profile with us and our team will reach out when opportunities match your expertise."

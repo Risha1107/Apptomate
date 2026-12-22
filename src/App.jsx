@@ -1,6 +1,5 @@
 import { ScrollFx } from './components/ScrollFx.jsx';
-import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
+import { Component, Suspense, lazy, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RouterProvider } from './lib/router.jsx';
@@ -9,7 +8,6 @@ import { C, titleFor } from './lib/content.js';
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
 import { BrandMark } from './components/Brand.jsx';
-import ClickSpark from './rb/ClickSpark/ClickSpark.jsx';
 // Pages load as separate chunks; all of them are fetched in the background once the first page is up.
 function lazyPage(load, name = 'default') {
   let promise;
@@ -105,21 +103,6 @@ function Page() {
   );
 }
 
-function Preloader() {
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    const id = window.setTimeout(() => setDone(true), 750);
-    return () => window.clearTimeout(id);
-  }, []);
-  return (
-    <div className={`preloader ${done ? 'is-done' : ''}`} aria-hidden="true">
-      <div className="preloader-inner">
-        <BrandMark />
-        <div className="preloader-bar"><i /></div>
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   useEffect(() => {
@@ -129,31 +112,14 @@ export default function App() {
     return () => cancel(id);
   }, []);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
-    window.__lenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = t => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      window.__lenis = undefined;
-    };
-  }, []);
 
   return (
     <RouterProvider titleFor={titleFor}>
       <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-      <ClickSpark sparkColor="#FF173D" sparkSize={11} sparkRadius={22} sparkCount={9} duration={480} style={{ minHeight: '100vh' }}>
-        <Header />
-        <ScrollFx />
-        <Page />
-        <Footer />
-      </ClickSpark>
-      <Preloader />
+      <Header />
+      <ScrollFx />
+      <Page />
+      <Footer />
     </RouterProvider>
   );
 }

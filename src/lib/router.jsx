@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { RouterCtx } from './route.js';
 import { BrandMark } from '../components/Brand.jsx';
 
-// Hash router (works from file://) with a two-panel curtain between pages.
+// Hash router (works from file://). Between pages a white veil fades in and out (apptomate01).
 
 const parse = () => {
   const h = decodeURI(window.location.hash.replace(/^#/, ''));
@@ -48,10 +48,10 @@ export function RouterProvider({ children, titleFor }) {
             window.setTimeout(() => {
               setPhase('idle');
               busy.current = false;
-            }, 440);
+            }, 240);
           })
         );
-      }, 380);
+      }, 200);
     },
     [titleFor]
   );

@@ -2,7 +2,6 @@ import { SiGooglecloud } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa6';
 import { VscAzure } from 'react-icons/vsc';
 import { C, img } from '../lib/content.js';
-import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, IconTile, Photo, SectionHead } from '../components/ui.jsx';
 import { ProofSection } from '../components/Proof.jsx';
@@ -87,7 +86,6 @@ export default function ServiceDetail({ slug }) {
   return (
     <>
       <Hero
-        fx={FX[slug]()}
         sideScrim
         eyebrow={h.eyebrow}
         title={h.titleParts[0]}

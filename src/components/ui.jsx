@@ -1,8 +1,6 @@
 import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { ICONS } from '../lib/icon-map.js';
-import Magnet from '../rb/Magnet/Magnet.jsx';
-import SplitText from '../rb/SplitText/SplitText.jsx';
 
 export function Icon({ name, ...rest }) {
   const key = typeof name === 'string' ? name : name?.icon;
@@ -36,12 +34,8 @@ export function Btn({ to, href, children, variant = 'primary', size, magnet = tr
   ) : (
     <button className={cls} {...rest}>{inner}</button>
   );
-  if (!magnet) return el;
-  return (
-    <Magnet padding={60} magnetStrength={4} wrapperClassName="magnet-inline">
-      {el}
-    </Magnet>
-  );
+  void magnet;
+  return el;
 }
 
 export function TextLink({ to, href, children, accent, className = '' }) {
@@ -57,24 +51,9 @@ export function Eyebrow({ children, className = '' }) {
   return <p className={`eyebrow ${className}`}>{children}</p>;
 }
 
-/** Heading that splits into words and rises from a mask when it reaches the viewport. */
-export function Heading({ text, tag = 'h2', className = 'h2', trigger = 'view', delay = 40 }) {
-  return (
-    <SplitText
-      text={text}
-      tag={tag}
-      className={className}
-      splitType="words"
-      effect="rise"
-      mask
-      delay={delay}
-      duration={1.05}
-      textAlign="inherit"
-      trigger={trigger}
-      threshold={0.15}
-      rootMargin="-40px"
-    />
-  );
+/** Heading: a plain element that fades up once when it scrolls into view (data-reveal, handled in ScrollFx). */
+export function Heading({ text, tag: Tag = 'h2', className = 'h2', trigger = 'view' }) {
+  return <Tag className={className} data-reveal={trigger === 'load' ? 'load' : ''}>{text}</Tag>;
 }
 
 export function SectionHead({ eyebrow, title, intro, variant = '', children }) {

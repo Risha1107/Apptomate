@@ -2,7 +2,6 @@ import { SiGooglecloud, SiKubernetes, SiNodedotjs, SiPython, SiReact, SiTensorfl
 import { FaAws } from 'react-icons/fa6';
 import { VscAzure } from 'react-icons/vsc';
 import { C, img } from '../lib/content.js';
-import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Eyebrow, Heading, Photo, SectionHead } from '../components/ui.jsx';
 import { BentoSection, SwapSection } from '../components/SectionLayouts.jsx';
@@ -57,7 +56,6 @@ export default function IndustryDetail({ slug }) {
     <>
       <Hero
         photo={heroImg && { src: img(heroImg.src, 2000), alt: heroImg.alt }}
-        fx={FX.industry()}
         sideScrim
         eyebrow={h.eyebrow}
         title={h.titleParts.join(' ')}

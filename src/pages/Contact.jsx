@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Btn, Card, Icon } from '../components/ui.jsx';
-import { FX } from '../components/fx.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { ContactForm } from './Forms.jsx';
 
@@ -17,7 +16,6 @@ export default function Contact() {
   return (
     <>
       <Hero
-        fx={FX.contact()}
         eyebrow="Contact Us"
         title="Let's Start a Conversation"
         intro="Ready to transform your business? Get in touch with our experts to discuss your next project."
