@@ -2,7 +2,6 @@ import { SiGooglecloud, SiKubernetes, SiNodedotjs, SiPython, SiReact, SiTensorfl
 import { FaAws } from 'react-icons/fa6';
 import { VscAzure } from 'react-icons/vsc';
 import { C, img } from '../lib/content.js';
-import { Hero } from '../components/Hero.jsx';
 import { Btn, Eyebrow, Heading, Photo, SectionHead } from '../components/ui.jsx';
 import { BentoSection, SwapSection } from '../components/SectionLayouts.jsx';
 import { GlowGrid, PixelSet, SolutionGrid, TechLoop, TechStack } from '../components/RbSections.jsx';
@@ -46,23 +45,14 @@ function Body({ s, tone }) {
   }
 }
 
-export default function IndustryDetail({ slug }) {
+/** Everything below the hero for one industry: its sections, case studies and closing CTA. */
+export function IndustrySections({ slug }) {
   const P = C.industries[slug];
   const h = P.hero;
-  const heroImg = h.images[0];
   const sections = P.sections;
   let n = 0;
   return (
     <>
-      <Hero
-        photo={heroImg && { src: img(heroImg.src, 2000), alt: heroImg.alt }}
-        sideScrim
-        eyebrow={h.eyebrow}
-        title={h.titleParts.join(' ')}
-        tagline={h.tagline}
-        intro={h.intro}
-        actions={h.ctas.map((c, i) => <Btn key={c.label} to={c.to} variant={i ? 'ghost' : 'primary'}>{c.label}</Btn>)}
-      />
       {sections.map(s => {
         if (s.eyebrow === 'Our Mission') {
           const im = blocks(s, 'image')[0];

@@ -21,8 +21,7 @@ const Home = lazyPage(() => import('./pages/Home.jsx'));
 const About = lazyPage(() => import('./pages/About.jsx'));
 const ServicesIndex = lazyPage(() => import('./pages/ServicesIndex.jsx'));
 const ServiceDetail = lazyPage(() => import('./pages/ServiceDetail.jsx'));
-const IndustriesIndex = lazyPage(() => import('./pages/IndustriesIndex.jsx'));
-const IndustryDetail = lazyPage(() => import('./pages/IndustryDetail.jsx'));
+const Industries = lazyPage(() => import('./pages/Industries.jsx'));
 const SolutionsIndex = lazyPage(() => import('./pages/Listings.jsx'), 'SolutionsIndex');
 const CaseStudiesIndex = lazyPage(() => import('./pages/Listings.jsx'), 'CaseStudiesIndex');
 const BlogIndex = lazyPage(() => import('./pages/Listings.jsx'), 'BlogIndex');
@@ -32,7 +31,7 @@ const Careers = lazyPage(() => import('./pages/Careers.jsx'));
 const Contact = lazyPage(() => import('./pages/Contact.jsx'));
 const Legal = lazyPage(() => import('./pages/Legal.jsx'));
 const NotFound = lazyPage(() => import('./pages/NotFound.jsx'));
-const PAGES = [Home, About, ServicesIndex, ServiceDetail, IndustriesIndex, IndustryDetail, SolutionsIndex, CaseStudiesIndex, BlogIndex, Article, Insights, Careers, Contact, Legal, NotFound];
+const PAGES = [Home, About, ServicesIndex, ServiceDetail, Industries, SolutionsIndex, CaseStudiesIndex, BlogIndex, Article, Insights, Careers, Contact, Legal, NotFound];
 
 // Keeps one broken section from blanking the whole site; resets on navigation because <main> is keyed by path.
 class PageErrorBoundary extends Component {
@@ -73,8 +72,7 @@ function Page() {
   else if (a === 'about' && !b) page = <About />;
   else if (a === 'services' && !b) page = <ServicesIndex />;
   else if (a === 'services' && C.services[b]) page = <ServiceDetail slug={b} />;
-  else if (a === 'industries' && !b) page = <IndustriesIndex />;
-  else if (a === 'industries' && C.industries[b]) page = <IndustryDetail slug={b} />;
+  else if (a === 'industries' && (!b || C.industries[b])) page = <Industries slug={b} />;
   else if (a === 'solutions' && !b) page = <SolutionsIndex />;
   else if (a === 'case-studies' && !b) page = <CaseStudiesIndex />;
   else if (a === 'blog' && !b) page = <BlogIndex />;
