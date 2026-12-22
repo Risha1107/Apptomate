@@ -131,6 +131,29 @@ const CAP_SUB = {
   Engineering: 'Quality software at scale',
 };
 
+// Card interaction: a gentle 3D tilt toward the pointer and a soft light that follows it.
+const still = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tilt(e) {
+  if (e.pointerType !== 'mouse' || still()) return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+  el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+  el.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
+  el.style.setProperty('--rx', `${((0.5 - y) * 6).toFixed(2)}deg`);
+  el.classList.add('is-tilt');
+}
+// After the entrance, drop the stagger delay so hover responds at once.
+function shown(e) { e.currentTarget.classList.add('is-shown'); }
+function untilt(e) {
+  const el = e.currentTarget;
+  el.classList.remove('is-tilt');
+  el.style.removeProperty('--rx');
+  el.style.removeProperty('--ry');
+}
+
 /** Capabilities as tall paired cards (red / black, alternating): name, subtitle, summary, a button,
  *  then the services inside as a list. */
 function Capabilities({ items }) {
@@ -139,7 +162,8 @@ function Capabilities({ items }) {
       {items.map((c, i) => {
         const tone = (i === 0 || i === 3) ? 'red' : 'dark';
         return (
-          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${(i % 2) * 90}ms` }}>
+          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)} onPointerMove={tilt} onPointerLeave={untilt}>
+            <span className="capd-glow" aria-hidden="true" />
             <div className="capd-head">
               <span className="capd-ico"><Icon name={c.icon} /></span>
               <h3 className="capd-title">{c.title}</h3>
@@ -149,7 +173,7 @@ function Capabilities({ items }) {
             </div>
             <ol className="capd-list">
               {c.items.map((s, k) => (
-                <li key={s} style={{ '--k': k }}><span>{pad2(k + 1)}</span>{s}</li>
+                <li key={s} style={{ '--k': k }}><span>{pad2(k + 1)}</span>{s}<ArrowRight className="capd-go" size={15} aria-hidden="true" /></li>
               ))}
             </ol>
           </li>
