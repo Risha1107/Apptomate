@@ -33,18 +33,6 @@ const SETS = {
     { s: 'plus', c: 'r', w: 170, x: '4%', y: '60%', r: 22 },
     { s: 'ring', c: 'r', w: 170, x: '38%', y: '8%' },
   ],
-  contact: [
-    { s: 'arc', c: 'e', w: 250, x: '6%', y: '8%', r: -40 },
-    { s: 'circle', c: 'r', w: 200, x: '2%', y: '56%' },
-    { s: 'triangle', c: 'k', w: 120, x: '50%', y: '6%', r: 18 },
-    { s: 'square', c: 'r', w: 140, x: '46%', y: '70%', r: 24 },
-  ],
-  careers: [
-    { s: 'stair', c: 'e', w: 220, x: '4%', y: '10%' },
-    { s: 'hexagon', c: 'r', w: 160, x: '6%', y: '58%', r: 14 },
-    { s: 'plus', c: 'k', w: 110, x: '42%', y: '6%', r: -10 },
-    { s: 'circle', c: 'r', w: 130, x: '44%', y: '74%' },
-  ],
 };
 
 export function HeroShapes({ variant = 'services' }) {

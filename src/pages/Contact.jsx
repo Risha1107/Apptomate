@@ -1,7 +1,6 @@
 import { ArrowUpRight, Clock } from 'lucide-react';
 import { Crumb, Icon } from '../components/ui.jsx';
 import { ContactForm } from './Forms.jsx';
-import { HeroShapes } from '../components/HeroShapes.jsx';
 
 const MAP =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24076.83!2d-73.2831!3d41.4201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e7f4a3d6b0c3b1%3A0x5a7a1c0e8b9d4f2e!2sSandy%20Hook%2C%20CT%2006482!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus';
@@ -53,7 +52,6 @@ export default function Contact() {
   return (
     <>
       <section className="sec light ct">
-        <HeroShapes variant="contact" />
         <div className="wrap ct-grid">
           <div className="ct-copy">
             <Crumb current="Contact Us" />
