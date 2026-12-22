@@ -817,3 +817,11 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 .logoloop__item:hover .logo-svg { transform: translateY(-3px) scale(1.05); }
 .logo-rows { gap: 36px; }
 @media (max-width: 720px) { .logo-svg { width: 130px; height: 52px; } .logo-svg svg { height: 36px; } }
+
+/* Careers: benefits as a 4-up card grid; expertise pills show errors like fields */
+.ct-ways--offer { display: flex; flex-wrap: wrap; justify-content: center; }
+.ct-ways--offer .ct-way { flex: 0 0 calc((100% - 48px) / 4); }
+.ct-pick.has-err { border-color: #c8102e; }
+.ct-pick .err { margin-top: 10px; }
+@media (max-width: 1100px) { .ct-ways--offer .ct-way { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 600px) { .ct-ways--offer .ct-way { flex-basis: 100%; } }

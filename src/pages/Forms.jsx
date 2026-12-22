@@ -104,6 +104,7 @@ export function CareersForm() {
   const [file, setFile] = useState(null);
   const [drag, setDrag] = useState(false);
   const [err, setErr] = useState({});
+  const [area, setArea] = useState('');
   const input = useRef(null);
 
   const pick = f => {
@@ -118,9 +119,10 @@ export function CareersForm() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
     const next = {};
-    if (!f.name?.trim()) next.name = 'Full Name is required';
+    if (!f.first?.trim()) next.first = 'First name is required';
+    if (!f.last?.trim()) next.last = 'Last name is required';
     if (!emailOk(f.email || '')) next.email = 'Enter a valid email';
-    if (!f.phone?.trim()) next.phone = 'Phone Number is required';
+    if (!f.phone?.trim()) next.phone = 'Phone number is required';
     if (!f.expertise) next.expertise = 'Select your area of expertise';
     setErr(next);
     if (Object.keys(next).length) return focusFirstError(e.currentTarget);
@@ -133,22 +135,29 @@ export function CareersForm() {
       <Done>
         <p className="body">Your profile {file ? 'and resume have' : 'has'} been submitted successfully.</p>
         <p className="body">Our team will review your application and reach out when opportunities match your expertise.</p>
-        <button className="link link--accent" onClick={() => { setDone(false); setFile(null); }}>Submit another profile</button>
+        <button className="link link--accent" onClick={() => { setDone(false); setFile(null); setArea(''); }}>Submit another profile</button>
       </Done>
     );
   }
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <Field id="j-name" label="Full Name *" error={err.name}><input id="j-name" name="name" placeholder="John Doe" autoComplete="name" /></Field>
+    <form className="form ct-form" onSubmit={submit} noValidate>
+      <Field id="j-first" label="First name *" error={err.first}><input id="j-first" name="first" placeholder="John" autoComplete="given-name" /></Field>
+      <Field id="j-last" label="Last name *" error={err.last}><input id="j-last" name="last" placeholder="Doe" autoComplete="family-name" /></Field>
       <Field id="j-email" label="Email *" error={err.email}><input id="j-email" name="email" type="email" placeholder="john@email.com" autoComplete="email" /></Field>
-      <Field id="j-phone" label="Phone Number *" error={err.phone}><input id="j-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" /></Field>
-      <Field id="j-exp" label="Area of Expertise *" error={err.expertise}>
-        <select id="j-exp" name="expertise" defaultValue="">
-          <option value="">Select your area of expertise</option>
-          {EXPERTISE.map(o => <option key={o} value={o}>{o}</option>)}
-        </select>
-      </Field>
-      <Field id="j-file" label="Resume (PDF or DOC, max 10MB)" error={err.file} full>
+      <Field id="j-phone" label="Phone number *" error={err.phone}><input id="j-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" /></Field>
+      <fieldset className={`field field--full ct-pick ${err.expertise ? 'has-err' : ''}`} aria-describedby={err.expertise ? 'j-exp-err' : undefined}>
+        <legend className="label">Area of expertise *</legend>
+        <div className="ct-pills">
+          {EXPERTISE.map(o => (
+            <label key={o} className={`ct-pill ${area === o ? 'is-on' : ''}`}>
+              <input type="radio" name="expertise" value={o} checked={area === o} onChange={() => setArea(o)} aria-invalid={err.expertise ? true : undefined} />
+              {o}
+            </label>
+          ))}
+        </div>
+        {err.expertise && <span className="err" id="j-exp-err"><AlertCircle size={15} strokeWidth={2.2} aria-hidden="true" />{err.expertise}</span>}
+      </fieldset>
+      <Field id="j-file" label="Resume (PDF or DOC, up to 10MB)" error={err.file} full>
         <div
           className={`upload ${drag ? 'is-drag' : ''}`}
           role="button"
@@ -171,9 +180,9 @@ export function CareersForm() {
           <input ref={input} id="j-file" type="file" accept=".pdf,.doc,.docx" hidden onChange={e => pick(e.target.files?.[0])} />
         </div>
       </Field>
-      <Field id="j-msg" label="Short Message" full><textarea id="j-msg" name="message" placeholder="Tell us briefly about yourself and what you're looking for..." /></Field>
+      <Field id="j-msg" label="A short note" full><textarea id="j-msg" name="message" placeholder="A few lines about you and the kind of work you're looking for..." /></Field>
       <div className="field--full">
-        <Btn type="submit" magnet={false} disabled={busy} aria-busy={busy || undefined}>{busy ? 'Submitting...' : 'Submit Profile'}</Btn>
+        <Btn type="submit" magnet={false} disabled={busy} aria-busy={busy || undefined} className="ct-submit">{busy ? 'Submitting...' : 'Submit profile'}</Btn>
       </div>
     </form>
   );
