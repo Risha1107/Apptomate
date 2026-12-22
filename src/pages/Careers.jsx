@@ -4,6 +4,7 @@ import { C } from '../lib/content.js';
 import { Crumb, Icon, SectionHead } from '../components/ui.jsx';
 import { CareersForm } from './Forms.jsx';
 import teamArt from '../assets/careers-team.webp';
+import { HeroShapes } from '../components/HeroShapes.jsx';
 
 // Same steps as before, written as a short title and one line each.
 const STEPS = [
@@ -59,7 +60,7 @@ export default function Careers() {
   return (
     <>
       <section className="sec light ct">
-        <div className="vh-shapes vh-shapes--grid" aria-hidden="true"><i /><i /><i /><i /></div>
+        <HeroShapes variant="careers" />
         <div className="wrap ct-grid">
           <div className="ct-copy">
             <Crumb current="Careers" />

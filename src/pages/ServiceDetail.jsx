@@ -87,7 +87,7 @@ export default function ServiceDetail({ slug }) {
     <>
       <Hero
         bg="pattern"
-        pattern="dots"
+        pattern="service"
         mark={false}
         eyebrow={h.eyebrow}
         title={h.titleParts[0]}

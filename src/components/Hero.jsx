@@ -2,6 +2,7 @@ import Particles from '../rb/Particles/Particles.jsx';
 import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
 import { Crumb } from './ui.jsx';
+import { HeroShapes } from './HeroShapes.jsx';
 
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
@@ -12,7 +13,7 @@ export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, cent
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
       {bg === 'pattern' ? (
-        <div className={`vh-shapes vh-shapes--${pattern}`} aria-hidden="true"><i /><i /><i /><i /></div>
+        <HeroShapes variant={pattern} />
       ) : bg === 'photo' && bgPhoto ? (
         <div className="vh-photo-bg" aria-hidden="true"><img src={bgPhoto} alt="" /></div>
       ) : bg === 'lines' ? (
