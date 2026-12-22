@@ -719,3 +719,7 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 @keyframes intro-pop { to { transform: scale(1); } }
 @keyframes intro-wipe { to { clip-path: inset(-10% 0 -25% 0); } }
 @keyframes intro-bar { to { transform: scaleX(1); } }
+
+/* Header hides after the cutoff section (Home: past Case Studies); keyboard focus still brings it back */
+.site-header.is-hidden { transform: translateY(calc(-100% - 24px)); pointer-events: none; transition: transform .45s var(--ease), top .5s var(--ease), left .5s var(--ease), right .5s var(--ease), height .5s var(--ease), border-radius .5s var(--ease), background .4s, box-shadow .4s; }
+.site-header.is-hidden:focus-within { transform: none; pointer-events: auto; }

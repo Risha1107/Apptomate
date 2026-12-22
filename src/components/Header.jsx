@@ -28,14 +28,17 @@ export function Header() {
   if (shownPath !== path) {
     setShownPath(path);
     setOpen(null);
+    setHidden(false); // a new page starts with the bar visible
   }
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      // the bar stays put while scrolling (sticky); it no longer slides away on scroll-down
-      setHidden(false);
+      // The bar is sticky, except on pages that mark a cutoff section (Home: Case Studies):
+      // once that section's bottom has scrolled above the bar, the bar hides and stays hidden below it.
+      const cut = document.querySelector('[data-nav-cutoff]');
+      setHidden(!!cut && cut.getBoundingClientRect().bottom < 80);
       last.current = y;
     };
     // Escape closes the mega panel and hands focus back to the button that opened it

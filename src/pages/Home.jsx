@@ -79,8 +79,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Case studies */}
-      <section className="sec light">
+      {/* Case studies; the header hides once this section has scrolled past (see Header) */}
+      <section className="sec light" data-nav-cutoff>
         <div className="wrap">
           <CaseCarousel list={H.caseStudies} />
         </div>
