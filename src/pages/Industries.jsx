@@ -70,10 +70,10 @@ export default function Industries({ slug }) {
   const found = LIST.findIndex(it => it.slug === slug);
   const index = found < 0 ? 0 : found;
   return (
-    <>
+    <div className="ind-page">
       <IndustryHero index={index} />
       <IndustryTabs index={index} />
       {LIST[index].slug === 'financial-services' ? <FinanceSections /> : <IndustrySections key={LIST[index].slug} slug={LIST[index].slug} />}
-    </>
+    </div>
   );
 }

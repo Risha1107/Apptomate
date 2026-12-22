@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Plus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { Btn, Icon } from '../../components/ui.jsx';
 import { TechLoop } from '../../components/RbSections.jsx';
@@ -10,11 +10,10 @@ import { FIN } from './financeCopy.js';
 
 const pad = n => String(n).padStart(2, '0');
 
-function Head({ eyebrow, title, intro, dark }) {
+function Head({ title, intro, dark }) {
   return (
     <header className={`fs-head ${dark ? 'fs-head--dark' : ''}`} data-reveal>
       <div>
-        <p className="fs-eyebrow">{eyebrow}</p>
         <h2 className="fs-title">{title}</h2>
       </div>
       {intro && <p className="fs-intro">{intro}</p>}
@@ -22,7 +21,8 @@ function Head({ eyebrow, title, intro, dark }) {
   );
 }
 
-/** Capabilities: an accordion. One row is open at a time; it shows the description and key points. */
+/** Capabilities: a hover accordion. Pointing at a row opens it (tap or focus on touch and keyboard);
+ *  the last row opened stays open. */
 function Capabilities() {
   const S = FIN.capabilities;
   const [open, setOpen] = useState(0);
@@ -30,23 +30,22 @@ function Capabilities() {
     <section className="sec light fs-sec">
       <div className="wrap">
         <Head {...S} />
-        <ol className="fa" data-reveal>
+        <ol className="fh" data-reveal>
           {S.items.map((c, i) => {
             const on = i === open;
             return (
-              <li key={c.title} className={`fa-row ${on ? 'is-open' : ''}`}>
-                <h3 className="fa-h">
-                  <button type="button" className="fa-btn" id={`fa-b-${i}`} aria-expanded={on} aria-controls={`fa-p-${i}`} onClick={() => setOpen(on ? -1 : i)}>
-                    <span className="fa-num">{pad(i + 1)}</span>
-                    <span className="fa-ico"><Icon name={c.icon} /></span>
-                    <span className="fa-title">{c.title}</span>
-                    <span className="fa-tog" aria-hidden="true"><Plus size={20} /></span>
+              <li key={c.title} className={`fh-row ${on ? 'is-open' : ''}`} onPointerEnter={e => e.pointerType === 'mouse' && setOpen(i)}>
+                <h3 className="fh-h">
+                  <button type="button" className="fh-btn" id={`fh-b-${i}`} aria-expanded={on} aria-controls={`fh-p-${i}`} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>
+                    <span className="fh-num">{pad(i + 1)}</span>
+                    <span className="fh-title">{c.title}</span>
+                    <ArrowUpRight className="fh-arrow" size={22} aria-hidden="true" />
                   </button>
                 </h3>
-                <div className="fa-panel" id={`fa-p-${i}`} role="region" aria-labelledby={`fa-b-${i}`} inert={!on}>
-                  <div className="fa-inner">
-                    <p className="fa-text">{c.text}</p>
-                    <ul className="fa-tags">{c.tags.map(t => <li key={t}><Check size={14} aria-hidden="true" />{t}</li>)}</ul>
+                <div className="fh-panel" id={`fh-p-${i}`} role="region" aria-labelledby={`fh-b-${i}`}>
+                  <div className="fh-inner">
+                    <p className="fh-text">{c.text}</p>
+                    <p className="fh-tags">{c.tags.join('  ·  ')}</p>
                   </div>
                 </div>
               </li>
@@ -117,7 +116,6 @@ function Benefits() {
     <section className="sec light fs-sec">
       <div className="wrap fg">
         <div className="fg-side">
-          <p className="fs-eyebrow">{S.eyebrow}</p>
           <h2 className="fs-title">{S.title}</h2>
           <p className="fs-intro">{S.intro}</p>
           <Btn to={S.cta.to}>{S.cta.label}</Btn>
