@@ -1,14 +1,15 @@
 name: Deploy to GitHub Pages
 
-# Publishes all three Apptomate design variants to one Pages site:
+# Publishes the Apptomate design variants to one Pages site:
 #   /          -> main               (original orange)
 #   /blue/     -> apptomate-blue     (blue + MagicRings)
 #   /minimal/  -> apptomate-minimal  (minimal + signal yellow accent)
-# A push to any of the three branches rebuilds and republishes all of them.
+#   /apptomate01/ -> apptomate01     (light rebrand: red, rose and black)
+# A push to any of these branches rebuilds and republishes all of them.
 
 on:
   push:
-    branches: [main, apptomate-blue, apptomate-minimal]
+    branches: [main, apptomate-blue, apptomate-minimal, apptomate01]
   workflow_dispatch:
 
 permissions:
@@ -46,6 +47,12 @@ jobs:
       - run: npm ci && npm run build
         working-directory: src-minimal
 
+      - name: Build apptomate01
+        uses: actions/checkout@v4
+        with: { ref: apptomate01, path: src-01 }
+      - run: npm ci && npm run build
+        working-directory: src-01
+
       - name: Assemble site
         run: |
           mkdir -p site
@@ -53,6 +60,8 @@ jobs:
           mkdir -p site/blue site/minimal
           cp -R src-blue/dist/. site/blue/
           cp -R src-minimal/dist/. site/minimal/
+          mkdir -p site/apptomate01
+          cp -R src-01/dist/. site/apptomate01/
 
       - uses: actions/upload-pages-artifact@v3
         with:
