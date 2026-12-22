@@ -10,7 +10,8 @@ export function Footer() {
   const f = C.footer;
   return (
     <footer className="site-footer">
-      <div className="wrap">
+      <div className="wrap foot-main">
+        <div className="foot-word" aria-hidden="true"><span>APPTOMATE</span></div>
         <div className="foot-grid">
           <div className="foot-col foot-about">
             <h4>About Apptomate</h4>
@@ -66,7 +67,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="foot-word" aria-hidden="true"><span>APPTOMATE</span></div>
     </footer>
   );
 }
