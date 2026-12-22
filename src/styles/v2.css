@@ -428,3 +428,12 @@ body { background: #fff; color: var(--ink); }
 .vh-pixels { position: absolute; inset: 0; z-index: -1; }
 .vh--text .vh-inner { grid-template-columns: minmax(0, 1fr); }
 .vh--text .vh-title { max-width: 17ch; }
+
+/* hero: no grid anywhere; home uses React Bits MagicRings behind a centred title */
+.vh-grid, .vh-cursor-grid { display: none; }
+.vh-rings { position: absolute; inset: 0; z-index: -1; }
+.vh--center .vh-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.vh--center .vh-text { display: flex; flex-direction: column; align-items: center; text-align: center; margin-inline: auto; max-width: 980px; }
+.vh--center .vh-title { max-width: 18ch; margin-inline: auto; }
+.vh--center .vh-intro, .vh--center .vh-tagline { margin-inline: auto; }
+.vh--center .vh-pills, .vh--center .btn-row { justify-content: center; }

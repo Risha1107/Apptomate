@@ -1,66 +1,45 @@
 import Particles from '../rb/Particles/Particles.jsx';
-import CursorGrid from '../rb/CursorGrid/CursorGrid.jsx';
-import PixelTrail from '../rb/PixelTrail/PixelTrail.jsx';
+import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
  * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
  * The old `fx`, `sideScrim`, `overlay` and `foot` props are accepted and ignored.
  */
-export function Hero({ bg = 'grid', mark = true, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
+export function Hero({ bg = 'none', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
-    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
-      {bg === 'pixels' ? (
-        <>
-          <div className="vh-grid" aria-hidden="true" />
-          <div className="vh-pixels" aria-hidden="true">
-            <PixelTrail
-              gridSize={50}
-              trailSize={0.1}
-              maxAge={500}
-              interpolate={5}
-              color="#FF173D"
-              trailColor="#FF173D"
-              gooeyFilter={{ strength: 2 }}
-            />
-          </div>
-        </>
-      ) : bg === 'particles' ? (
-        <>
-          <div className="vh-grid" aria-hidden="true" />
-          <div className="vh-particles vh-particles--soft" aria-hidden="true">
-            <Particles
-              particleColors={['#FF173D', '#FF173D', '#0B0B0C']}
-              particleCount={320}
-              particleSpread={10}
-              speed={0.1}
-              particleBaseSize={520}
-              glow={0}
-              twinkle={0.3}
-              moveParticlesOnHover
-              hoverEffect="parallax"
-            />
-          </div>
-        </>
-      ) : (
-        <div className="vh-cursor-grid" aria-hidden="true">
-          <CursorGrid
-            lightMode
-            cellSize={60}
+    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
+      {bg === 'rings' ? (
+        <div className="vh-rings" aria-hidden="true">
+          <MagicRings
+            theme="light"
             color="#FF173D"
-            gridColor="#0B0B0C"
-            highlight="area"
-            gridStyle="lines"
-            radius={140}
-            holdTime={400}
-            fadeDuration={800}
-            fillOpacity={0.06}
-            gridOpacity={0.08}
-            spotlight={0.6}
-            clickPulse
+            colorTwo="#C8102E"
+            motion="pulse"
+            baseRadius={0.46}
+            ringCount={6}
+            speed={1}
+            lineThickness={2}
+            glow={1}
+            hoverScale={1.2}
+            clickBurst
           />
         </div>
-      )}
+      ) : bg === 'particles' ? (
+        <div className="vh-particles vh-particles--soft" aria-hidden="true">
+          <Particles
+            particleColors={['#FF173D', '#FF173D', '#0B0B0C']}
+            particleCount={320}
+            particleSpread={10}
+            speed={0.1}
+            particleBaseSize={520}
+            glow={0}
+            twinkle={0.3}
+            moveParticlesOnHover
+            hoverEffect="parallax"
+          />
+        </div>
+      ) : null}
       <div className="wrap vh-inner">
         <div className="vh-text">
           {before}
