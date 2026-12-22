@@ -1,7 +1,6 @@
 import { ShieldCheck } from 'lucide-react';
 import { C } from '../lib/content.js';
 import { Icon, SectionHead } from '../components/ui.jsx';
-import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { CareersForm } from './Forms.jsx';
 
 // Same steps as before, written as a short title and one line each.
@@ -25,37 +24,64 @@ const OFFER_NOTE = {
   'Collaborative team culture': 'Teammates who share what they know and help each other.',
 };
 
-/** Original illustration: a resume card being approved, a rising growth path, and the Apptomate loop
- *  in a badge, on a soft rose blob. Gentle looping motion; still with reduced motion. */
+/** Original illustration: a person climbing rising steps toward a flag at the top, with a briefcase badge
+ *  and the Apptomate loop, on a soft rose blob. Gentle looping motion; still with reduced motion. */
 function CareersArt() {
   return (
-    <svg className="ct-art" viewBox="0 0 420 300" role="img" aria-label="A resume card with a check mark and a rising path, a career taking off">
+    <svg className="ct-art" viewBox="0 0 420 300" role="img" aria-label="A person climbing steps toward a flag, a career growing step by step">
       <defs>
-        <linearGradient id="crCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#FCE9EA" /></linearGradient>
-        <linearGradient id="crRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF4D6A" /><stop offset="1" stopColor="#E0102F" /></linearGradient>
+        <linearGradient id="crStep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#FBE3E5" /></linearGradient>
+        <linearGradient id="crTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF4D6A" /><stop offset="1" stopColor="#E0102F" /></linearGradient>
         <filter id="crSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#C8102E" floodOpacity=".16" /></filter>
       </defs>
-      <path d="M62 196c-24-50 12-108 70-120 42-9 64 14 106 6 54-10 102 8 116 56 16 54-18 98-74 108-48 9-74-12-118-6-48 6-82-4-100-44z" fill="#F9DEDF" opacity=".7" />
-      <circle cx="92" cy="84" r="7" fill="#F9DEDF" /><circle cx="342" cy="240" r="5" fill="#F9DEDF" /><circle cx="226" cy="52" r="4" fill="#FFB3C0" />
-      <path className="ct-trail" d="M96 238c46-8 70-40 110-60s70-12 104-62 52-64 52-64" fill="none" stroke="#FF8FA1" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
-      <g className="ct-plane"><path d="M352 40l18 4-6 17-4-8-8-13z" fill="url(#crRed)" /></g>
-      <g className="ct-b2" filter="url(#crSh)">
-        <rect x="126" y="92" width="150" height="176" rx="18" fill="url(#crCard)" />
-        <circle cx="164" cy="132" r="18" fill="#F9DEDF" /><circle cx="164" cy="126" r="7" fill="#FF8FA1" /><path d="M151 144a13 10 0 0 1 26 0z" fill="#FF8FA1" />
-        <rect x="192" y="120" width="62" height="8" rx="4" fill="#0b0b0c" opacity=".8" /><rect x="192" y="136" width="44" height="6" rx="3" fill="#0b0b0c" opacity=".3" />
-        <rect x="146" y="172" width="108" height="6" rx="3" fill="#0b0b0c" opacity=".18" /><rect x="146" y="188" width="92" height="6" rx="3" fill="#0b0b0c" opacity=".18" />
-        <rect x="146" y="204" width="100" height="6" rx="3" fill="#0b0b0c" opacity=".18" />
-        <g className="ct-dots" fill="#FF173D"><circle cx="150" cy="240" r="4" /><circle cx="164" cy="240" r="4" /><circle cx="178" cy="240" r="4" /></g>
+      <path d="M50 200c-20-52 16-110 76-120 44-8 66 16 108 8 54-10 104 8 118 58 14 54-22 96-78 104-48 7-74-14-118-8-48 6-88-2-106-42z" fill="#F9DEDF" opacity=".7" />
+      <circle cx="78" cy="74" r="7" fill="#F9DEDF" /><circle cx="370" cy="226" r="5" fill="#F9DEDF" /><circle cx="214" cy="44" r="4" fill="#FFB3C0" />
+      <g filter="url(#crSh)">
+        <rect x="96" y="214" width="64" height="44" rx="8" fill="url(#crStep)" />
+        <rect x="160" y="178" width="64" height="80" rx="8" fill="url(#crStep)" />
+        <rect x="224" y="142" width="64" height="116" rx="8" fill="url(#crStep)" />
+        <rect x="288" y="106" width="64" height="152" rx="8" fill="url(#crTop)" />
+      </g>
+      <path d="M96 258h256" stroke="#F3C9CD" strokeWidth="2" strokeLinecap="round" />
+      <path className="ct-trail" d="M118 200c30-20 50-30 74-50s50-34 76-50 44-26 60-30" fill="none" stroke="#FF8FA1" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
+      <g className="ct-plane">
+        <path d="M322 106V52" stroke="#0b0b0c" strokeWidth="4" strokeLinecap="round" />
+        <path d="M324 54h30l-8 10 8 10h-30z" fill="#FF173D" />
+      </g>
+      <g className="ct-b2">
+        <circle cx="250" cy="104" r="10" fill="#0b0b0c" />
+        <path d="M250 116c-8 0-12 6-12 12v10h24v-10c0-6-4-12-12-12z" fill="#FF173D" />
+        <path d="M244 138l-6 4M256 138l8-6" stroke="#0b0b0c" strokeWidth="5" strokeLinecap="round" />
+        <path d="M262 124l12-10" stroke="#0b0b0c" strokeWidth="4" strokeLinecap="round" />
       </g>
       <g className="ct-b1" filter="url(#crSh)">
-        <circle cx="270" cy="236" r="28" fill="url(#crRed)" />
-        <path d="M258 236l9 9 16-18" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="122" cy="150" r="26" fill="#fff" />
+        <rect x="108" y="142" width="28" height="20" rx="4" fill="#FF173D" />
+        <path d="M116 142v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" fill="none" stroke="#0b0b0c" strokeWidth="3" />
+        <path d="M108 151h28" stroke="#fff" strokeWidth="2" opacity=".7" />
       </g>
       <g className="ct-badge" filter="url(#crSh)">
-        <circle cx="86" cy="164" r="28" fill="#fff" />
-        <g transform="translate(71 149)" color="#0b0b0c"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" /><circle cx="24.6" cy="7.4" r="4.2" fill="#FF173D" /></svg></g>
+        <circle cx="392" cy="196" r="22" fill="#fff" />
+        <g transform="translate(380 184)" color="#0b0b0c"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" /><circle cx="24.6" cy="7.4" r="4.2" fill="#FF173D" /></svg></g>
       </g>
     </svg>
+  );
+}
+
+/** Hiring process as a horizontal stepper: a rail that fills left to right when it scrolls into view,
+ *  numbered nodes that light up in turn, and a short title and line under each. */
+function HiringSteps({ list }) {
+  return (
+    <ol className="hp" data-reveal>
+      <li className="hp-rail" aria-hidden="true"><span /></li>
+      {list.map((s, i) => (
+        <li key={s.title} className="hp-step" style={{ '--i': i }}>
+          <span className="hp-node">{String(i + 1).padStart(2, '0')}</span>
+          <h3 className="hp-title">{s.title}</h3>
+          <p className="hp-text">{s.description}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -101,7 +127,7 @@ export default function Careers() {
         </div>
         <div className="wrap">
           <SectionHead variant="center" eyebrow="Hiring Process" title="From Application to Welcome Aboard" intro="Six clear steps, so you always know where you stand." />
-          <TimelineSection list={STEPS} vertical />
+          <HiringSteps list={STEPS} />
         </div>
       </section>
     </>

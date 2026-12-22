@@ -104,7 +104,6 @@ export function CareersForm() {
   const [file, setFile] = useState(null);
   const [drag, setDrag] = useState(false);
   const [err, setErr] = useState({});
-  const [area, setArea] = useState('');
   const input = useRef(null);
 
   const pick = f => {
@@ -135,7 +134,7 @@ export function CareersForm() {
       <Done>
         <p className="body">Your profile {file ? 'and resume have' : 'has'} been submitted successfully.</p>
         <p className="body">Our team will review your application and reach out when opportunities match your expertise.</p>
-        <button className="link link--accent" onClick={() => { setDone(false); setFile(null); setArea(''); }}>Submit another profile</button>
+        <button className="link link--accent" onClick={() => { setDone(false); setFile(null); }}>Submit another profile</button>
       </Done>
     );
   }
@@ -145,18 +144,12 @@ export function CareersForm() {
       <Field id="j-last" label="Last name *" error={err.last}><input id="j-last" name="last" placeholder="Doe" autoComplete="family-name" /></Field>
       <Field id="j-email" label="Email *" error={err.email}><input id="j-email" name="email" type="email" placeholder="john@email.com" autoComplete="email" /></Field>
       <Field id="j-phone" label="Phone number *" error={err.phone}><input id="j-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" /></Field>
-      <fieldset className={`field field--full ct-pick ${err.expertise ? 'has-err' : ''}`} aria-describedby={err.expertise ? 'j-exp-err' : undefined}>
-        <legend className="label">Area of expertise *</legend>
-        <div className="ct-pills">
-          {EXPERTISE.map(o => (
-            <label key={o} className={`ct-pill ${area === o ? 'is-on' : ''}`}>
-              <input type="radio" name="expertise" value={o} checked={area === o} onChange={() => setArea(o)} aria-invalid={err.expertise ? true : undefined} />
-              {o}
-            </label>
-          ))}
-        </div>
-        {err.expertise && <span className="err" id="j-exp-err"><AlertCircle size={15} strokeWidth={2.2} aria-hidden="true" />{err.expertise}</span>}
-      </fieldset>
+      <Field id="j-exp" label="Area of expertise *" error={err.expertise} full>
+        <select id="j-exp" name="expertise" defaultValue="">
+          <option value="">Select your area of expertise</option>
+          {EXPERTISE.map(o => <option key={o} value={o}>{o}</option>)}
+        </select>
+      </Field>
       <Field id="j-file" label="Resume (PDF or DOC, up to 10MB)" error={err.file} full>
         <div
           className={`upload ${drag ? 'is-drag' : ''}`}
