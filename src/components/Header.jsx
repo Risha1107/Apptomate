@@ -34,7 +34,8 @@ export function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 240 && y > last.current && window.innerWidth >= 1024);
+      // the bar stays put while scrolling (sticky); it no longer slides away on scroll-down
+      setHidden(false);
       last.current = y;
     };
     // Escape closes the mega panel and hands focus back to the button that opened it
