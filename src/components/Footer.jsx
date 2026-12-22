@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap foot-main">
         <div className="foot-word" aria-hidden="true" data-reveal>
-          <span>{'APPTOMATE'.split('').map((ch, i) => <b key={i} style={{ '--i': i }}>{ch}</b>)}</span>
+          <span className="foot-word-text">{'APPTOMATE'.split('').map((ch, i) => <b key={i} style={{ '--i': i }}>{ch}</b>)}</span>
         </div>
         <div className="foot-grid">
           <div className="foot-col foot-about">
