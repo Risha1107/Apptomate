@@ -415,3 +415,12 @@ body { background: #fff; color: var(--ink); }
 .oc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
 .oc-row:nth-child(2) { border-top: 1px solid var(--hair); }
 @media (max-width: 767px) { .oc-list { grid-template-columns: 1fr; } .oc-row:nth-child(2) { border-top: 0; } }
+
+/* logo: Loop a + "pptomate". The drawn a sits on the baseline at the font's x-height. */
+.brand { gap: 0; }
+.brand-word { display: inline-flex; align-items: baseline; }
+.brand-word .loop-a { width: .76em; height: .8em; flex: none; align-self: baseline; transform: translateY(.15em); margin-right: -.025em; overflow: visible; }
+.brand:hover .loop-a circle { animation: node-pop .5s var(--ease); transform-origin: 25px 3.6px; }
+@keyframes node-pop { 40% { transform: scale(1.35); } }
+.brand-mark { color: var(--ink); }
+.brand:hover .brand-mark { transform: none; }
