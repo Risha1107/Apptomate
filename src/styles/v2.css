@@ -1304,3 +1304,12 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 }
 @media (prefers-reduced-motion: reduce) { .bl-card, .bl-feature, .bl-more-ico { transition: none; } }
 .bl-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff); }
+
+/* Contact and Careers: mild background (rose wash + faint dot grid that fades out) */
+.ct { background:
+  radial-gradient(60% 55% at 100% 0%, rgba(249, 222, 223, .75), transparent 70%),
+  radial-gradient(45% 50% at 0% 100%, rgba(249, 222, 223, .55), transparent 70%),
+  linear-gradient(180deg, #fffafa, #fff 60%); }
+.ct::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(11, 11, 12, .14) 1px, transparent 1.5px); background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent 75%); }
