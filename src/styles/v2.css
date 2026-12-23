@@ -1745,3 +1745,26 @@ body:has(.ast) .cta-team .cta-text { font-size: 15px; max-width: 52ch; }
   .vs .vc-card, .vs .vc-card:nth-child(2n) { padding: 24px 0; border-left: 0; }
   .vs .vc-card:nth-child(2n)::before { left: 0; }
 }
+
+/* Financial Services: a smaller type scale (scoped by its own sections) */
+body:has(.fs-sec) .ih-title { font-size: clamp(36px, 4.8vw, 70px); }
+body:has(.fs-sec) .ih-tagline { font-size: clamp(15.5px, 1.25vw, 18.5px); }
+body:has(.fs-sec) .ih-intro { font-size: 14.5px; }
+.fs-title { font-size: clamp(24px, 2.6vw, 36px); }
+.fs-intro { font-size: 15px; }
+.fh-title { font-size: clamp(17px, 1.6vw, 22px); }
+.fh-text { font-size: 14.5px; }
+.fh-tags { font-size: 12.5px; }
+.fg-title { font-size: 16.5px; }
+.fg-text { font-size: 14px; }
+.fn-num { font-size: clamp(56px, 5vw, 80px) !important; }
+.fn-title { font-size: 16.5px; }
+.fn-text { font-size: 13.5px; }
+.ft-title { font-size: 16px; }
+.ft-text { font-size: 13.5px; }
+.fp-title { font-size: clamp(22px, 2.2vw, 30px); }
+.fp-sum { font-size: 14px; }
+.fp-card-title { font-size: 18px; }
+.fp-card-sum { font-size: 13.5px; }
+.fp-outcome p { font-size: 14px; }
+.fp-more { font-size: 13.5px; }
