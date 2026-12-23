@@ -1,5 +1,5 @@
 // One React Bits background per page, all tuned to the rebrand palette:
-// ink #0B0B0C · ember #6D4AFF · amber #C4B5FF · cream #ECE8FF.
+// ink #0B0B0C · ember #A8483D · amber #E2B6A4 · cream #F3E6DA.
 import GradientWaves from '../rb/GradientWaves/GradientWaves.jsx';
 import ParticleRays from '../rb/ParticleRays/ParticleRays.jsx';
 import Threads from '../rb/Threads/Threads.jsx';
@@ -16,9 +16,9 @@ import DotGrid from '../rb/DotGrid/DotGrid.jsx';
 import LightPillar from '../rb/LightPillar/LightPillar.jsx';
 import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
 
-const EMBER = '#6D4AFF';
-const AMBER = '#C4B5FF';
-const CREAM = '#ECE8FF';
+const EMBER = '#A8483D';
+const AMBER = '#E2B6A4';
+const CREAM = '#F3E6DA';
 
 export const FX = {
   home: () => (

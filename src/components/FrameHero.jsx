@@ -7,7 +7,7 @@ import { Eyebrow, Heading } from './ui.jsx';
  * drift and lift under the cursor). The title sits bottom-left; the links live in a
  * notch cut into the bottom-right corner.
  */
-const EMBER = '#6D4AFF';
+const EMBER = '#A8483D';
 
 export function FrameHero({ eyebrow, title, intro, links = [] }) {
   return (

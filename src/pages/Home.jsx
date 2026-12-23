@@ -15,81 +15,67 @@ const SERVICE_PATH = {
   Engineering: '/services/engineering',
 };
 
+const PH = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2000&q=75`;
+const HERO_PHOTO = PH('1600880292203-757bb62b4baf');
+const WORK_PHOTO = PH('1552664730-d307ca884978');
+const TEAM_PHOTO = PH('1522071820081-009f0129c71c');
+
 export default function Home() {
-  const lead = H.caseStudies[0];
-  const posts = C.blog.slice(0, 4);
-  const startTalk = e => {
-    e.preventDefault();
-    const v = new FormData(e.currentTarget).get('email');
-    if (v) sessionStorage.setItem('prefillEmail', String(v));
-    window.location.hash = '#/contact';
-  };
+  const stats = C.about.stats;
   return (
     <>
-      {/* Hero: announcement strip, centred serif headline, email capture, service window */}
-      <section className="tv-hero" aria-label="Your onshore partner for digital engineering, AI, cloud, data, and DevOps">
-        <div className="tv-panel">
-          <a className="tv-announce" href={'#' + lead.link}>
-            <span className="tv-announce-k">Case study</span>
-            <span>{lead.title}: {lead.summary.split('.')[0]}.</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </a>
-          <div className="tv-in">
-            <h1 className="tv-title" data-reveal="load">
-              Your Onshore Partner for{' '}
-              <span className="tv-rot"><WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" /></span>
-            </h1>
-            <p className="tv-intro" data-reveal="load">Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner.</p>
-            <form className="tv-capture" onSubmit={startTalk} data-reveal="load">
-              <label className="sr-only" htmlFor="tv-email">Work email</label>
-              <input id="tv-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" />
-              <button type="submit">Let&apos;s Talk</button>
-            </form>
-          </div>
-          <div className="tv-window" aria-hidden="true">
-            <div className="tv-window-bar"><i /><i /><i /></div>
-            <ul className="tv-rows">
-              {Object.entries(CAP_COPY).map(([name, line]) => (
-                <li key={name} className="tv-row">
-                  <span className="tv-check"><Check size={14} strokeWidth={2.6} /></span>
-                  <span className="tv-row-text"><b>{name}</b><span>{line}</span></span>
-                </li>
-              ))}
-            </ul>
+      {/* Full-bleed photo hero, thin serif headline bottom-left */}
+      <section className="tn-hero" aria-label="Your onshore partner for digital engineering, AI, cloud, data, and DevOps">
+        <img className="tn-hero-img" src={HERO_PHOTO} alt="" />
+        <div className="wrap tn-hero-in">
+          <h1 className="tn-hero-title" data-reveal="load">
+            Your Onshore Partner for <span className="tn-rot"><WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" /></span>
+          </h1>
+          <p className="tn-hero-intro" data-reveal="load">Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner.</p>
+          <div className="tn-actions" data-reveal="load">
+            <Btn to="/contact">Let&apos;s Talk</Btn>
+            <Btn to="/services" variant="light">Explore Services</Btn>
           </div>
         </div>
       </section>
 
-      {/* Logo grid */}
-      <section className="sec light tv-logos">
+      {/* Logo grid on sand */}
+      <section className="sec light tv-logos tn-logos">
         <div className="wrap">
-          <p className="tv-logos-k">Trusted by innovative organizations across industries</p>
           <ul className="tv-logo-grid">
             {H.clients.map(c => <li key={c.name} title={c.name}><LogoTile c={c} /></li>)}
           </ul>
         </div>
       </section>
 
-      {/* Capabilities: stone wells with a small interface vignette, serif title and a line below */}
-      <section className="sec light">
+      {/* One partner: heading left, wide photo with interface cards over it, four columns below */}
+      <section className="sec light tn-platform">
         <div className="wrap">
-          <div className="tv-head tv-head--center">
-            <h2 className="tv-h2">Our Capabilities</h2>
+          <div className="tn-head">
+            <h2 className="tn-h2">Our Capabilities</h2>
             <p>End-to-end technology services that transform your business and keep it growing.</p>
+            <Btn to="/services">Explore Services</Btn>
           </div>
-          <ul className="tv-cards">
+          <div className="tn-stage">
+            <img src={WORK_PHOTO} alt="" loading="lazy" />
+            <div className="tn-ui tn-ui--a" aria-hidden="true">
+              <div className="tn-ui-row"><b>Digital Engineering</b><span>From strategy to delivery</span></div>
+              <div className="tn-ui-steps">
+                {['Discover', 'Design', 'Build', 'Scale'].map((s, i) => <span key={s} style={{ '--i': i }}><i />{s}</span>)}
+              </div>
+            </div>
+            <div className="tn-ui tn-ui--b" aria-hidden="true">
+              {H.capabilities[2].items.slice(0, 3).map(it => (
+                <div key={it} className="tn-ui-check"><Check size={13} strokeWidth={2.6} />{it}</div>
+              ))}
+            </div>
+          </div>
+          <ul className="tn-cols">
             {H.capabilities.map(c => (
               <li key={c.title}>
-                <a className="tv-card" href={'#' + (SERVICE_PATH[c.title] || '/services')}>
-                  <div className="tv-well" aria-hidden="true">
-                    <ul className="tv-vig">
-                      {c.items.slice(0, 3).map((it, j) => (
-                        <li key={it} style={{ '--j': j }}><span className="tv-check"><Check size={12} strokeWidth={2.8} /></span>{it}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <h3 className="tv-card-title">{c.title}</h3>
-                  <p className="tv-card-text">{CAP_COPY[c.title] || c.description}</p>
+                <a href={'#' + (SERVICE_PATH[c.title] || '/services')}>
+                  <h3>{c.title}</h3>
+                  <p>{CAP_COPY[c.title] || c.description}</p>
                 </a>
               </li>
             ))}
@@ -97,53 +83,70 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec light-3">
+      {/* Cocoa band: delivery approach as one product card flanked by two faded ones */}
+      <section className="sec sec--navy tn-dark">
         <div className="wrap">
-          <SectionHead
-            variant="center"
-            eyebrow="Business Impact"
-            title="Driving Real Business Outcomes"
-            intro="We help organizations modernize their technology, put their data to work, and build digital platforms that scale, with results you can measure."
-          />
-          <Outcomes list={H.outcomes} />
-        </div>
-      </section>
-
-      {/* Industries carousel on lavender */}
-      <IndustryRail list={C.industriesIndex} />
-
-      {/* Navy band: delivery approach, then case studies as photo cards */}
-      <section className="sec sec--navy tv-navy">
-        <div className="wrap">
-          <div className="tv-head tv-head--center">
-            <h2 className="tv-h2">Our Delivery Approach</h2>
+          <div className="tn-head tn-head--center">
+            <h2 className="tn-h2">Our Delivery Approach</h2>
             <p>We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently.</p>
           </div>
-          <ol className="tv-steps">
-            {H.approach.map((s, i) => (
-              <li key={s.title} className="tv-step">
-                <div className="tv-step-art" aria-hidden="true"><Icon name={s.icon} /><span>{pad2(i + 1)}</span></div>
-                <h3>{s.title}</h3>
-                <p>{s.description.split('. ')[0]}.</p>
-              </li>
-            ))}
-          </ol>
+          <div className="tn-panels" aria-hidden="true">
+            <div className="tn-panel tn-panel--side">
+              <p className="tn-panel-k">Business outcomes</p>
+              {H.outcomes.slice(0, 3).map(o => <div key={o.text} className="tn-panel-line"><span>{o.text}</span><em>Focus</em></div>)}
+            </div>
+            <div className="tn-panel tn-panel--main">
+              <div className="tn-panel-top"><b>Engagement plan</b><span className="tn-badge">Onshore team</span></div>
+              {H.approach.map((s, i) => (
+                <div key={s.title} className="tn-panel-step" style={{ '--i': i }}>
+                  <span className="tn-dot"><Check size={12} strokeWidth={3} /></span>
+                  <span className="tn-panel-step-t"><b>{s.title}</b><small>{s.description.split('. ')[0].split(',')[0]}</small></span>
+                </div>
+              ))}
+              <div className="tn-panel-foot"><span>Start a project</span><ArrowRight size={15} /></div>
+            </div>
+            <div className="tn-panel tn-panel--side">
+              <p className="tn-panel-k">Business outcomes</p>
+              {H.outcomes.slice(3, 6).map(o => <div key={o.text} className="tn-panel-line"><span>{o.text}</span><em>Focus</em></div>)}
+            </div>
+          </div>
+          <div className="tn-center"><Btn to="/contact">Start a Conversation</Btn></div>
         </div>
       </section>
-      <section className="sec sec--navy tv-navy tv-proof" data-nav-cutoff>
+
+      {/* Outcomes on a dotted field with a warm glow, nodes joined by dashed lines */}
+      <section className="sec light tn-flow">
         <div className="wrap">
-          <div className="tv-head">
-            <h2 className="tv-h2">Real-world impact</h2>
+          <div className="tn-head">
+            <h2 className="tn-h2">Driving Real Business Outcomes</h2>
+            <p>We help organizations modernize their technology, put their data to work, and build digital platforms that scale, with results you can measure.</p>
           </div>
-          <ul className="tv-proof-grid">
+          <ul className="tn-nodes">
+            {H.outcomes.map((o, i) => (
+              <li key={o.text} className="tn-node" style={{ '--i': i }}>
+                <span className="tn-node-ico"><Icon name={o.icon} /></span>{o.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Results: heading left with a button, photo case cards */}
+      <section className="sec light tn-results" data-nav-cutoff>
+        <div className="wrap">
+          <div className="tn-head">
+            <h2 className="tn-h2">Real-World Impact</h2>
+            <p>Explore how we&apos;ve helped organizations transform and achieve measurable results.</p>
+            <Btn to="/case-studies">See All Case Studies</Btn>
+          </div>
+          <ul className="tn-cases">
             {H.caseStudies.map(s => (
               <li key={s.title}>
-                <a className="tv-proof-card" href={'#' + s.link}>
+                <a className="tn-case" href={'#' + s.link}>
                   <img src={s.image} alt="" loading="lazy" />
-                  <span className="tv-proof-body">
+                  <span className="tn-case-body">
                     <b>{s.title}</b>
                     <span>{s.summary}</span>
-                    <em>Read case study <ArrowRight size={14} aria-hidden="true" /></em>
                   </span>
                 </a>
               </li>
@@ -152,34 +155,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Resources */}
-      <section className="sec light">
-        <div className="wrap">
-          <div className="tv-head tv-head--row">
-            <h2 className="tv-h2">Latest insights</h2>
-            <a className="tv-link" href="#/blog">Browse all insights <ArrowRight size={15} aria-hidden="true" /></a>
+      {/* Global footprint: text and divided stats left, photo right */}
+      <section className="sec light-3 tn-network">
+        <div className="wrap tn-network-in">
+          <div>
+            <h2 className="tn-h2">A global IT and software consulting company</h2>
+            <p className="tn-network-text">With roots dating back to 2009, Apptomate brings conventional and digital solutions to diversified businesses across the planet.</p>
+            <ul className="tn-stats">
+              {stats.slice(0, 3).map(s => (
+                <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>
+              ))}
+            </ul>
           </div>
-          <ul className="tv-res">
-            {posts.map(p => (
-              <li key={p.slug}>
-                <a className="tv-res-card" href={`#/blog/${p.slug}`}>
-                  <span className="tv-res-k">Blog</span>
-                  <b>{p.title}</b>
-                  <em>Read more <ArrowRight size={14} aria-hidden="true" /></em>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <img className="tn-network-img" src={TEAM_PHOTO} alt="" loading="lazy" />
         </div>
       </section>
 
-      <section className="sec light-3 tv-close">
-        <div className="wrap tv-close-in">
-          <h2 className="tv-close-title" data-reveal>Let&apos;s Build the Future Together</h2>
-          <div className="tv-close-side" data-reveal>
-            <p>Partner with Apptomate to accelerate innovation and create powerful digital platforms for the digital economy.</p>
-            <Btn to="/contact">Contact Us</Btn>
-          </div>
+      {/* Terracotta closing band that runs into the footer */}
+      <section className="tn-close">
+        <div className="wrap">
+          <h2 className="tn-close-title">Let&apos;s Build the Future Together.<br />Partner with Apptomate.</h2>
+          <Btn to="/contact" variant="light">Contact Us</Btn>
         </div>
       </section>
     </>

@@ -195,7 +195,7 @@ const link = gl => {
 };
 
 const SideRays = ({
-  rayColor1 = '#C4B5FF',
+  rayColor1 = '#E2B6A4',
   rayColor2 = '#96c8ff',
   blend = 0.6,
   origin = 'top-right',

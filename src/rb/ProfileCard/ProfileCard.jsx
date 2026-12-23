@@ -16,7 +16,7 @@ const THEMES = {
     '--pc-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--pc-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--pc-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
-    '--pc-ink': '#F8F7FC',
+    '--pc-ink': '#FBFBF9',
     '--pc-muted': 'rgba(244, 244, 245, 0.6)',
     '--pc-hover': 'brightness(1.12)',
     '--pc-press': 'brightness(0.8)',

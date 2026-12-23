@@ -22,7 +22,7 @@ export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, cent
         <div className="vh-lines" aria-hidden="true">
           <FloatingLines
             lightMode
-            linesGradient={['#6D4AFF', '#2B0B52']}
+            linesGradient={['#A8483D', '#4B3C38']}
             lineWidth={1.6}
             enabledWaves={['top', 'middle', 'bottom']}
             lineCount={10}
@@ -36,8 +36,8 @@ export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, cent
         <div className="vh-rings" aria-hidden="true">
           <MagicRings
             theme="light"
-            color="#6D4AFF"
-            colorTwo="#2B0B52"
+            color="#A8483D"
+            colorTwo="#4B3C38"
             motion="pulse"
             baseRadius={0.46}
             ringCount={6}
@@ -51,7 +51,7 @@ export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, cent
       ) : bg === 'particles' ? (
         <div className="vh-particles vh-particles--soft" aria-hidden="true">
           <Particles
-            particleColors={['#6D4AFF', '#6D4AFF', '#0B0B0C']}
+            particleColors={['#A8483D', '#A8483D', '#0B0B0C']}
             particleCount={320}
             particleSpread={10}
             speed={0.1}

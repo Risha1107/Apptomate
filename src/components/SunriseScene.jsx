@@ -35,7 +35,7 @@ export default function SunriseScene({ lead, keyLine, text, cta, to = '/contact'
         .fromTo(q('.scene-key-glow'), { opacity: 0.9 }, { opacity: 0, duration: 0.4 }, 0.04)
         .fromTo(q('.scene-lead'), { y: 18 }, { y: 0, duration: 0.3 }, 0)
         // while the sun covers the whole screen, swap the backdrop to ink so no paper shows at the corners later
-        .fromTo(q('.scene-stage'), { backgroundColor: '#F8F7FC' }, { backgroundColor: '#111113', duration: 0.04 }, 0.44)
+        .fromTo(q('.scene-stage'), { backgroundColor: '#FBFBF9' }, { backgroundColor: '#111113', duration: 0.04 }, 0.44)
         // .52 → .84: nightfall
         .fromTo(q('.night'), { yPercent: -108 }, { yPercent: 0, ease: 'power1.out', duration: 0.32 }, 0.52)
         .to(q('.scene-lead'), { filter: 'blur(14px)', opacity: 0, y: -26, scale: 0.95, duration: 0.2 }, 0.58)
