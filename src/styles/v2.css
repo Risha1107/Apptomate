@@ -1674,3 +1674,17 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-link:hover { bac
 /* Careers: smaller "From Application to Welcome Aboard" heading */
 .sec:has(.hp) .sec-head .h2, .sec:has(.hp) .sec-head h2 { font-size: clamp(26px, 2.6vw, 38px); }
 .sec:has(.hp) .sec-head .lead { font-size: 15.5px; }
+
+/* Legal pages (Privacy, Terms, Cookies): photo banner with a dark scrim, white text */
+.lg-hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(380px, 52svh, 520px); padding: 140px 0 clamp(44px, 5vw, 64px);
+  background: linear-gradient(180deg, rgba(11, 11, 12, .72) 0%, rgba(11, 11, 12, .5) 45%, rgba(11, 11, 12, .82) 100%), var(--lg-bg) center / cover no-repeat, #121214; color: #fff; }
+.lg-hero-in { position: relative; }
+.lg-eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #ff8a9c; }
+.lg-title { margin: 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; color: #fff; }
+.lg-updated { margin: 16px 0 0; font-size: 14.5px; color: rgba(255, 255, 255, .72); }
+/* White logo and nav over the banner, until the bar turns into the glass pill on scroll */
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .nav-link,
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .brand,
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .brand-word,
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #fff; }
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { background: rgba(255, 255, 255, .14); }
