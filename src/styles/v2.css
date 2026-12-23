@@ -1493,3 +1493,10 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .cta-team .btn--ghost:hover { color: var(--ink); }
 .cta-team .btn--ghost .btn-ico { background: rgba(255, 255, 255, .12); color: #fff; }
 .cta-team .btn--ghost:hover .btn-ico { background: var(--ember); color: #fff; }
+
+/* Insights listing heroes (Blog, Case Studies, Solutions): shorter, smaller, one-line title */
+.bl-hero { padding: clamp(112px, 10vw, 140px) 0 clamp(28px, 3vw, 40px); }
+.bl-hero .crumb { margin-bottom: 16px; }
+.bl-title { max-width: none; font-size: clamp(16px, 5.6vw, 60px); white-space: nowrap; text-wrap: nowrap; }
+.bl-lead { margin-top: 18px; font-size: 16px; }
+.bl-hero::after { height: 70px; }
