@@ -1698,3 +1698,13 @@ body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { back
 body:has(.ast) .cta-team .cta-title { font-size: clamp(26px, 2.8vw, 38px); max-width: 22ch; }
 body:has(.ast) .cta-team .cta-text { font-size: 15px; max-width: 52ch; }
 .cta-team .cta-panel .btn-row { margin-top: 6px; }
+
+/* Join Our Growing Team in the footer: faces above the headline, outlined secondary button */
+.site-footer .xc .cta-faces { justify-content: center; margin: 0 0 16px; }
+.site-footer .xc .cta-faces li { width: 40px; height: 40px; border: 2px solid #0b0b0c; background: #2a2a2e; }
+.site-footer .xc .cta-faces li + li { margin-left: -10px; }
+.site-footer .xc .btn--ghost { --b-bg: transparent; --b-fg: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.site-footer .xc .btn--ghost::after { background: #fff; }
+.site-footer .xc .btn--ghost:hover { color: var(--ink); }
+.site-footer .xc .btn--ghost .btn-ico { background: rgba(255, 255, 255, .12); color: #fff; }
+.site-footer .xc .btn--ghost:hover .btn-ico { background: var(--ember); color: #fff; }

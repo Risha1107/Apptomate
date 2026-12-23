@@ -325,40 +325,21 @@ export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', sec
     const id = requestAnimationFrame(() => setSlot(document.getElementById('foot-cta')));
     return () => cancelAnimationFrame(id);
   }, [slot]);
-  if (!className.includes('cta-team')) {
-    if (!slot) return null;
-    return createPortal(
-      <section className={`xc ${className}`.trim()} aria-label={title}>
-        <div className="xc-wash" aria-hidden="true" />
-        <div className="wrap xc-in">
-          <Heading text={title} className="xc-title" />
-          {text && <p className="xc-text">{text}</p>}
-          <div className="btn-row xc-actions">
-            <Btn to={to}>{cta}</Btn>
-            {secondary}
-          </div>
-        </div>
-      </section>,
-      slot,
-    );
-  }
-  return (
-    <section className={`sec light cta-sec ${className}`.trim()}>
-      <div className="wrap">
-        <div className="cta-panel" data-reveal>
-          <svg className="cta-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" strokeWidth="3.6" strokeLinecap="round" />
-            <circle cx="24.6" cy="7.4" r="2.9" />
-          </svg>
-          {lead}
-          <Heading text={title} className="cta-title" />
-          {text && <p className="cta-text">{text}</p>}
-          <div className="btn-row">
-            <Btn to={to}>{cta}</Btn>
-            {secondary}
-          </div>
+  // Every closing call to action renders inside the footer (About's Join Our Growing Team included).
+  if (!slot) return null;
+  return createPortal(
+    <section className={`xc ${className}`.trim()} aria-label={title}>
+      <div className="xc-wash" aria-hidden="true" />
+      <div className="wrap xc-in">
+        {lead}
+        <Heading text={title} className="xc-title" />
+        {text && <p className="xc-text">{text}</p>}
+        <div className="btn-row xc-actions">
+          <Btn to={to}>{cta}</Btn>
+          {secondary}
         </div>
       </div>
-    </section>
+    </section>,
+    slot,
   );
 }
