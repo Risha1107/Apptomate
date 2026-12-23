@@ -1,5 +1,6 @@
 import SunriseScene from '../components/SunriseScene.jsx';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { C, clientLogoSvg } from '../lib/content.js';
 import { outcomeOf } from '../lib/cases.js';
@@ -314,15 +315,22 @@ function LogoTile({ c }) {
 }
 
 /** Closing call to action: a dusty-rose panel with the brand mark drawn large behind the headline. */
-/** Closing call to action above the footer (after xbow.com): soft top wash, centred headline, short line,
- *  and one button, framed by dashed guides.
- *  The About page keeps its own card (className "cta-team"). */
+/** Closing call to action, rendered inside the top of the footer (into #foot-cta) through a portal:
+ *  centred headline, short line and one button on the dark footer, framed by dashed guides.
+ *  The About page keeps its own card in the page (className "cta-team"). */
 export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', secondary, className = '', lead }) {
+  const [slot, setSlot] = useState(() => document.getElementById('foot-cta'));
+  useEffect(() => {
+    if (slot) return undefined;
+    const id = requestAnimationFrame(() => setSlot(document.getElementById('foot-cta')));
+    return () => cancelAnimationFrame(id);
+  }, [slot]);
   if (!className.includes('cta-team')) {
-    return (
-      <section className={`sec light xc ${className}`.trim()}>
+    if (!slot) return null;
+    return createPortal(
+      <section className={`xc ${className}`.trim()} aria-label={title}>
         <div className="xc-wash" aria-hidden="true" />
-        <div className="wrap xc-in" data-reveal>
+        <div className="wrap xc-in">
           <Heading text={title} className="xc-title" />
           {text && <p className="xc-text">{text}</p>}
           <div className="btn-row xc-actions">
@@ -330,7 +338,8 @@ export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', sec
             {secondary}
           </div>
         </div>
-      </section>
+      </section>,
+      slot,
     );
   }
   return (

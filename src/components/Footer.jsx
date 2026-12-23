@@ -34,6 +34,7 @@ export function Footer() {
   const links = list => list.map(l => <li key={l.label}><a href={'#' + l.path}>{l.label}</a></li>);
   return (
     <footer className="site-footer of">
+      <div id="foot-cta" />
       <div className="wrap foot-main">
         <div className="of-grid">
           <div className="of-brand">
