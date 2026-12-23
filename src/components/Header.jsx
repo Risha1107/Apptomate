@@ -89,7 +89,7 @@ export function Header() {
   }
   useEffect(() => {
     if (!shown.prev) return undefined;
-    const tm = window.setTimeout(() => setShown(s => ({ ...s, prev: null })), 340);
+    const tm = window.setTimeout(() => setShown(s => ({ ...s, prev: null })), 480);
     return () => window.clearTimeout(tm);
   }, [shown.prev, shown.cur]);
   const stageRef = useRef(null);

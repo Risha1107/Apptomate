@@ -1645,3 +1645,7 @@ body:has(.ast) .stat-word { font-size: clamp(26px, 2.6vw, 36px); }
 @keyframes mega-out-l { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-56px); } }
 @keyframes mega-out-r { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(56px); } }
 @media (prefers-reduced-motion: reduce) { .mega-stage { transition: none; } .mega-inner, .mega-inner.mega-out { animation: none; } .mega-inner.mega-out { display: none; } }
+/* Slower mega menu transition */
+.mega-stage { transition-duration: .6s; }
+.mega-inner { animation-duration: .5s; }
+.mega-inner.mega-out { animation-duration: .45s; }
