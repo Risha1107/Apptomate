@@ -1535,3 +1535,4 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .of-col a { white-space: nowrap; }
 .of-col ul { gap: 8px; }
 .of .foot-name { margin-top: clamp(32px, 4vw, 48px); }
+.of-bottom { justify-content: space-between; }
