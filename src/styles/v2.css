@@ -1722,3 +1722,26 @@ body:has(.ast) .cta-team .cta-text { font-size: 15px; max-width: 52ch; }
 @media (max-width: 1023px) { .vc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .vc-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .vc-card, .vc-card:hover { transition: none; transform: none; } }
+
+/* What Drives Us, split layout: heading left, a 2x2 grid of values divided by hairlines right */
+.vs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.vs-head { position: sticky; top: 120px; }
+.vs-title { margin: 0; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; color: var(--ink); }
+.vs-intro { margin: 14px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--on-light-2); max-width: 34ch; }
+.vs .vc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--hair); }
+.vs .vc-card { border: 0; border-radius: 0; background: transparent; padding: 28px 28px 32px 0; border-bottom: 1px solid var(--hair); }
+.vs .vc-card:nth-child(2n) { padding-left: 28px; padding-right: 0; border-left: 1px solid var(--hair); }
+.vs .vc-card::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--ember); transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+.vs .vc-card:nth-child(2n)::before { left: 28px; }
+.vs .vc-card:hover { transform: none; box-shadow: none; }
+.vs .vc-card:hover::before { width: 48px; }
+.vs .vc-desc { max-width: 38ch; }
+@media (max-width: 900px) {
+  .vs { grid-template-columns: 1fr; }
+  .vs-head { position: static; }
+}
+@media (max-width: 560px) {
+  .vs .vc-grid { grid-template-columns: 1fr; }
+  .vs .vc-card, .vs .vc-card:nth-child(2n) { padding: 24px 0; border-left: 0; }
+  .vs .vc-card:nth-child(2n)::before { left: 0; }
+}

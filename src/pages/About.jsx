@@ -194,8 +194,13 @@ export default function About() {
 
       <section className="sec light">
         <div className="wrap">
-          <SectionHead variant="center" eyebrow="Our Values" title="What Drives Us" intro="Four principles behind every engagement, from the first call to the final release." />
-          <ValuePanels list={A.values} />
+          <div className="vs">
+            <div className="vs-head">
+              <h2 className="vs-title">What Drives Us</h2>
+              <p className="vs-intro">Four principles behind every engagement, from the first call to the final release.</p>
+            </div>
+            <ValuePanels list={A.values} />
+          </div>
         </div>
       </section>
 
