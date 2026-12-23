@@ -1536,3 +1536,8 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .of-col ul { gap: 8px; }
 .of .foot-name { margin-top: clamp(32px, 4vw, 48px); }
 .of-bottom { justify-content: space-between; }
+
+/* Page sits on top of the footer with rounded bottom corners (after ramp.com) */
+#main { position: relative; z-index: 2; background: #fff; border-radius: 0 0 clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px); overflow: clip; }
+.site-footer { margin-top: calc(-1 * clamp(24px, 3vw, 40px)); }
+.site-footer .foot-main { padding-top: calc(clamp(56px, 6vw, 80px) + clamp(24px, 3vw, 40px)); }
