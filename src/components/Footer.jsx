@@ -11,9 +11,6 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap foot-main">
-        <div className="foot-word" aria-hidden="true" data-reveal>
-          <span className="foot-word-text">{'APPTOMATE'.split('').map((ch, i) => <b key={i} style={{ '--i': i }}>{ch}</b>)}</span>
-        </div>
         <div className="foot-grid">
           <div className="foot-col foot-about">
             <h4>About Apptomate</h4>
