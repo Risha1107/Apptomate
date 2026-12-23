@@ -1667,3 +1667,6 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-link:hover { bac
 .mega-inner, .mega-inner[data-dir="1"], .mega-inner[data-dir="-1"] { animation: none; }
 .mega-inner.mega-out { display: none; }
 .mega-link, .mega.is-open .mega-link { opacity: 1; transform: none; transition: background-color .25s; transition-delay: 0s; }
+/* Industries dropdown: no bullet shapes, same text colour and weight as the other menus' link titles */
+.mega-link--plain::before { content: none; }
+.mega-link--plain, .mega-link--plain:hover { color: var(--ink); font-weight: 600; }
