@@ -74,7 +74,7 @@ export function ContactForm() {
     <form className="form ct-form" onSubmit={submit} noValidate>
       <Field id="c-first" label="First name *" error={err.first}><input id="c-first" name="first" placeholder="John" autoComplete="given-name" /></Field>
       <Field id="c-last" label="Last name *" error={err.last}><input id="c-last" name="last" placeholder="Doe" autoComplete="family-name" /></Field>
-      <Field id="c-email" label="Work email *" error={err.email} full><input id="c-email" name="email" type="email" placeholder="john@company.com" autoComplete="email" /></Field>
+      <Field id="c-email" label="Work email *" error={err.email} full><input id="c-email" name="email" type="email" placeholder="john@company.com" autoComplete="email" defaultValue={sessionStorage.getItem('prefillEmail') || undefined} /></Field>
       <Field id="c-company" label="Company"><input id="c-company" name="company" placeholder="Company name" autoComplete="organization" /></Field>
       <Field id="c-phone" label="Phone"><input id="c-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" /></Field>
       <fieldset className="field field--full ct-pick">

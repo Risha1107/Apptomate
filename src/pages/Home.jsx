@@ -1,15 +1,11 @@
-import SunriseScene from '../components/SunriseScene.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { C, clientLogoSvg } from '../lib/content.js';
 import { outcomeOf } from '../lib/cases.js';
-import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
+import { Btn, Heading, Icon, SectionHead } from '../components/ui.jsx';
 import { WordRotator } from '../components/WordRotator.jsx';
-import { Hero } from '../components/Hero.jsx';
-import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
-import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
 
 const H = C.home;
 const SERVICE_PATH = {
@@ -20,22 +16,35 @@ const SERVICE_PATH = {
 };
 
 export default function Home() {
-  const half = Math.ceil(H.clients.length / 2);
-  const toLogo = c => ({ node: <LogoTile c={c} />, title: c.name, ariaLabel: c.name });
+  const lead = H.caseStudies[0];
+  const posts = C.blog.slice(0, 4);
+  const startTalk = e => {
+    e.preventDefault();
+    const v = new FormData(e.currentTarget).get('email');
+    if (v) sessionStorage.setItem('prefillEmail', String(v));
+    window.location.hash = '#/contact';
+  };
   return (
     <>
+      {/* Hero: announcement strip, centred serif headline, email capture, service window */}
       <section className="tv-hero" aria-label="Your onshore partner for digital engineering, AI, cloud, data, and DevOps">
         <div className="tv-panel">
+          <a className="tv-announce" href={'#' + lead.link}>
+            <span className="tv-announce-k">Case study</span>
+            <span>{lead.title}: {lead.summary.split('.')[0]}.</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
           <div className="tv-in">
             <h1 className="tv-title" data-reveal="load">
               Your Onshore Partner for{' '}
               <span className="tv-rot"><WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" /></span>
             </h1>
             <p className="tv-intro" data-reveal="load">Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner.</p>
-            <div className="tv-actions" data-reveal="load">
-              <Btn to="/contact">Let&apos;s Talk</Btn>
-              <Btn to="/services" variant="ghost">Explore Services</Btn>
-            </div>
+            <form className="tv-capture" onSubmit={startTalk} data-reveal="load">
+              <label className="sr-only" htmlFor="tv-email">Work email</label>
+              <input id="tv-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" />
+              <button type="submit">Let&apos;s Talk</button>
+            </form>
           </div>
           <div className="tv-window" aria-hidden="true">
             <div className="tv-window-bar"><i /><i /><i /></div>
@@ -51,29 +60,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Clients */}
+      {/* Logo grid */}
       <section className="sec light tv-logos">
         <div className="wrap">
           <p className="tv-logos-k">Trusted by innovative organizations across industries</p>
-        </div>
-        <div className="logo-rows">
-          <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
-          <LogoLoop logos={H.clients.slice(half).map(toLogo)} speed={60} direction="right" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="More client logos" />
+          <ul className="tv-logo-grid">
+            {H.clients.map(c => <li key={c.name} title={c.name}><LogoTile c={c} /></li>)}
+          </ul>
         </div>
       </section>
 
-      {/* What we do */}
-      <section className="sec light sec--grid">
-        <FrameRule className="frame-rule--top" />
-        <FrameRule className="frame-rule--bottom" />
+      {/* Capabilities: stone wells with a small interface vignette, serif title and a line below */}
+      <section className="sec light">
         <div className="wrap">
-          <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end technology services that transform your business and keep it growing." />
-          <FrameRule className="frame-rule--mid" />
-          <Capabilities items={H.capabilities} />
+          <div className="tv-head tv-head--center">
+            <h2 className="tv-h2">Our Capabilities</h2>
+            <p>End-to-end technology services that transform your business and keep it growing.</p>
+          </div>
+          <ul className="tv-cards">
+            {H.capabilities.map(c => (
+              <li key={c.title}>
+                <a className="tv-card" href={'#' + (SERVICE_PATH[c.title] || '/services')}>
+                  <div className="tv-well" aria-hidden="true">
+                    <ul className="tv-vig">
+                      {c.items.slice(0, 3).map((it, j) => (
+                        <li key={it} style={{ '--j': j }}><span className="tv-check"><Check size={12} strokeWidth={2.8} /></span>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <h3 className="tv-card-title">{c.title}</h3>
+                  <p className="tv-card-text">{CAP_COPY[c.title] || c.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Business impact */}
       <section className="sec light-3">
         <div className="wrap">
           <SectionHead
@@ -86,29 +109,67 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Delivery approach */}
-      <section className="sec light sec--flow">
-        <div className="flow-bg" aria-hidden="true">
-          <span className="flow-dots" />
-          <span className="flow-orb flow-orb--a" />
-          <span className="flow-orb flow-orb--b" />
-          <span className="flow-orb flow-orb--c" />
-        </div>
+      {/* Industries carousel on lavender */}
+      <IndustryRail list={C.industriesIndex} />
+
+      {/* Navy band: delivery approach, then case studies as photo cards */}
+      <section className="sec sec--navy tv-navy">
         <div className="wrap">
-          <SectionHead
-            variant="center"
-            eyebrow="Modern Engineering Approach"
-            title="Our Delivery Approach"
-            intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
-          />
-          <TimelineSection list={H.approach} vertical />
+          <div className="tv-head tv-head--center">
+            <h2 className="tv-h2">Our Delivery Approach</h2>
+            <p>We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently.</p>
+          </div>
+          <ol className="tv-steps">
+            {H.approach.map((s, i) => (
+              <li key={s.title} className="tv-step">
+                <div className="tv-step-art" aria-hidden="true"><Icon name={s.icon} /><span>{pad2(i + 1)}</span></div>
+                <h3>{s.title}</h3>
+                <p>{s.description.split('. ')[0]}.</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="sec sec--navy tv-navy tv-proof" data-nav-cutoff>
+        <div className="wrap">
+          <div className="tv-head">
+            <h2 className="tv-h2">Real-world impact</h2>
+          </div>
+          <ul className="tv-proof-grid">
+            {H.caseStudies.map(s => (
+              <li key={s.title}>
+                <a className="tv-proof-card" href={'#' + s.link}>
+                  <img src={s.image} alt="" loading="lazy" />
+                  <span className="tv-proof-body">
+                    <b>{s.title}</b>
+                    <span>{s.summary}</span>
+                    <em>Read case study <ArrowRight size={14} aria-hidden="true" /></em>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Case studies; the header hides once this section has scrolled past (see Header) */}
-      <section className="sec sec--navy" data-nav-cutoff>
+      {/* Resources */}
+      <section className="sec light">
         <div className="wrap">
-          <CaseCarousel list={H.caseStudies} />
+          <div className="tv-head tv-head--row">
+            <h2 className="tv-h2">Latest insights</h2>
+            <a className="tv-link" href="#/blog">Browse all insights <ArrowRight size={15} aria-hidden="true" /></a>
+          </div>
+          <ul className="tv-res">
+            {posts.map(p => (
+              <li key={p.slug}>
+                <a className="tv-res-card" href={`#/blog/${p.slug}`}>
+                  <span className="tv-res-k">Blog</span>
+                  <b>{p.title}</b>
+                  <em>Read more <ArrowRight size={14} aria-hidden="true" /></em>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -122,6 +183,50 @@ export default function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Industries as a horizontal rail of soft cards, with arrow buttons beside the heading. */
+function IndustryRail({ list }) {
+  const track = useRef(null);
+  const [at, setAt] = useState({ start: true, end: false });
+  const sync = () => {
+    const el = track.current;
+    if (el) setAt({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  const move = d => {
+    const el = track.current;
+    const card = el.querySelector('li');
+    el.scrollBy({ left: d * (card ? card.offsetWidth + 16 : 320) * 2, behavior: 'smooth' });
+  };
+  return (
+    <section className="sec light-2 tv-rail-sec">
+      <div className="wrap">
+        <div className="tv-head tv-head--row">
+          <div>
+            <p className="tv-k">Industries</p>
+            <h2 className="tv-h2">Built for your industry</h2>
+          </div>
+          <div className="tv-arrows">
+            <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label="Previous industries"><ArrowLeft size={18} /></button>
+            <button type="button" onClick={() => move(1)} disabled={at.end} aria-label="Next industries"><ArrowRight size={18} /></button>
+          </div>
+        </div>
+      </div>
+      <ul className="tv-rail" ref={track} onScroll={sync}>
+        {list.map(n => (
+          <li key={n.title}>
+            <a className="tv-rail-card" href={'#' + n.link}>
+              <b>{n.title}</b>
+              <span>{n.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="wrap">
+        <Btn to="/industries" className="tv-rail-cta">Explore all industries</Btn>
+      </div>
+    </section>
   );
 }
 
