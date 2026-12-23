@@ -1688,3 +1688,13 @@ body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .brand,
 body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .brand-word,
 body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #fff; }
 body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { background: rgba(255, 255, 255, .14); }
+
+/* Join Our Growing Team: compact and clean (no grain, inner frame or corner ring) */
+.cta-sec.cta-team { padding-block: clamp(40px, 5vw, 72px); }
+.cta-team .cta-panel { max-width: 880px; margin-inline: auto; gap: 14px; padding: clamp(36px, 4.4vw, 56px) clamp(24px, 4vw, 56px); border-radius: 28px; box-shadow: 0 24px 48px -32px rgba(11, 11, 12, .5); }
+.cta-team .cta-panel::before, .cta-team .cta-panel::after, .cta-team .cta-mark { display: none; }
+.cta-team .cta-faces li { width: 40px; height: 40px; border-width: 2px; }
+.cta-team .cta-faces li + li { margin-left: -10px; }
+body:has(.ast) .cta-team .cta-title { font-size: clamp(26px, 2.8vw, 38px); max-width: 22ch; }
+body:has(.ast) .cta-team .cta-text { font-size: 15px; max-width: 52ch; }
+.cta-team .cta-panel .btn-row { margin-top: 6px; }
