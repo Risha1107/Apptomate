@@ -1500,3 +1500,7 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .bl-title { max-width: none; font-size: clamp(16px, 5.6vw, 60px); white-space: nowrap; text-wrap: nowrap; }
 .bl-lead { margin-top: 18px; font-size: 16px; }
 .bl-hero::after { height: 70px; }
+
+/* Footer: company name set full width under the link columns (after onefootprint.com) */
+.foot-name { display: block; width: 100%; height: auto; margin: clamp(48px, 6vw, 88px) 0 8px; overflow: hidden; }
+.foot-name text { font-family: var(--font); font-weight: 600; font-size: 200px; letter-spacing: -0.04em; fill: #1d1d21; }

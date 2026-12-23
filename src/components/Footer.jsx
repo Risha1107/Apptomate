@@ -1,8 +1,29 @@
 import { FaFacebookF, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { C } from '../lib/content.js';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Brand } from './Brand.jsx';
 
 const SOCIAL_ICON = { LinkedIn: FaLinkedinIn, 'X (Twitter)': FaXTwitter, Facebook: FaFacebookF };
+
+/** The company name set edge to edge under the link columns, in a tone just above the footer black.
+ *  The SVG viewBox is fitted to the text's own box, so it always spans the full width exactly. */
+function FootName() {
+  const ref = useRef(null);
+  const [box, setBox] = useState('0 0 1000 200');
+  useLayoutEffect(() => {
+    const fit = () => {
+      const b = ref.current?.getBBox();
+      if (b && b.width) setBox(`${b.x} ${b.y + b.height * 0.2} ${b.width} ${b.height * 0.8}`);
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+  }, []);
+  return (
+    <svg className="foot-name" viewBox={box} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <text ref={ref} x="0" y="0">apptomate</text>
+    </svg>
+  );
+}
 
 /* Footer layout after HeartStamp: a wide "About" column and four link columns with bold headings,
    then a quiet bottom bar. */
@@ -48,6 +69,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        <FootName />
       </div>
 
       <div className="foot-bottom">
