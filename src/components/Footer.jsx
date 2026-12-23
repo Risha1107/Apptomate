@@ -29,63 +29,56 @@ function FootName() {
    then a quiet bottom bar. */
 export function Footer() {
   const f = C.footer;
+  const inds = [...f.industries, { label: 'View All Industries', path: '/industries' }];
+  const half = Math.ceil(inds.length / 2);
+  const links = list => list.map(l => <li key={l.label}><a href={'#' + l.path}>{l.label}</a></li>);
   return (
-    <footer className="site-footer">
+    <footer className="site-footer of">
       <div className="wrap foot-main">
-        <div className="foot-grid">
-          <div className="foot-col foot-about">
-            <h4>About Apptomate</h4>
+        <div className="of-grid">
+          <div className="of-brand">
+            <Brand />
             <p>Transforming businesses through modern engineering, AI innovation, and cloud scalability.</p>
             <address>
               <a href="mailto:hello@apptomate.co">hello@apptomate.co</a>
               <a href="tel:+14153662152">+1 415-366-2152</a>
               <span>15 Toddy Hill Rd, Sandy Hook, CT 06482</span>
             </address>
+            <div className="socials">
+              {f.social.map(s => {
+                const I = SOCIAL_ICON[s.label];
+                return (
+                  <a key={s.label} href={s.link} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                    <I size={15} />
+                  </a>
+                );
+              })}
+            </div>
           </div>
-          <div className="foot-col">
+          <nav className="of-col" aria-label="Company">
             <h4>Company</h4>
-            <ul>{f.company.map(l => <li key={l.label}><a href={'#' + l.path}>{l.label}</a></li>)}</ul>
-          </div>
-          <div className="foot-col">
+            <ul>{links(f.company)}</ul>
+          </nav>
+          <nav className="of-col" aria-label="Services">
             <h4>Services</h4>
-            <ul>
-              {f.services.map(l => <li key={l.label}><a href={'#' + l.path}>{l.label}</a></li>)}
-              <li><a href="#/services">View All Services</a></li>
-            </ul>
-          </div>
-          <div className="foot-col">
+            <ul>{links([...f.services, { label: 'View All Services', path: '/services' }])}</ul>
+          </nav>
+          <nav className="of-col of-col--wide" aria-label="Industries">
             <h4>Industries</h4>
-            <ul>
-              {f.industries.map(l => <li key={l.label}><a href={'#' + l.path}>{l.label}</a></li>)}
-              <li><a href="#/industries">View All Industries</a></li>
-            </ul>
-          </div>
-          <div className="foot-col">
-            <h4>The Small Print</h4>
-            <ul>
-              <li><a href="#/privacy">Privacy Policy</a></li>
-              <li><a href="#/terms">Terms of Service</a></li>
-              <li><a href="#/cookies">Cookies Policy</a></li>
-            </ul>
-          </div>
+            <div className="of-split">
+              <ul>{links(inds.slice(0, half))}</ul>
+              <ul>{links(inds.slice(half))}</ul>
+            </div>
+          </nav>
         </div>
         <FootName />
-      </div>
-
-      <div className="foot-bottom">
-        <div className="wrap">
-          <Brand />
+        <div className="of-bottom">
           <span>© 2026 Apptomate Digital Software Services Pvt Ltd. All rights reserved.</span>
-          <div className="socials">
-            {f.social.map(s => {
-              const I = SOCIAL_ICON[s.label];
-              return (
-                <a key={s.label} href={s.link} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                  <I size={15} />
-                </a>
-              );
-            })}
-          </div>
+          <ul>
+            <li><a href="#/privacy">Privacy Policy</a></li>
+            <li><a href="#/terms">Terms of Service</a></li>
+            <li><a href="#/cookies">Cookies Policy</a></li>
+          </ul>
         </div>
       </div>
     </footer>
