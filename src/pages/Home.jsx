@@ -15,6 +15,58 @@ const SERVICE_PATH = {
   Engineering: '/services/engineering',
 };
 
+/** Thin announcement strip above the header; dismissible for the session. */
+function TnBar() {
+  const [open, setOpen] = useState(() => sessionStorage.getItem('tnBar') !== 'off');
+  if (!open) return null;
+  const s = H.caseStudies[0];
+  return (
+    <div className="tn-bar" role="region" aria-label="Announcement">
+      <p>New case study: {s.title}. <a href={'#' + s.link}>Read how we did it.</a></p>
+      <button type="button" aria-label="Dismiss announcement" onClick={() => { sessionStorage.setItem('tnBar', 'off'); setOpen(false); }}>×</button>
+    </div>
+  );
+}
+
+/** Wide photo with an interface card, and tabs below that advance on their own. */
+function CapTabs({ list, photo }) {
+  const [cur, setCur] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  useEffect(() => {
+    if (paused || reduce) return undefined;
+    const id = setTimeout(() => setCur(c => (c + 1) % list.length), 6000);
+    return () => clearTimeout(id);
+  }, [cur, paused, reduce, list.length]);
+  const c = list[cur];
+  return (
+    <div className="tn-tabs" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="tn-stage">
+        <img src={photo} alt="" loading="lazy" />
+        <div className="tn-ui tn-ui--b" key={c.title} aria-hidden="true">
+          <div className="tn-ui-row"><b>{c.title}</b><span>{(CAP_COPY[c.title] || c.description).split(',')[0]}</span></div>
+          {c.items.slice(0, 4).map(it => (
+            <div key={it} className="tn-ui-check"><Check size={13} strokeWidth={2.6} />{it}</div>
+          ))}
+          <div className="tn-ui-foot">{c.items.length} services · <span>Onshore team</span></div>
+        </div>
+      </div>
+      <div className="tn-cols" role="tablist" aria-label="Capabilities">
+        {list.map((x, i) => (
+          <div key={x.title} className={`tn-tab${i === cur ? ' is-on' : ''}${paused ? ' is-paused' : ''}`}>
+            <button type="button" role="tab" aria-selected={i === cur} onClick={() => setCur(i)}>
+              <span className="tn-tab-bar"><i key={i === cur ? cur : 'x'} /></span>
+              <span className="tn-tab-t">{x.title}</span>
+              <span className="tn-tab-d">{CAP_COPY[x.title] || x.description}</span>
+            </button>
+            <a className="tn-tab-link" href={'#' + (SERVICE_PATH[x.title] || '/services')} tabIndex={i === cur ? 0 : -1}>Learn more <ArrowRight size={14} /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const PH = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2000&q=75`;
 const HERO_PHOTO = PH('1600880292203-757bb62b4baf');
 const WORK_PHOTO = PH('1552664730-d307ca884978');
@@ -25,6 +77,7 @@ export default function Home() {
   return (
     <>
       {/* Full-bleed photo hero, thin serif headline bottom-left */}
+      <TnBar />
       <section className="tn-hero" aria-label="Your onshore partner for digital engineering, AI, cloud, data, and DevOps">
         <img className="tn-hero-img" src={HERO_PHOTO} alt="" />
         <div className="wrap tn-hero-in">
@@ -34,7 +87,6 @@ export default function Home() {
           <p className="tn-hero-intro" data-reveal="load">Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner.</p>
           <div className="tn-actions" data-reveal="load">
             <Btn to="/contact">Let&apos;s Talk</Btn>
-            <Btn to="/services" variant="light">Explore Services</Btn>
           </div>
         </div>
       </section>
@@ -56,30 +108,7 @@ export default function Home() {
             <p>End-to-end technology services that transform your business and keep it growing.</p>
             <Btn to="/services">Explore Services</Btn>
           </div>
-          <div className="tn-stage">
-            <img src={WORK_PHOTO} alt="" loading="lazy" />
-            <div className="tn-ui tn-ui--a" aria-hidden="true">
-              <div className="tn-ui-row"><b>Digital Engineering</b><span>From strategy to delivery</span></div>
-              <div className="tn-ui-steps">
-                {['Discover', 'Design', 'Build', 'Scale'].map((s, i) => <span key={s} style={{ '--i': i }}><i />{s}</span>)}
-              </div>
-            </div>
-            <div className="tn-ui tn-ui--b" aria-hidden="true">
-              {H.capabilities[2].items.slice(0, 3).map(it => (
-                <div key={it} className="tn-ui-check"><Check size={13} strokeWidth={2.6} />{it}</div>
-              ))}
-            </div>
-          </div>
-          <ul className="tn-cols">
-            {H.capabilities.map(c => (
-              <li key={c.title}>
-                <a href={'#' + (SERVICE_PATH[c.title] || '/services')}>
-                  <h3>{c.title}</h3>
-                  <p>{CAP_COPY[c.title] || c.description}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <CapTabs list={H.capabilities} photo={WORK_PHOTO} />
         </div>
       </section>
 
@@ -131,6 +160,8 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="tn-rib" aria-hidden="true" />
+
       {/* Results: heading left with a button, photo case cards */}
       <section className="sec light tn-results" data-nav-cutoff>
         <div className="wrap">
@@ -140,10 +171,11 @@ export default function Home() {
             <Btn to="/case-studies">See All Case Studies</Btn>
           </div>
           <ul className="tn-cases">
-            {H.caseStudies.map(s => (
+            {H.caseStudies.map((s, i) => (
               <li key={s.title}>
                 <a className="tn-case" href={'#' + s.link}>
                   <img src={s.image} alt="" loading="lazy" />
+                  <span className="tn-case-k">Case study {pad2(i + 1)}</span>
                   <span className="tn-case-body">
                     <b>{s.title}</b>
                     <span>{s.summary}</span>
