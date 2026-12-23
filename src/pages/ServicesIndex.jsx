@@ -8,8 +8,7 @@ export default function ServicesIndex() {
   return (
     <>
       <Hero
-        bg="pattern"
-        pattern="services"
+        bg="lines"
         mark={false}
         eyebrow="Our Services"
         title="Technology Solutions That Drive Growth"
