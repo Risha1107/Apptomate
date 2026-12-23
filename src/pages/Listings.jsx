@@ -132,7 +132,7 @@ function CenterHero({ page, title, accent, intro, tile }) {
       <div className={`vh-tile vh-tile--${tile} bl-hero-tile`} aria-hidden="true" />
       <div className="wrap bl-hero-in">
         <Crumb current={page} />
-        <h1 className="bl-title">{title} <mark>{accent}</mark></h1>
+        <h1 className="bl-title">{title} {accent}</h1>
         <p className="bl-lead">{intro}</p>
       </div>
     </section>

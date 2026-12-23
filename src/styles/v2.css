@@ -1578,3 +1578,10 @@ body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 .site-footer .xc-actions { margin-top: 20px; }
 .site-footer .xc .btn { height: 44px; font-size: 15px; }
 .site-footer:has(.xc) .foot-main { padding-top: clamp(40px, 4vw, 56px); }
+
+/* Insights heroes (Blog, Case Studies, Solutions): left-aligned plain title, no line under the hero */
+.bl-hero { text-align: left; }
+.bl-hero-in { align-items: flex-start; }
+.bl-lead { margin-left: 0; margin-right: 0; }
+.bl-hero-tile { -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 85%); mask-image: linear-gradient(90deg, transparent 30%, #000 85%); }
+.bl-hero + .sec.light { box-shadow: none; }
