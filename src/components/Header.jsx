@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { C } from '../lib/content.js';
 import { useRoute } from '../lib/route.js';
 import { Brand, brandMarkUrl } from './Brand.jsx';
-import { Btn, IconTile, TextLink } from './ui.jsx';
+import { Btn, TextLink } from './ui.jsx';
 import StaggeredMenu from '../rb/StaggeredMenu/StaggeredMenu.jsx';
 
 // Footer links of each mega panel, as written on the original site.
@@ -117,7 +117,6 @@ export function Header() {
         {n.children.filter(c => !(PANEL_LINK[n.label]?.to === c.path)).map((c, i) =>
           c.description ? (
             <a key={c.label + c.path} href={'#' + c.path} className="mega-link" style={{ '--i': i }} tabIndex={extra.out ? -1 : undefined}>
-              <IconTile name={c.icon} />
               <span className="mega-text">
                 <b>{c.label}</b>
                 <span className="mega-desc">{c.description}</span>
