@@ -1476,3 +1476,20 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .cta-team .cta-title { color: var(--ink); }
 .cta-team .cta-text { color: #4a3f42; }
 @media (max-width: 600px) { .cta-team .cta-panel::before { inset: 10px; border-radius: 22px; } }
+
+/* Join Our Growing Team: ink version (overrides the rose finish above) */
+.cta-team .cta-panel { background: #121214; border-color: rgba(255, 255, 255, .08); box-shadow: 0 40px 80px -50px rgba(11, 11, 12, .6); }
+.cta-team .cta-panel::before { border-color: rgba(255, 255, 255, .1); }
+.cta-team .cta-panel::after { opacity: .5; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cta-team .cta-mark path { stroke: rgba(255, 255, 255, .16); }
+.cta-team .cta-title { color: #fff; }
+.cta-team .cta-text { color: rgba(255, 255, 255, .68); }
+.cta-team .cta-faces li { border-color: #121214; background: #2a2a2e; }
+.cta-team .btn:not(.btn--ghost) { --b-bg: #fff; --b-fg: var(--ink); }
+.cta-team .btn:not(.btn--ghost):hover { color: #fff; }
+.cta-team .btn--ghost { --b-bg: transparent; --b-fg: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.cta-team .btn--ghost::after { background: #fff; }
+.cta-team .btn--ghost:hover { color: var(--ink); }
+.cta-team .btn--ghost .btn-ico { background: rgba(255, 255, 255, .12); color: #fff; }
+.cta-team .btn--ghost:hover .btn-ico { background: var(--ember); color: #fff; }
