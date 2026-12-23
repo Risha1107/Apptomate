@@ -73,7 +73,65 @@ export function Header() {
     return () => window.clearTimeout(t);
   }, [open]);
   const isActive = p => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/'));
-  const current = C.nav.find(n => n.label === open);
+
+  // Panel transition (after ramp.com): moving between menus slides the new content in from the side
+  // you moved toward while the previous one slides out; the panel eases to the new height.
+  const order = C.nav.filter(n => n.children).map(n => n.label);
+  const [shown, setShown] = useState({ cur: null, prev: null, dir: 0, last: null });
+  if (shown.cur !== open) {
+    const switching = shown.cur && open;
+    setShown({
+      cur: open,
+      prev: switching ? shown.cur : null,
+      dir: switching ? Math.sign(order.indexOf(open) - order.indexOf(shown.cur)) : 0,
+      last: open || shown.cur || shown.last,
+    });
+  }
+  useEffect(() => {
+    if (!shown.prev) return undefined;
+    const tm = window.setTimeout(() => setShown(s => ({ ...s, prev: null })), 340);
+    return () => window.clearTimeout(tm);
+  }, [shown.prev, shown.cur]);
+  const stageRef = useRef(null);
+  const [stageH, setStageH] = useState(null);
+  useEffect(() => {
+    const el = stageRef.current?.querySelector('.mega-inner:not(.mega-out)');
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => setStageH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [shown.last]);
+  const current = C.nav.find(n => n.label === shown.last);
+  const leaving = C.nav.find(n => n.label === shown.prev);
+  const panel = (n, extra = {}) => (
+    <div className={`wrap mega-inner ${extra.out ? 'mega-out' : ''}`} key={n.label + (extra.out ? '-out' : '')} data-dir={shown.dir} aria-hidden={extra.out || undefined}>
+      <div className="mega-side">
+        <p className="h3">{n.label}</p>
+        {PANEL_LINK[n.label] && (
+          <TextLink to={PANEL_LINK[n.label].to} accent>
+            {PANEL_LINK[n.label].label}
+          </TextLink>
+        )}
+      </div>
+      <div className={`mega-grid ${n.columns === 3 ? 'mega-grid--3' : ''}`}>
+        {n.children.filter(c => !(PANEL_LINK[n.label]?.to === c.path)).map((c, i) =>
+          c.description ? (
+            <a key={c.label + c.path} href={'#' + c.path} className="mega-link" style={{ '--i': i }} tabIndex={extra.out ? -1 : undefined}>
+              <IconTile name={c.icon} />
+              <span className="mega-text">
+                <b>{c.label}</b>
+                <span className="mega-desc">{c.description}</span>
+              </span>
+            </a>
+          ) : (
+            <a key={c.label + c.path} href={'#' + c.path} className="mega-link mega-link--plain" style={{ '--i': i }} tabIndex={extra.out ? -1 : undefined}>
+              {c.label}
+            </a>
+          )
+        )}
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -114,6 +172,7 @@ export function Header() {
       <div
         id="mega-panel"
         className={`mega ${open ? 'is-open' : ''} ${scrolled ? 'mega--float' : ''}`}
+        inert={!open}
         onMouseEnter={() => enter(open)}
         onMouseLeave={leave}
         onBlur={e => {
@@ -125,35 +184,10 @@ export function Header() {
           }
         }}
       >
-        {current && (
-          <div className="wrap mega-inner" key={current.label}>
-            <div className="mega-side">
-              <p className="h3">{current.label}</p>
-              {PANEL_LINK[current.label] && (
-                <TextLink to={PANEL_LINK[current.label].to} accent>
-                  {PANEL_LINK[current.label].label}
-                </TextLink>
-              )}
-            </div>
-            <div className={`mega-grid ${current.columns === 3 ? 'mega-grid--3' : ''}`}>
-              {current.children.filter(c => !(PANEL_LINK[current.label]?.to === c.path)).map((c, i) =>
-                c.description ? (
-                  <a key={c.label + c.path} href={'#' + c.path} className="mega-link" style={{ '--i': i }}>
-                    <IconTile name={c.icon} />
-                    <span className="mega-text">
-                      <b>{c.label}</b>
-                      <span className="mega-desc">{c.description}</span>
-                    </span>
-                  </a>
-                ) : (
-                  <a key={c.label + c.path} href={'#' + c.path} className="mega-link mega-link--plain" style={{ '--i': i }}>
-                    {c.label}
-                  </a>
-                )
-              )}
-            </div>
-          </div>
-        )}
+        <div className="mega-stage" ref={stageRef} style={stageH ? { height: stageH } : undefined}>
+          {leaving && panel(leaving, { out: true })}
+          {current && panel(current)}
+        </div>
       </div>
       <div className={`mega-scrim ${open ? 'is-open' : ''}`} onClick={() => setOpen(null)} />
 

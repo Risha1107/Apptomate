@@ -1630,3 +1630,18 @@ body:has(.ast) .person-role { font-size: 14px; }
 body:has(.ast) .cta-team .cta-title { font-size: clamp(30px, 3.8vw, 54px); }
 body:has(.ast) .cta-team .cta-text { font-size: 16px; }
 body:has(.ast) .stat-word { font-size: clamp(26px, 2.6vw, 36px); }
+
+/* Mega menu transition, after ramp.com: content slides in from the side you moved toward,
+   the previous menu slides out the other way, and the panel eases between heights. */
+.mega-stage { position: relative; overflow: hidden; transition: height .42s cubic-bezier(.22, 1, .36, 1); }
+.mega-inner { animation: mega-in-0 .32s cubic-bezier(.22, 1, .36, 1) both; }
+.mega-inner[data-dir="1"] { animation-name: mega-in-r; }
+.mega-inner[data-dir="-1"] { animation-name: mega-in-l; }
+.mega-inner.mega-out { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; animation: mega-out-l .3s cubic-bezier(.4, 0, .2, 1) both; }
+.mega-inner.mega-out[data-dir="-1"] { animation-name: mega-out-r; }
+@keyframes mega-in-0 { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes mega-in-r { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+@keyframes mega-in-l { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+@keyframes mega-out-l { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-56px); } }
+@keyframes mega-out-r { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(56px); } }
+@media (prefers-reduced-motion: reduce) { .mega-stage { transition: none; } .mega-inner, .mega-inner.mega-out { animation: none; } .mega-inner.mega-out { display: none; } }
