@@ -1792,7 +1792,7 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 /* Home video hero: Plus Jakarta Sans display; video weighted to the right */
 .vh--video .vh-title { font-family: 'Plus Jakarta Sans', var(--font), sans-serif; font-weight: 600; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -0.035em; max-width: 15ch; }
 .vh--video .vh-title:has(.wr) { max-width: 17ch; }
-.vh--video .wr-word { padding-right: .04em; }
+.vh--video .wr-word, .vh--video .vh-accent { font-style: italic; padding-right: .06em; }
 .vh--video .vh-intro { font-size: clamp(16px, 1.3vw, 19px); }
 .vh-video video { object-position: 50% 50%; }
 .vh-video::after { background: linear-gradient(90deg, rgba(11, 11, 12, .8) 0%, rgba(11, 11, 12, .5) 45%, rgba(11, 11, 12, .2) 75%), linear-gradient(180deg, rgba(11, 11, 12, .45) 0%, transparent 30%, transparent 70%, rgba(11, 11, 12, .5) 100%); }
