@@ -1548,7 +1548,7 @@ body:has(.xc) .site-footer { --page-end: #fbf9f9; }
 body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 
 /* Closing call to action, after xbow.com */
-.xc { position: relative; overflow: hidden; padding: clamp(96px, 10vw, 140px) 0 0; background: #fbf9f9; text-align: center; }
+.xc { position: relative; overflow: hidden; padding: clamp(96px, 10vw, 140px) 0 clamp(88px, 9vw, 128px); background: #fbf9f9; text-align: center; }
 .xc-wash { position: absolute; left: 50%; top: -280px; width: min(1100px, 120vw); height: 560px; transform: translateX(-50%); pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 23, 61, .22), rgba(249, 222, 223, .5) 45%, rgba(251, 249, 249, 0) 100%); }
 .xc-in { position: relative; display: flex; flex-direction: column; align-items: center; }
@@ -1558,19 +1558,6 @@ body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 .xc-title { margin: 0; max-width: 20ch; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600; color: var(--ink); text-wrap: balance; }
 .xc-text { margin: 18px auto 0; max-width: 56ch; font-size: 18px; line-height: 1.55; color: var(--on-light-2); }
 .xc-actions { justify-content: center; margin-top: 28px; }
-.xc-diagram { display: block; width: min(680px, 100%); height: auto; margin-top: clamp(40px, 5vw, 64px); overflow: visible; }
-.xc-lines path { stroke: #c4c9d2; stroke-width: 1.5; }
-.xc-node { fill: #fff; stroke: #aeb4bf; stroke-width: 1.5; }
-.xc-end { fill: var(--ember); filter: drop-shadow(0 0 6px rgba(255, 23, 61, .55)); }
-.xc-tip { fill: var(--ember); }
-.xc-ring { stroke: rgba(11, 11, 12, .06); stroke-width: 1; }
-.xc-halo { fill: rgba(255, 23, 61, .08); stroke: rgba(255, 23, 61, .35); stroke-width: 1.5; animation: xc-pulse 3.6s ease-in-out infinite; transform-origin: 320px 150px; }
-.xc-core { fill: #fff; filter: drop-shadow(0 10px 24px rgba(200, 16, 46, .18)); }
-.xc-mark { stroke: var(--ink); }
-.xc-dot { fill: var(--ember); }
-.xc-lines path { stroke-dasharray: 6 0; }
-@keyframes xc-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: .7; } }
-@media (prefers-reduced-motion: reduce) { .xc-halo { animation: none; } }
 @media (max-width: 600px) { .xc-in::before, .xc-in::after { display: none; } .xc-text { font-size: 16px; } }
 .xc-in::before { left: var(--pad); }
 .xc-in::after { right: var(--pad); }
