@@ -1670,3 +1670,7 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-link:hover { bac
 /* Industries dropdown: no bullet shapes, same text colour and weight as the other menus' link titles */
 .mega-link--plain::before { content: none; }
 .mega-link--plain, .mega-link--plain:hover { color: var(--ink); font-weight: 600; }
+
+/* Careers: smaller "From Application to Welcome Aboard" heading */
+.sec:has(.hp) .sec-head .h2, .sec:has(.hp) .sec-head h2 { font-size: clamp(26px, 2.6vw, 38px); }
+.sec:has(.hp) .sec-head .lead { font-size: 15.5px; }
