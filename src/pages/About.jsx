@@ -88,27 +88,13 @@ function ScrollWords({ text, accent = [] }) {
  *  and a vertical title. Hover, focus or tap opens a panel. They cycle on their own until someone
  *  interacts, and stay still with reduced motion. */
 function ValuePanels({ list }) {
-  const [open, setOpen] = useState(0);
-  const touched = useRef(false);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = window.setInterval(() => {
-      if (!touched.current) setOpen(o => (o + 1) % list.length);
-    }, 4200);
-    return () => window.clearInterval(id);
-  }, [list.length]);
-  const pick = i => { touched.current = true; setOpen(i); };
   return (
-    <ul className="vp" data-reveal>
+    <ul className="vc-grid">
       {list.map((v, i) => (
-        <li key={v.title} className={`vp-panel ${open === i ? 'is-open' : ''}`} style={{ '--i': i }}>
-          <button type="button" className="vp-hit" aria-expanded={open === i} onPointerEnter={() => pick(i)} onFocus={() => pick(i)} onClick={() => pick(i)}>
-            <span className="vp-ico"><Icon name={v.icon} /></span>
-            <span className="vp-title">{v.title}</span>
-            <span className="vp-body"><span className="vp-desc">{v.description}</span></span>
-            <span className="vp-big" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span className="vp-bar" aria-hidden="true" />
-          </button>
+        <li key={v.title} className="vc-card" data-reveal style={{ '--i': i }}>
+          <span className="vc-ico" aria-hidden="true"><Icon name={v.icon} /></span>
+          <h3 className="vc-title">{v.title}</h3>
+          <p className="vc-desc">{v.description}</p>
         </li>
       ))}
     </ul>

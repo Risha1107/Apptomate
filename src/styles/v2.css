@@ -1708,3 +1708,17 @@ body:has(.ast) .cta-team .cta-text { font-size: 15px; max-width: 52ch; }
 .site-footer .xc .btn--ghost:hover { color: var(--ink); }
 .site-footer .xc .btn--ghost .btn-ico { background: rgba(255, 255, 255, .12); color: #fff; }
 .site-footer .xc .btn--ghost:hover .btn-ico { background: var(--ember); color: #fff; }
+
+/* What Drives Us: four clean cards */
+.vc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.vc-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 28px; border-radius: 20px; background: #fff; border: 1px solid var(--hair);
+  transition: border-color .3s, box-shadow .3s, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.vc-card:hover { border-color: rgba(255, 23, 61, .28); box-shadow: 0 18px 40px -28px rgba(11, 11, 12, .35); transform: translateY(-3px); }
+.vc-ico { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 10px; border-radius: 12px; background: var(--rose); color: var(--ember); transition: background-color .3s, color .3s; }
+.vc-ico svg { width: 20px; height: 20px; }
+.vc-card:hover .vc-ico { background: var(--ember); color: #fff; }
+.vc-title { margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.vc-desc { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--on-light-2); }
+@media (max-width: 1023px) { .vc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vc-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .vc-card, .vc-card:hover { transition: none; transform: none; } }
