@@ -314,7 +314,62 @@ function LogoTile({ c }) {
 }
 
 /** Closing call to action: a dusty-rose panel with the brand mark drawn large behind the headline. */
+/** Branch diagram for the closing call to action: lines from both sides flow into the brand mark. */
+function CtaDiagram() {
+  const side = (
+    <>
+      <path d="M24 72 H84 C112 72 112 112 140 112 H184 C208 112 208 150 232 150 H252" />
+      <path d="M24 150 H252" />
+      <path d="M24 228 H84 C112 228 112 188 140 188 H184 C208 188 208 150 232 150 H252" />
+      <circle className="xc-node" cx="140" cy="112" r="5" />
+      <circle className="xc-node" cx="150" cy="150" r="5" />
+      <circle className="xc-node" cx="140" cy="188" r="5" />
+      <circle className="xc-end" cx="24" cy="72" r="4.5" />
+      <circle className="xc-end" cx="24" cy="150" r="4.5" />
+      <circle className="xc-end" cx="24" cy="228" r="4.5" />
+      <circle className="xc-tip" cx="252" cy="150" r="4" />
+    </>
+  );
+  return (
+    <svg className="xc-diagram" viewBox="0 0 640 300" fill="none" aria-hidden="true">
+      <circle className="xc-ring" cx="320" cy="150" r="112" />
+      <circle className="xc-ring" cx="320" cy="150" r="150" />
+      <g className="xc-lines">
+        {side}
+        <g transform="translate(640 0) scale(-1 1)">{side}</g>
+        <path d="M262 0 C262 46 320 40 320 88 M378 0 C378 46 320 40 320 88" />
+        <path d="M262 300 C262 254 320 260 320 212 M378 300 C378 254 320 260 320 212" />
+      </g>
+      <circle className="xc-halo" cx="320" cy="150" r="70" />
+      <circle className="xc-core" cx="320" cy="150" r="60" />
+      <g transform="translate(278.4 108.4) scale(2.6)">
+        <path className="xc-mark" d="M16 5.5A10.5 10.5 0 1 0 26.5 16" strokeWidth="3.4" strokeLinecap="round" />
+        <circle className="xc-dot" cx="24.6" cy="7.4" r="2.9" />
+      </g>
+    </svg>
+  );
+}
+
+/** Closing call to action above the footer (after xbow.com): soft top wash, centred headline, short line,
+ *  one button, and a branch diagram into the brand mark, framed by dashed guides.
+ *  The About page keeps its own card (className "cta-team"). */
 export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', secondary, className = '', lead }) {
+  if (!className.includes('cta-team')) {
+    return (
+      <section className={`sec light xc ${className}`.trim()}>
+        <div className="xc-wash" aria-hidden="true" />
+        <div className="wrap xc-in" data-reveal>
+          <Heading text={title} className="xc-title" />
+          {text && <p className="xc-text">{text}</p>}
+          <div className="btn-row xc-actions">
+            <Btn to={to}>{cta}</Btn>
+            {secondary}
+          </div>
+          <CtaDiagram />
+        </div>
+      </section>
+    );
+  }
   return (
     <section className={`sec light cta-sec ${className}`.trim()}>
       <div className="wrap">
