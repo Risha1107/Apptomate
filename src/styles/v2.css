@@ -1788,3 +1788,11 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { ba
 .vh--video .wr-word { justify-self: start; }
 body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn { --b-bg: #fff; --b-fg: var(--ink); background: #fff; color: var(--ink); }
 .vh--video .btn-row .btn { --b-bg: #fff; --b-fg: var(--ink); background: #fff; color: var(--ink); }
+
+/* Home video hero: Instrument Serif display, italic red rotating word; video weighted to the right */
+.vh--video .vh-title { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-size: clamp(52px, 7.2vw, 108px); line-height: .98; letter-spacing: -0.015em; max-width: 14ch; }
+.vh--video .vh-title:has(.wr) { max-width: 16ch; }
+.vh--video .wr-word { font-style: italic; padding-right: .08em; }
+.vh--video .vh-intro { font-size: clamp(16px, 1.3vw, 19px); }
+.vh-video video { object-position: 70% 40%; }
+.vh-video::after { background: linear-gradient(90deg, rgba(11, 11, 12, .82) 0%, rgba(11, 11, 12, .45) 42%, rgba(11, 11, 12, .1) 70%), linear-gradient(180deg, rgba(11, 11, 12, .45) 0%, transparent 30%, transparent 70%, rgba(11, 11, 12, .55) 100%); }
