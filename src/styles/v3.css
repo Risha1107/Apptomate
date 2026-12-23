@@ -1,0 +1,159 @@
+/* =====================================================================
+   apptomate02 · editorial trust theme
+   Serif display type over a plain sans body; deep aubergine for actions
+   and the footer, a dotted periwinkle hero panel, lavender and warm
+   off-white sections, one dark navy band. Loaded after v2.css.
+   ===================================================================== */
+:root {
+  --ink: #181822;
+  --ink-2: #1f1f2b;
+  --on-light: #181822;
+  --on-light-2: rgba(24, 24, 34, 0.72);
+  --on-light-3: rgba(24, 24, 34, 0.58);
+  --plum: #2b0b52;          /* primary actions, footer */
+  --plum-2: #3d1670;
+  --violet: #6d4aff;        /* accent */
+  --lilac: #c4b5ff;         /* arrow chips, accents on dark */
+  --peri: #8f8cf2;          /* hero panel */
+  --lavender: #c7c0fb;      /* highlight sections */
+  --mist: #ece8ff;          /* pale tint */
+  --paper: #f8f7f4;         /* warm off-white sections */
+  --stone: #ebeae5;         /* card wells */
+  --navy: #1f1f2b;          /* dark band */
+  --soft: var(--paper);
+  --rose: var(--mist);
+  --ember: var(--violet);
+  --ember-ink: var(--plum);
+  --serif: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
+  --font: 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --r-card: 16px;
+}
+body { font-family: var(--font); background: #fff; color: var(--ink); }
+::selection { background: var(--lavender); color: var(--ink); }
+
+/* ---------- type: serif display, weight 400, slightly tight ---------- */
+h1, h2, .h1, .h2, .vh-title, .ih-title, .bl-title, .ast-title, .xc-title, .cta-title, .fs-title, .fp-title,
+.vs-title, .capd-title, .sec-head h2, .ct-title, .lg-title, .manifesto-text, .wr-title, .h3 {
+  font-family: var(--serif); font-weight: 400 !important; letter-spacing: -0.02em; font-variation-settings: normal;
+}
+h3, .vc-title, .fh-title, .fg-title, .fn-title, .ft-title, .sl-title, .bl-card-title, .cs-card-title, .fp-card-title, .person-name, .hp-title {
+  font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em;
+}
+.eyebrow, .vh-eyebrow, .lg-eyebrow { font-family: var(--font); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.eyebrow::before, .vh-eyebrow::before { display: none; }
+.lead, .vh-intro { color: var(--on-light-2); }
+.accent, .vh-title mark, .rot-word { color: var(--plum); }
+
+/* ---------- buttons: plum pill with a lilac arrow disc ---------- */
+.btn { --b-bg: var(--plum); --b-fg: #fff; height: 48px; font-weight: 500; letter-spacing: 0; }
+.btn::after { background: var(--plum-2); }
+.btn:hover { color: #fff; box-shadow: 0 12px 28px -16px rgba(43, 11, 82, .7); }
+.btn .btn-ico { background: var(--lilac); color: var(--plum); }
+.btn:hover .btn-ico { background: #fff; color: var(--plum); }
+.btn--ghost { --b-bg: #fff; --b-fg: var(--ink); box-shadow: inset 0 0 0 1px rgba(24, 24, 34, .22); }
+.btn--ghost::after { background: var(--mist); }
+.btn--ghost:hover { color: var(--ink); }
+.btn--ghost .btn-ico { background: var(--mist); color: var(--plum); }
+
+/* ---------- header: a plain white bar, always full width ---------- */
+.site-header, .site-header:not(.is-scrolled):not(.is-open), .site-header.is-scrolled {
+  top: 0; left: 0; right: 0; height: var(--header-h); border-radius: 0;
+  background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 0 rgba(24, 24, 34, .08);
+}
+.site-header.is-scrolled .wrap { max-width: calc(var(--wrap) + var(--pad) * 2); padding-inline: var(--pad); }
+.site-header.is-scrolled .nav-cta .btn, .nav-cta .btn { height: 40px; font-size: 14px; }
+.nav-link { color: var(--ink); font-weight: 400; }
+.nav-link.is-active::before { background: var(--violet); }
+.nav-pill { background: var(--mist); }
+.mega--float { top: calc(var(--header-h) + 8px); border-radius: 16px; clip-path: inset(0 0 100% 0 round 16px); }
+.mega--float.is-open { clip-path: inset(0 round 16px); }
+.mega-side .h3 { font-family: var(--serif); }
+.mega-link b { font-weight: 500; }
+/* dark-hero pages keep a white bar too */
+body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-link,
+body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .brand-word,
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .nav-link,
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .brand-word { color: var(--ink); }
+body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-pill,
+body:has(.lg-hero) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { background: var(--mist); }
+
+/* ---------- section tones ---------- */
+.light { background: #fff; }
+.dark, .dark-2, .light-3 { background: var(--paper); }
+.light-2 { background: var(--lavender); --line: rgba(24, 24, 34, .14); }
+.sec + .sec.light { box-shadow: none; }
+.sec--navy { background: var(--navy) !important; color: #fff; --fg: #fff; --fg-2: rgba(255, 255, 255, .72); --fg-3: rgba(255, 255, 255, .56); --line: rgba(255, 255, 255, .12); }
+.sec--navy .h2, .sec--navy h2, .sec--navy h3, .sec--navy .eyebrow { color: #fff; }
+.sec--navy .lead, .sec--navy p { color: rgba(255, 255, 255, .72); }
+
+/* cards: soft stone wells, small radius, no heavy shadows */
+.card, .sl-card:not(.sl-card--ink), .bl-card, .cs-card, .vc-card { border-radius: var(--r-card); }
+
+/* ---------- footer: deep plum ---------- */
+.site-footer { background: var(--plum); }
+.site-footer::before { background: var(--page-end); }
+.foot-name text { fill: rgba(255, 255, 255, .08); font-family: var(--serif); font-weight: 400; }
+.of-col h4 { color: rgba(255, 255, 255, .6); }
+.of-col a { color: #fff; }
+.of-col a:hover { color: var(--lilac); }
+.of-brand p, .of-brand address a, .of-bottom, .of-bottom a { color: rgba(255, 255, 255, .7); }
+.site-footer .xc-wash { background: radial-gradient(closest-side, rgba(196, 181, 255, .32), rgba(196, 181, 255, .08) 50%, rgba(43, 11, 82, 0) 100%); }
+.site-footer .xc .btn { --b-bg: #fff; --b-fg: var(--plum); }
+.site-footer .xc .btn .btn-ico { background: var(--plum); color: #fff; }
+.site-footer .xc .cta-faces li { border-color: var(--plum); }
+
+/* ---------- Home hero: dotted periwinkle panel, centred serif headline, a service window ---------- */
+.tv-hero { padding: calc(var(--header-h) + 12px) 12px 0; background: #fff; }
+.tv-panel { position: relative; overflow: hidden; border-radius: 18px; padding: clamp(72px, 9vw, 120px) var(--pad) 0; text-align: center;
+  background-color: var(--peri);
+  background-image: radial-gradient(rgba(43, 11, 82, .16) 1px, transparent 1.2px); background-size: 9px 9px; }
+.tv-in { max-width: 860px; margin: 0 auto; }
+.tv-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 68px); line-height: 1.06; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.tv-rot { display: inline-block; color: var(--plum); font-style: italic; }
+.tv-intro { margin: 20px auto 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: rgba(24, 24, 34, .82); }
+.tv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.tv-actions .btn--ghost { --b-bg: rgba(255, 255, 255, .9); box-shadow: none; }
+.tv-window { position: relative; max-width: 940px; margin: clamp(48px, 6vw, 72px) auto 0; border-radius: 14px 14px 0 0; text-align: left;
+  background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .55); border-bottom: 0; padding: 14px 14px 0;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tv-window-bar { display: flex; gap: 6px; padding: 2px 4px 12px; }
+.tv-window-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .75); }
+.tv-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0 0 14px; list-style: none; }
+.tv-row { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(24, 24, 34, .06), 0 10px 24px -18px rgba(43, 11, 82, .45); }
+.tv-check { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: #e3f6e9; color: #1f8a4c; margin-top: 1px; }
+.tv-row-text { display: flex; flex-direction: column; gap: 4px; }
+.tv-row-text b { font-size: 15px; font-weight: 500; color: var(--ink); }
+.tv-row-text span { font-size: 13.5px; line-height: 1.5; color: var(--on-light-3); }
+@media (max-width: 700px) { .tv-rows { grid-template-columns: 1fr; } .tv-hero { padding-inline: 8px; } }
+
+/* client logos right under the hero: a quiet band with a small caps line */
+.tv-logos { padding-block: clamp(44px, 5vw, 64px) !important; }
+.tv-logos-k { margin: 0 0 clamp(24px, 3vw, 36px); text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+
+/* closing: large serif line on the left, text and action on the right */
+.tv-close-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.tv-close-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.tv-close-side p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--on-light-2); max-width: 40ch; }
+@media (max-width: 900px) { .tv-close-in { grid-template-columns: 1fr; } }
+body:has(.tv-close) .site-footer { --page-end: var(--paper); }
+
+/* hero: the rotating word sits on its own line, centred */
+.tv-rot { display: block; }
+
+/* capability cards: calm lavender and plum panels, no blurred blobs */
+.capd-card { backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 16px; }
+.capd-card--red { background: var(--lavender); color: var(--ink); }
+.capd-card--dark { background: var(--plum); color: #fff; }
+.capd-blob, .capd-glow { display: none; }
+.capd-card--red .capd-ico { background: rgba(255, 255, 255, .6); color: var(--plum); }
+.capd-card--dark .capd-ico { background: rgba(255, 255, 255, .1); color: var(--lilac); }
+.capd-card--red:hover .capd-ico { background: var(--plum); color: #fff; }
+.capd-card--dark:hover .capd-ico { background: var(--lilac); color: var(--plum); }
+.capd-card--red .capd-btn { background: var(--plum); color: #fff; }
+.capd-card--dark .capd-btn { background: var(--lilac); color: var(--plum); }
+.capd-card--red .capd-list li { border-top-color: rgba(24, 24, 34, .14); }
+.capd-card--dark .capd-list li:hover { color: var(--lilac); }
+.capd-title { font-family: var(--serif); }
+
+/* Careers art: shift its red puzzle piece to the theme violet (line work is black and white, so unaffected) */
+.cr-art { filter: hue-rotate(-98deg) saturate(.95); }

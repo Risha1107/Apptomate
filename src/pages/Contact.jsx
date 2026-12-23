@@ -18,21 +18,21 @@ function ContactArt() {
   return (
     <svg className="ct-art" viewBox="0 0 420 300" role="img" aria-label="Two chat bubbles and a paper plane, a message on its way">
       <defs>
-        <linearGradient id="ctB1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF4D6A" /><stop offset="1" stopColor="#E0102F" /></linearGradient>
-        <linearGradient id="ctB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#FCE9EA" /></linearGradient>
-        <linearGradient id="ctP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF6A82" /><stop offset="1" stopColor="#FF173D" /></linearGradient>
-        <filter id="ctSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#C8102E" floodOpacity=".16" /></filter>
+        <linearGradient id="ctB1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8A6CFF" /><stop offset="1" stopColor="#2B0B52" /></linearGradient>
+        <linearGradient id="ctB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#EEEAFF" /></linearGradient>
+        <linearGradient id="ctP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8A6CFF" /><stop offset="1" stopColor="#6D4AFF" /></linearGradient>
+        <filter id="ctSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#2B0B52" floodOpacity=".16" /></filter>
       </defs>
-      <path className="ct-blob" d="M58 190c-22-48 10-104 66-118 40-10 62 12 104 4 52-10 104 6 120 54 18 52-14 100-70 112-46 10-74-10-118-4-50 6-84-6-102-48z" fill="#F9DEDF" opacity=".7" />
-      <circle cx="96" cy="88" r="7" fill="#F9DEDF" /><circle cx="330" cy="236" r="5" fill="#F9DEDF" /><circle cx="214" cy="58" r="4" fill="#FFB3C0" />
-      <path className="ct-trail" d="M170 118c26-46 84-60 120-40" fill="none" stroke="#FF8FA1" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
+      <path className="ct-blob" d="M58 190c-22-48 10-104 66-118 40-10 62 12 104 4 52-10 104 6 120 54 18 52-14 100-70 112-46 10-74-10-118-4-50 6-84-6-102-48z" fill="#ECE8FF" opacity=".7" />
+      <circle cx="96" cy="88" r="7" fill="#ECE8FF" /><circle cx="330" cy="236" r="5" fill="#ECE8FF" /><circle cx="214" cy="58" r="4" fill="#C9C1FB" />
+      <path className="ct-trail" d="M170 118c26-46 84-60 120-40" fill="none" stroke="#A898FF" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" />
       <g className="ct-plane">
         <path d="M292 68l70-30-26 70-14-24z" fill="url(#ctP)" />
-        <path d="M322 84l40-46-50 38z" fill="#C8102E" opacity=".55" />
+        <path d="M322 84l40-46-50 38z" fill="#2B0B52" opacity=".55" />
       </g>
       <g className="ct-b2" filter="url(#ctSh)">
         <path d="M150 128h120a28 28 0 0 1 28 28v30a28 28 0 0 1-28 28h-62l-30 22 6-22h-34a28 28 0 0 1-28-28v-30a28 28 0 0 1 28-28z" fill="url(#ctB2)" />
-        <g className="ct-dots" fill="#FF173D">
+        <g className="ct-dots" fill="#6D4AFF">
           <circle cx="186" cy="171" r="6" /><circle cx="210" cy="171" r="6" /><circle cx="234" cy="171" r="6" />
         </g>
       </g>
@@ -42,7 +42,7 @@ function ContactArt() {
       </g>
       <g className="ct-badge" filter="url(#ctSh)">
         <circle cx="330" cy="168" r="30" fill="#fff" />
-        <g transform="translate(314 152)" color="#0b0b0c"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" /><circle cx="24.6" cy="7.4" r="4.2" fill="#FF173D" /></svg></g>
+        <g transform="translate(314 152)" color="#0b0b0c"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" /><circle cx="24.6" cy="7.4" r="4.2" fill="#6D4AFF" /></svg></g>
       </g>
     </svg>
   );

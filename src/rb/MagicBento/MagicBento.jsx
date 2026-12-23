@@ -30,7 +30,7 @@ const THEMES = {
     '--mb-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
     '--mb-well': 'rgba(255, 255, 255, 0.03)',
     '--mb-well-edge': 'rgba(255, 255, 255, 0.06)',
-    '--mb-ink': '#F8F4F4',
+    '--mb-ink': '#F8F7FC',
     '--mb-muted': 'rgba(248, 244, 244, 0.64)',
     '--mb-faint': 'rgba(248, 244, 244, 0.32)',
     '--mb-line': 'rgba(248, 244, 244, 0.1)',

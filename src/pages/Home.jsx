@@ -24,15 +24,43 @@ export default function Home() {
   const toLogo = c => ({ node: <LogoTile c={c} />, title: c.name, ariaLabel: c.name });
   return (
     <>
-      <Hero
-        bg="lines"
-        mark={false}
-        center
-        title="Your Onshore Partner for"
-        accent={<WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" />}
-        intro="Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner."
-        actions={<Btn to="/contact">Let&apos;s Talk</Btn>}
-      />
+      <section className="tv-hero" aria-label="Your onshore partner for digital engineering, AI, cloud, data, and DevOps">
+        <div className="tv-panel">
+          <div className="tv-in">
+            <h1 className="tv-title" data-reveal="load">
+              Your Onshore Partner for{' '}
+              <span className="tv-rot"><WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" /></span>
+            </h1>
+            <p className="tv-intro" data-reveal="load">Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner.</p>
+            <div className="tv-actions" data-reveal="load">
+              <Btn to="/contact">Let&apos;s Talk</Btn>
+              <Btn to="/services" variant="ghost">Explore Services</Btn>
+            </div>
+          </div>
+          <div className="tv-window" aria-hidden="true">
+            <div className="tv-window-bar"><i /><i /><i /></div>
+            <ul className="tv-rows">
+              {Object.entries(CAP_COPY).map(([name, line]) => (
+                <li key={name} className="tv-row">
+                  <span className="tv-check"><Check size={14} strokeWidth={2.6} /></span>
+                  <span className="tv-row-text"><b>{name}</b><span>{line}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Clients */}
+      <section className="sec light tv-logos">
+        <div className="wrap">
+          <p className="tv-logos-k">Trusted by innovative organizations across industries</p>
+        </div>
+        <div className="logo-rows">
+          <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
+          <LogoLoop logos={H.clients.slice(half).map(toLogo)} speed={60} direction="right" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="More client logos" />
+        </div>
+      </section>
 
       {/* What we do */}
       <section className="sec light sec--grid">
@@ -77,30 +105,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Clients */}
-      <section className="sec light-2">
-        <div className="wrap">
-          <SectionHead variant="center" eyebrow="Our Clients" title="Trusted by Innovative Organizations" intro="We partner with forward-thinking companies across industries to deliver transformative digital solutions." />
-        </div>
-        <div className="logo-rows">
-          <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
-          <LogoLoop logos={H.clients.slice(half).map(toLogo)} speed={60} direction="right" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="More client logos" />
-        </div>
-      </section>
-
       {/* Case studies; the header hides once this section has scrolled past (see Header) */}
-      <section className="sec light" data-nav-cutoff>
+      <section className="sec sec--navy" data-nav-cutoff>
         <div className="wrap">
           <CaseCarousel list={H.caseStudies} />
         </div>
       </section>
 
-      <SunriseScene
-        lead="Let's Build the"
-        keyLine="Future Together"
-        text="Partner with Apptomate to accelerate innovation and create powerful digital platforms for the digital economy."
-        cta="Contact Us"
-      />
+      <section className="sec light-3 tv-close">
+        <div className="wrap tv-close-in">
+          <h2 className="tv-close-title" data-reveal>Let&apos;s Build the Future Together</h2>
+          <div className="tv-close-side" data-reveal>
+            <p>Partner with Apptomate to accelerate innovation and create powerful digital platforms for the digital economy.</p>
+            <Btn to="/contact">Contact Us</Btn>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
