@@ -94,8 +94,8 @@ export function Header() {
   };
   const isActive = p => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/'));
 
-  // Panel transition (after ramp.com): moving between menus slides the new content in from the side
-  // you moved toward while the previous one slides out; the panel eases to the new height.
+  // Panel transition: switching menus swaps the content instantly (text stays still) while the panel
+  // itself eases to the new menu's height.
   const order = C.nav.filter(n => n.children).map(n => n.label);
   const [shown, setShown] = useState({ cur: null, prev: null, dir: 0, last: null });
   if (shown.cur !== open) {
@@ -122,7 +122,6 @@ export function Header() {
     return () => ro.disconnect();
   }, [shown.last]);
   const current = C.nav.find(n => n.label === shown.last);
-  const leaving = C.nav.find(n => n.label === shown.prev);
   const panel = (n, extra = {}) => (
     <div className={`wrap mega-inner ${extra.out ? 'mega-out' : ''}`} key={n.label + (extra.out ? '-out' : '')} data-dir={shown.dir} aria-hidden={extra.out || undefined}>
       <div className="mega-side">
@@ -207,7 +206,6 @@ export function Header() {
         }}
       >
         <div className="mega-stage" ref={stageRef} style={stageH ? { height: stageH } : undefined}>
-          {leaving && panel(leaving, { out: true })}
           {current && panel(current)}
         </div>
       </div>

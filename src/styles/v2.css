@@ -1662,3 +1662,8 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { backgroun
 body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-link:hover { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .nav-pill { transition: opacity .2s; } }
 .nav-pill.is-snap { transition: opacity .3s ease; }
+
+/* Mega menu: only the panel moves (open/close and height); the content inside is static */
+.mega-inner, .mega-inner[data-dir="1"], .mega-inner[data-dir="-1"] { animation: none; }
+.mega-inner.mega-out { display: none; }
+.mega-link, .mega.is-open .mega-link { opacity: 1; transform: none; transition: background-color .25s; transition-delay: 0s; }
