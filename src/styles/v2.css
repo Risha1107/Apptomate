@@ -1460,3 +1460,19 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .vp-panel.is-open .vp-hit { background: linear-gradient(155deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .16)), rgba(214, 160, 168, .3) !important;
   border-color: rgba(255, 255, 255, .9) !important;
   box-shadow: 0 0 0 1px rgba(255, 23, 61, .3), inset 0 1px 0 rgba(255, 255, 255, .95), 0 30px 60px -28px rgba(200, 16, 46, .5) !important; }
+
+/* About: Join Our Growing Team, same centred rose card with a refined finish */
+.cta-team .cta-panel { background: #f7dadc; border: 1px solid rgba(200, 16, 46, .14); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 40px 80px -60px rgba(120, 20, 40, .35); }
+.cta-team .cta-panel::before { content: ""; position: absolute; inset: 14px; z-index: -1; border: 1px solid rgba(255, 255, 255, .75); border-radius: 24px; pointer-events: none; }
+.cta-team .cta-panel::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .3 0 0 0 0 .32 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cta-team .cta-mark { width: min(56vw, 440px); right: -90px; bottom: -130px; opacity: 1; }
+.cta-team .cta-mark path { stroke: rgba(200, 16, 46, .28); stroke-width: .28; }
+.cta-team .cta-mark circle { fill: var(--ember); opacity: .9; r: 1.3; }
+.cta-faces { display: flex; margin: 0 0 4px; padding: 0; list-style: none; }
+.cta-faces li { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 3px solid #f7dadc; background: #e9c4c7; }
+.cta-faces li + li { margin-left: -14px; }
+.cta-faces img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cta-team .cta-title { color: var(--ink); }
+.cta-team .cta-text { color: #4a3f42; }
+@media (max-width: 600px) { .cta-team .cta-panel::before { inset: 10px; border-radius: 22px; } }

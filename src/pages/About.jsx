@@ -233,6 +233,12 @@ export default function About() {
       </section>
 
       <CtaBlock
+        className="cta-team"
+        lead={
+          <ul className="cta-faces" aria-hidden="true">
+            {A.team.slice(0, 3).map((m, i) => <li key={m.name}><img src={face(i, 120, 120)} alt="" loading="lazy" decoding="async" /></li>)}
+          </ul>
+        }
         title="Join Our Growing Team"
         text="We're always looking for passionate engineers, designers, and innovators to help us build the future of digital technology."
         cta="View Careers"

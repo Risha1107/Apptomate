@@ -314,15 +314,16 @@ function LogoTile({ c }) {
 }
 
 /** Closing call to action: a dusty-rose panel with the brand mark drawn large behind the headline. */
-export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', secondary }) {
+export function CtaBlock({ title, text, cta = 'Contact Us', to = '/contact', secondary, className = '', lead }) {
   return (
-    <section className="sec light cta-sec">
+    <section className={`sec light cta-sec ${className}`.trim()}>
       <div className="wrap">
         <div className="cta-panel" data-reveal>
           <svg className="cta-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <path d="M16 5.5A10.5 10.5 0 1 0 26.5 16" strokeWidth="3.6" strokeLinecap="round" />
             <circle cx="24.6" cy="7.4" r="2.9" />
           </svg>
+          {lead}
           <Heading text={title} className="cta-title" />
           {text && <p className="cta-text">{text}</p>}
           <div className="btn-row">
