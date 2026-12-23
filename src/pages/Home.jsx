@@ -9,6 +9,8 @@ import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
+import heroVideo from '../assets/hero-software.mp4';
+import heroPoster from '../assets/hero-software-poster.jpg';
 import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
 
 const H = C.home;
@@ -25,9 +27,10 @@ export default function Home() {
   return (
     <>
       <Hero
-        bg="lines"
+        bg="video"
+        video={heroVideo}
+        poster={heroPoster}
         mark={false}
-        center
         title="Your Onshore Partner for"
         accent={<WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" />}
         intro="Our onshore engineers design, build, and run your digital products, from cloud and data to AI, so your teams ship sooner."

@@ -9,15 +9,20 @@ import { HeroShapes } from './HeroShapes.jsx';
  * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
  * The old `fx`, `sideScrim`, `overlay` and `foot` props are accepted and ignored.
  */
-export function Hero({ bg = 'none', bgPhoto, pattern = 'dots', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
+export function Hero({ bg = 'none', bgPhoto, video, poster, pattern = 'dots', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
-    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
+    <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''} ${bg === 'video' ? 'vh--video' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
       {bg === 'tile' ? (
         <div className={`vh-tile vh-tile--${pattern}`} aria-hidden="true" />
       ) : bg === 'pattern' ? (
         <HeroShapes variant={pattern} />
       ) : bg === 'photo' && bgPhoto ? (
         <div className="vh-photo-bg" aria-hidden="true"><img src={bgPhoto} alt="" /></div>
+      ) : bg === 'video' && video ? (
+        <div className="vh-video" aria-hidden="true">
+          <video src={video} poster={poster} autoPlay muted loop playsInline preload="auto"
+            ref={el => { if (el && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { el.removeAttribute('autoplay'); el.pause(); } }} />
+        </div>
       ) : bg === 'lines' ? (
         <div className="vh-lines" aria-hidden="true">
           <FloatingLines
