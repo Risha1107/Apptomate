@@ -1604,3 +1604,29 @@ body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 .sl-title { font-size: clamp(21px, 2vw, 26px); }
 .sl-sum { font-size: 14.5px; }
 .sl-points li { font-size: 14px; }
+
+/* Case Studies filters stay centred (Blog's stay left) */
+.bl-filters[aria-label="Filter case studies by service"] { justify-content: center; }
+
+/* About page: a smaller type scale throughout (scoped by the About-only story section) */
+body:has(.ast) .vh-title { font-size: clamp(32px, 4.4vw, 62px); }
+body:has(.ast) .vh-intro, body:has(.ast) .vh-tagline { font-size: 16px; }
+body:has(.ast) .sec-head .h2, body:has(.ast) .sec-head h2 { font-size: clamp(26px, 2.3vw, 36px); }
+body:has(.ast) .sec-head .lead { font-size: 16px; }
+body:has(.ast) .ast-title { font-size: clamp(30px, 4.2vw, 58px); }
+body:has(.ast) .ast-lead { font-size: clamp(16px, 1.3vw, 19px); }
+body:has(.ast) .ast-col h3 { font-size: 17px; }
+body:has(.ast) .ast-col p { font-size: 14.5px; }
+body:has(.ast) .manifesto-text { font-size: clamp(20px, 2vw, 29px); }
+body:has(.ast) .mv-item .h2 { font-size: clamp(24px, 2.3vw, 36px); }
+body:has(.ast) .mv-item p { font-size: clamp(15.5px, 1.15vw, 17px); }
+body:has(.ast) .stat-value { font-size: clamp(32px, 8vw, 52px); }
+body:has(.ast) .vp-title { font-size: 18px; }
+body:has(.ast) .vp-panel.is-open .vp-title { font-size: clamp(22px, 2.1vw, 30px); }
+body:has(.ast) .vp-desc { font-size: 15px; }
+body:has(.ast) .vp-big { font-size: 160px; }
+body:has(.ast) .person-name { font-size: 18px; }
+body:has(.ast) .person-role { font-size: 14px; }
+body:has(.ast) .cta-team .cta-title { font-size: clamp(30px, 3.8vw, 54px); }
+body:has(.ast) .cta-team .cta-text { font-size: 16px; }
+body:has(.ast) .stat-word { font-size: clamp(26px, 2.6vw, 36px); }
