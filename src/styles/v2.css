@@ -1571,3 +1571,10 @@ body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 .site-footer .xc .btn { --b-bg: #fff; --b-fg: var(--ink); }
 .site-footer .xc .btn:hover { color: #fff; }
 .site-footer:has(.xc) .foot-main { padding-top: clamp(56px, 6vw, 80px); }
+/* Footer call to action: no divider, smaller and more compact */
+.site-footer .xc { border-bottom: 0; padding: calc(var(--corner) + clamp(48px, 5vw, 72px)) 0 clamp(16px, 2vw, 24px); }
+.site-footer .xc-title { font-size: clamp(26px, 2.8vw, 38px); max-width: 24ch; letter-spacing: -0.03em; }
+.site-footer .xc-text { margin-top: 10px; font-size: 15.5px; max-width: 50ch; }
+.site-footer .xc-actions { margin-top: 20px; }
+.site-footer .xc .btn { height: 44px; font-size: 15px; }
+.site-footer:has(.xc) .foot-main { padding-top: clamp(40px, 4vw, 56px); }
