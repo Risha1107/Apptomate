@@ -72,6 +72,26 @@ export function Header() {
     const t = window.setTimeout(() => document.querySelector('#mega-panel .mega-link')?.focus({ preventScroll: true }), 60);
     return () => window.clearTimeout(t);
   }, [open]);
+  // Sliding highlight behind the tabs: one pill glides to the hovered tab (or the open one).
+  const navRef = useRef(null);
+  const [pill, setPill] = useState({ x: 0, w: 0, on: false, snap: false });
+  const pillTo = el => {
+    if (!el || !navRef.current) return;
+    const n = navRef.current.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    // Appearing from hidden: jump to the tab without gliding, then glide on later moves.
+    setPill(p => ({ x: r.left - n.left, w: r.width, on: true, snap: !p.on }));
+  };
+  useEffect(() => {
+    if (!pill.snap) return undefined;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setPill(p => ({ ...p, snap: false }))));
+    return () => cancelAnimationFrame(id);
+  }, [pill.snap]);
+  const pillRest = () => {
+    const openBtn = open && triggers.current[open];
+    if (openBtn) pillTo(openBtn);
+    else setPill(p => ({ ...p, on: false }));
+  };
   const isActive = p => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/'));
 
   // Panel transition (after ramp.com): moving between menus slides the new content in from the side
@@ -137,13 +157,16 @@ export function Header() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''} ${open ? 'is-open' : ''}`}>
         <div className="wrap">
           <Brand />
-          <nav className="nav-main" aria-label="Main">
+          <nav className="nav-main" aria-label="Main" ref={navRef} onMouseLeave={pillRest}>
+            <span className={`nav-pill ${pill.on ? 'is-on' : ''} ${pill.snap ? 'is-snap' : ''}`} style={{ '--px': `${pill.x}px`, '--pw': `${pill.w}px` }} aria-hidden="true" />
             {C.nav.map(n =>
               n.children ? (
                 <div key={n.label} className={`nav-item ${open === n.label ? 'is-open' : ''}`} onMouseEnter={() => enter(n.label)} onMouseLeave={leave}>
                   <button
                     ref={el => { triggers.current[n.label] = el; }}
                     className={`nav-link ${isActive(n.path) ? 'is-active' : ''}`}
+                    onMouseEnter={e => pillTo(e.currentTarget)}
+                    onFocus={e => pillTo(e.currentTarget)}
                     aria-expanded={open === n.label}
                     aria-controls="mega-panel"
                     onClick={() => {
@@ -156,7 +179,7 @@ export function Header() {
                   </button>
                 </div>
               ) : (
-                <a key={n.label} href={'#' + n.path} className={`nav-link ${isActive(n.path) ? 'is-active' : ''}`}>
+                <a key={n.label} href={'#' + n.path} className={`nav-link ${isActive(n.path) ? 'is-active' : ''}`} onMouseEnter={e => pillTo(e.currentTarget)} onFocus={e => pillTo(e.currentTarget)}>
                   {n.label}
                 </a>
               )

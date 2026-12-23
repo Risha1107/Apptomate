@@ -1649,3 +1649,16 @@ body:has(.ast) .stat-word { font-size: clamp(26px, 2.6vw, 36px); }
 .mega-stage { transition-duration: .6s; }
 .mega-inner { animation-duration: .5s; }
 .mega-inner.mega-out { animation-duration: .45s; }
+
+/* Top nav tabs: one highlight pill glides between tabs instead of each tab lighting up */
+.nav-main { position: relative; }
+.nav-main .nav-link, .nav-main .nav-item { position: relative; z-index: 1; }
+.nav-main .nav-link:hover, .nav-main .nav-item.is-open > .nav-link { background: transparent; }
+.nav-pill { position: absolute; top: 50%; left: 0; z-index: 0; height: 40px; width: var(--pw); border-radius: 999px; background: var(--soft);
+  transform: translate(var(--px), -50%) scale(.92); opacity: 0; pointer-events: none;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), width .55s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
+.nav-pill.is-on { opacity: 1; transform: translate(var(--px), -50%) scale(1); }
+body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-pill { background: rgba(255, 255, 255, .14); }
+body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .nav-link:hover { background: transparent; }
+@media (prefers-reduced-motion: reduce) { .nav-pill { transition: opacity .2s; } }
+.nav-pill.is-snap { transition: opacity .3s ease; }
