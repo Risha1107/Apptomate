@@ -1538,9 +1538,14 @@ body:has(.ih) .site-header:not(.is-scrolled):not(.is-open) .menu-btn { color: #f
 .of-bottom { justify-content: space-between; }
 
 /* Page sits on top of the footer with rounded bottom corners (after ramp.com) */
-#main { position: relative; z-index: 2; background: #fff; border-radius: 0 0 clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px); overflow: clip; }
-.site-footer { margin-top: calc(-1 * clamp(24px, 3vw, 40px)); }
-.site-footer .foot-main { padding-top: calc(clamp(56px, 6vw, 80px) + clamp(24px, 3vw, 40px)); }
+/* Drawn as a rounded strip in the page colour at the top of the footer, so the page itself is never
+   clipped (clipping the whole page made scroll-driven and WebGL sections flicker). */
+.site-footer { --corner: clamp(24px, 3vw, 40px); --page-end: #fff; }
+.site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--corner); z-index: 1; pointer-events: none;
+  background: var(--page-end); border-radius: 0 0 var(--corner) var(--corner); }
+.site-footer .foot-main { padding-top: calc(clamp(56px, 6vw, 80px) + var(--corner)); }
+body:has(.xc) .site-footer { --page-end: #fbf9f9; }
+body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 
 /* Closing call to action, after xbow.com */
 .xc { position: relative; overflow: hidden; padding: clamp(96px, 10vw, 140px) 0 0; background: #fbf9f9; text-align: center; }
