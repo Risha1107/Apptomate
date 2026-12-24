@@ -16,9 +16,9 @@ import reelAnalytics from '../assets/reel/analytics.mp4';
 import reelEnterprise from '../assets/reel/enterprise.mp4';
 import heroPoster from '../assets/reel/poster.jpg';
 
-/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 42642, 4766, 4750, 42648, 42666. */
+/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 1728, 4766, 4750, 42648, 42666. */
 const HERO_REEL = [
-  { src: reelSoftware, label: 'Software', start: 3 },
+  { src: reelSoftware, label: 'Software', position: '70% 50%' },
   { src: reelHealthcare, label: 'Healthcare', position: '70% 50%' },
   { src: reelManufacturing, label: 'Manufacturing' },
   { src: reelAnalytics, label: 'Data & Analytics', position: '75% 50%' },
