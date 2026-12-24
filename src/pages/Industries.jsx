@@ -2,7 +2,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { C, img } from '../lib/content.js';
 import { Btn, Crumb, Icon } from '../components/ui.jsx';
-import { IndustrySections } from './IndustryDetail.jsx';
+import { IndustryRich } from './industry/IndustryRich.jsx';
+import { industryData } from '../lib/industryData.js';
 import FinanceSections from './industry/Finance.jsx';
 import { FIN } from './industry/financeCopy.js';
 
@@ -73,7 +74,7 @@ export default function Industries({ slug }) {
     <div className="ind-page">
       <IndustryHero index={index} />
       <IndustryTabs index={index} />
-      {LIST[index].slug === 'financial-services' ? <FinanceSections /> : <IndustrySections key={LIST[index].slug} slug={LIST[index].slug} />}
+      {LIST[index].slug === 'financial-services' ? <FinanceSections /> : <IndustryRich key={LIST[index].slug} D={industryData(LIST[index].slug)} />}
     </div>
   );
 }

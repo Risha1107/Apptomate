@@ -1820,3 +1820,21 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 @keyframes reelBar { to { width: 100%; } }
 @media (max-width: 900px) { .vh-reel-cap { display: none; } }
 @media (prefers-reduced-motion: reduce) { .vh-reel video { transition: none; } .vh-reel-cap span.is-on::after { animation: none; width: 100%; } }
+
+/* Shared industry layout (from Financial Services): mission split, plain accordion rows,
+   four-up numbered grid, light icon grid */
+.fm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.fm-text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.fm-text .btn { margin-top: 6px; }
+.fm-photo .photo { aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+.fm-photo img { width: 100%; height: 100%; object-fit: cover; }
+.fh-inner--plain .fh-text { padding-bottom: 30px; }
+.fn--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ft--light { background: #fff; color: var(--ink); }
+.ft--light::before { display: none; }
+.ft--light .ft-grid, .ft--light .ft-cell { border-color: var(--hair); }
+.ft--light .ft-cell:hover { background: rgba(255, 23, 61, .03); }
+.ft--light .ft-ico { color: var(--ember-ink); box-shadow: inset 0 0 0 1px rgba(200, 16, 46, .28); }
+.ft--light .ft-text { color: var(--on-light-2); }
+@media (max-width: 1000px) { .fm { grid-template-columns: 1fr; } .fn--four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .fn--four { grid-template-columns: 1fr; } }
