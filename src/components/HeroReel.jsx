@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CodeScene } from './CodeScene.jsx';
 
 const SHOT_MS = 6000;
 
@@ -26,7 +27,9 @@ export function HeroReel({ clips, poster }) {
 
   return (
     <div className="vh-video vh-reel" aria-hidden="true">
-      {clips.map((c, n) => (
+      {clips.map((c, n) => c.scene === 'code' ? (
+        <CodeScene key="code" active={n === i} />
+      ) : (
         <video
           key={c.src}
           ref={el => { refs.current[n] = el; }}
@@ -36,7 +39,7 @@ export function HeroReel({ clips, poster }) {
           muted
           loop
           playsInline
-          preload={n === 0 ? 'auto' : 'none'}
+          preload={n === 0 || (n === 1 && clips[0].scene) ? 'auto' : 'none'}
           style={c.position ? { objectPosition: c.position } : undefined}
         />
       ))}
