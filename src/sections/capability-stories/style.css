@@ -1,0 +1,55 @@
+/* Expanding capability cards (adapted from the 21st.dev Customer stories capture), scoped to the wrapper.
+   Type and colours follow the site: Geist, ink, the red accent. */
+.capability-stories-root { isolation: isolate; }
+.capability-stories-root .cs-row { display: flex; align-items: stretch; gap: 20px; --open-min: 560px; --cs-ease: cubic-bezier(.45, 0, .3, 1); }
+.capability-stories-root .cs-card { interpolate-size: allow-keywords; position: relative; isolation: isolate; display: flex; flex-direction: column; flex: 188 1 0%; min-width: 0; min-height: var(--open-min); overflow: hidden; border-radius: 20px; background: #0b0b0c;
+  transition: flex-grow .4s var(--cs-ease), min-height .4s var(--cs-ease), height .4s var(--cs-ease); }
+.capability-stories-root .cs-card.is-active { flex-grow: 644; }
+.capability-stories-root .cs-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform .8s var(--cs-ease); }
+.capability-stories-root .cs-card.is-active .cs-bg { transform: none; }
+.capability-stories-root .cs-shade, .capability-stories-root .cs-glass { position: absolute; inset: 0; pointer-events: none; transition: opacity .4s var(--cs-ease), background-color .4s var(--cs-ease); }
+.capability-stories-root .cs-shade { background: rgb(11 11 12 / .55); }
+.capability-stories-root .cs-card:hover .cs-shade { background: rgb(11 11 12 / .72); }
+.capability-stories-root .cs-glass { opacity: 0; background: linear-gradient(to bottom, rgba(11, 11, 12, .42), rgba(11, 11, 12, .84) 46%); }
+.capability-stories-root .is-active .cs-shade { opacity: 0; }
+.capability-stories-root .is-active .cs-glass { opacity: 1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.capability-stories-root .cs-inner { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; width: 100%; min-height: 100%; padding: 24px; color: #fff; }
+.capability-stories-root .has-content .cs-inner { padding: 32px 40px 40px; justify-content: space-between; gap: 40px; }
+.capability-stories-root .cs-tab { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-start; padding: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline: none; }
+.capability-stories-root .has-content .cs-tab { position: relative; inset: auto; padding: 0; flex-shrink: 0; width: fit-content; cursor: default; }
+.capability-stories-root .cs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.capability-stories-root .cs-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .12); color: #fff; transition: background .4s var(--cs-ease); }
+.capability-stories-root .cs-ico svg { width: 20px; height: 20px; }
+.capability-stories-root .is-active .cs-ico { background: var(--ember, #ff173d); }
+.capability-stories-root .cs-name { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; transition: font-size .4s var(--cs-ease); }
+.capability-stories-root .has-content .cs-name { font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.035em; }
+.capability-stories-root .cs-sub { display: none; font-size: 14px; color: rgba(255, 255, 255, .7); }
+.capability-stories-root .has-content .cs-sub { display: block; }
+.capability-stories-root .cs-card:has(:focus-visible) { box-shadow: inset 0 0 0 2px #fff; }
+.capability-stories-root .cs-panel { min-width: 0; flex-shrink: 0; }
+.capability-stories-root .cs-panel[hidden] { display: none; }
+.capability-stories-root .cs-content { display: flex; flex-direction: column; gap: 32px; opacity: 0; transform: translateY(8px); transition: opacity .3s var(--cs-ease), transform .3s var(--cs-ease); }
+.capability-stories-root .cs-content.revealed { opacity: 1; transform: none; }
+.capability-stories-root .cs-text { margin: 0; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; letter-spacing: -0.02em; font-weight: 500; max-width: 34ch; }
+.capability-stories-root .cs-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.capability-stories-root .cs-services { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.capability-stories-root .cs-services li { padding: 7px 12px; border-radius: 999px; font-size: 13px; color: rgba(255, 255, 255, .86); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.capability-stories-root .cs-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 8px; height: 48px; padding: 0 20px; border: 1px solid #fff; border-radius: 24px; color: #fff; text-decoration: none; white-space: nowrap; font-size: 14px; font-weight: 500;
+  transition: background-color .4s var(--cs-ease), color .4s var(--cs-ease), border-color .4s var(--cs-ease), border-radius .4s var(--cs-ease); }
+.capability-stories-root .cs-link:hover, .capability-stories-root .cs-link:focus-visible { border-radius: 8px; background: var(--ember, #ff173d); border-color: var(--ember, #ff173d); outline: none; }
+.capability-stories-root .cs-link:focus-visible { box-shadow: 0 0 0 4px rgba(255, 23, 61, .3); }
+@media (min-width: 1440px) { .capability-stories-root .cs-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+@media (min-width: 768px) and (max-width: 1023px) { .capability-stories-root .cs-row { --open-min: 540px; } .capability-stories-root .cs-card { flex-grow: 180; } .capability-stories-root .cs-card.is-active { flex-grow: 492; } }
+@media (max-width: 1279px) { .capability-stories-root .cs-row { gap: 16px; } .capability-stories-root .has-content .cs-inner { padding: 24px 32px 32px; gap: 32px; } .capability-stories-root .cs-inner, .capability-stories-root .cs-tab { padding: 18px; } .capability-stories-root .has-content .cs-tab { padding: 0; } }
+@media (max-width: 767px) {
+  .capability-stories-root .cs-row { flex-direction: column; gap: 14px; --open-min: 460px; }
+  .capability-stories-root .cs-card { flex: none; min-height: 0; height: 120px; transition: none; }
+  .capability-stories-root .cs-card.is-active { flex: none; height: auto; min-height: 460px; }
+  .capability-stories-root .cs-tab { align-items: flex-end; }
+  .capability-stories-root .cs-panel { width: 100% !important; }
+  .capability-stories-root .cs-link { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capability-stories-root *, .capability-stories-root *::before, .capability-stories-root *::after { transition: none !important; animation: none !important; }
+  .capability-stories-root .cs-content { transform: none; }
+}

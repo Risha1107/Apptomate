@@ -1,5 +1,7 @@
 import SunriseScene from '../components/SunriseScene.jsx';
 import { useEffect, useRef, useState } from 'react';
+import CapabilityStories from '../sections/capability-stories/App.jsx';
+import '../sections/capability-stories/style.css';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { C, clientLogoSvg } from '../lib/content.js';
@@ -8,7 +10,6 @@ import { Btn, CardCta, Heading, Icon, SectionHead } from '../components/ui.jsx';
 import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
-import { pad2 } from '../lib/format.js';
 import reelSoftware from '../assets/reel/software.mp4';
 import reelSoftwarePoster from '../assets/reel/software-poster.jpg';
 import reelHealthcare from '../assets/reel/healthcare.mp4';
@@ -57,7 +58,17 @@ export default function Home() {
         <div className="wrap">
           <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end technology services that transform your business and keep it growing." />
           <FrameRule className="frame-rule--mid" />
-          <Capabilities items={H.capabilities} />
+          <div className="capability-stories-root">
+            <CapabilityStories items={H.capabilities.map(c => ({
+              title: c.title,
+              sub: CAP_SUB[c.title],
+              text: CAP_COPY[c.title] || c.description,
+              icon: c.icon,
+              services: c.items,
+              href: '#' + (SERVICE_PATH[c.title] || '/services'),
+              background: CAP_BG[c.title],
+            }))} />
+          </div>
         </div>
       </section>
 
@@ -149,67 +160,19 @@ function FrameRule({ className = '' }) {
 }
 
 // Short subtitle per capability, drawn from its description.
+// Background photos for the capability cards: each service page's own Unsplash photo.
+const CAP_BG = {
+  'Digital Engineering': 'https://images.unsplash.com/photo-1550623626-4e48700420d8?auto=format&fit=crop&w=1400&q=80',
+  'Artificial Intelligence': 'https://images.unsplash.com/photo-1678845536613-5cf0ec5245cd?auto=format&fit=crop&w=1400&q=80',
+  Cloud: 'https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=1400&q=80',
+  Engineering: 'https://images.unsplash.com/photo-1760548425425-e42e77fa38f1?auto=format&fit=crop&w=1400&q=80',
+};
 const CAP_SUB = {
   'Digital Engineering': 'From strategy to delivery',
   'Artificial Intelligence': 'Smarter decisions, automated work',
   Cloud: 'AWS, Azure, and GCP',
   Engineering: 'Quality software at scale',
 };
-
-// Card interaction: a gentle 3D tilt toward the pointer and a soft light that follows it.
-const still = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tilt(e) {
-  if (e.pointerType !== 'mouse' || still()) return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width;
-  const y = (e.clientY - r.top) / r.height;
-  el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-  el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-  el.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
-  el.style.setProperty('--rx', `${((0.5 - y) * 6).toFixed(2)}deg`);
-  el.classList.add('is-tilt');
-}
-// After the entrance, drop the stagger delay so hover responds at once.
-function shown(e) { e.currentTarget.classList.add('is-shown'); }
-function untilt(e) {
-  const el = e.currentTarget;
-  el.classList.remove('is-tilt');
-  el.style.removeProperty('--rx');
-  el.style.removeProperty('--ry');
-}
-
-/** Capabilities as tall paired cards (red / black, alternating): name, subtitle, summary, a button,
- *  then the services inside as a list. */
-function Capabilities({ items }) {
-  return (
-    <ul className="capd">
-      {items.map((c, i) => {
-        const tone = (i === 0 || i === 3) ? 'red' : 'dark';
-        return (
-          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)} onPointerMove={tilt} onPointerLeave={untilt}>
-            <span className="capd-glow" aria-hidden="true" />
-            <span className="capd-blob capd-blob--a" aria-hidden="true" />
-            <span className="capd-blob capd-blob--b" aria-hidden="true" />
-            <span className="capd-blob capd-blob--c" aria-hidden="true" />
-            <div className="capd-head">
-              <span className="capd-ico"><Icon name={c.icon} /></span>
-              <h3 className="capd-title">{c.title}</h3>
-              <p className="capd-sub">{CAP_SUB[c.title]}</p>
-              <p className="capd-text">{CAP_COPY[c.title] || c.description}</p>
-              <a className="capd-btn" href={'#' + (SERVICE_PATH[c.title] || '/services')}>Explore {c.title}<ArrowRight size={16} aria-hidden="true" /></a>
-            </div>
-            <ol className="capd-list">
-              {c.items.map((s, k) => (
-                <li key={s} style={{ '--k': k }}><span>{pad2(k + 1)}</span>{s}<ArrowRight className="capd-go" size={15} aria-hidden="true" /></li>
-              ))}
-            </ol>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 // Outcomes grouped into three themes; each links to the service that delivers it.
 const OUTCOME_GROUPS = [
