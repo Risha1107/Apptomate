@@ -150,14 +150,6 @@ const CAP_SUB = {
   Engineering: 'Quality software at scale',
 };
 
-/** A soft light that follows the pointer across a capability card. */
-function light(e) {
-  if (e.pointerType !== 'mouse') return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-  el.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
-}
 // After the entrance, drop the stagger delay so hover responds at once.
 function shown(e) { e.currentTarget.classList.add('is-shown'); }
 /** Capabilities as tall paired cards (red / black, alternating): name, subtitle, summary, a button,
@@ -168,8 +160,7 @@ function Capabilities({ items }) {
       {items.map((c, i) => {
         const tone = (i === 0 || i === 3) ? 'red' : 'dark';
         return (
-          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)} onPointerMove={light}>
-            <span className="capd-glow" aria-hidden="true" />
+          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)}>
             <div className="capd-head">
               <span className="capd-ico"><Icon name={c.icon} /></span>
               <h3 className="capd-title">{c.title}</h3>
@@ -209,10 +200,9 @@ function Outcomes({ list }) {
   const byText = Object.fromEntries(list.map(o => [o.text, o]));
   return (
     <div className="ocx">
-      {OUTCOME_GROUPS.map((g, gi) => (
+      {OUTCOME_GROUPS.map(g => (
         <section key={g.name} className={`ocx-row ocx-row--${g.tone}`} data-reveal>
           <div className="ocx-side">
-            <span className="ocx-num" aria-hidden="true">{pad2(gi + 1)}</span>
             <h3 className="ocx-name">{g.name}</h3>
           </div>
           <ul className="ocx-items">
