@@ -1777,7 +1777,7 @@ body:has(.fs-sec) .ih-intro { font-size: 14.5px; }
 .vh-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 12, .55) 0%, rgba(11, 11, 12, .25) 38%, rgba(11, 11, 12, .78) 100%); }
 .vh--video .vh-inner { width: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr); }
 .vh--video .vh-title { color: #fff; max-width: 15ch; }
-.vh--video .vh-title .vh-accent, .vh--video .vh-title .wr, .vh--video .wr-word { color: #FF4A66; }
+.vh--video .vh-title .vh-accent, .vh--video .vh-title .wr, .vh--video .wr-word { color: #FF173D; }
 .vh--video .wr-word.is-on { text-decoration-color: #FF173D; }
 .vh--video .vh-intro { color: rgba(255, 255, 255, .86); max-width: 46ch; }
 body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
