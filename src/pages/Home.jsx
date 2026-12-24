@@ -55,7 +55,7 @@ export default function Home() {
         <FrameRule className="frame-rule--top" />
         <FrameRule className="frame-rule--bottom" />
         <div className="wrap">
-          <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end technology services that transform your business and keep it growing." />
+          <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end services that take your product from plan to production, and keep it growing." />
           <FrameRule className="frame-rule--mid" />
           <Capabilities items={H.capabilities} />
         </div>
@@ -76,18 +76,12 @@ export default function Home() {
 
       {/* Delivery approach */}
       <section className="sec light sec--flow">
-        <div className="flow-bg" aria-hidden="true">
-          <span className="flow-dots" />
-          <span className="flow-orb flow-orb--a" />
-          <span className="flow-orb flow-orb--b" />
-          <span className="flow-orb flow-orb--c" />
-        </div>
         <div className="wrap">
           <SectionHead
             variant="center"
             eyebrow="Modern Engineering Approach"
             title="Our Delivery Approach"
-            intro="We combine strong engineering practices with modern development tools and intelligent workflows to deliver scalable, high-quality digital solutions efficiently. Our approach focuses on flexibility, speed, and building technology that evolves with your business."
+            intro="Strong engineering practice, modern tools and automated workflows, so you get scalable, high-quality software sooner, built to change as your business does."
           />
           <TimelineSection list={H.approach} vertical />
         </div>
@@ -96,7 +90,7 @@ export default function Home() {
       {/* Clients */}
       <section className="sec light-2">
         <div className="wrap">
-          <SectionHead variant="center" eyebrow="Our Clients" title="Trusted by Innovative Organizations" intro="We partner with forward-thinking companies across industries to deliver transformative digital solutions." />
+          <SectionHead variant="center" eyebrow="Our Clients" title="Our Clients" intro="Teams in finance, logistics, retail and government who build with us." />
         </div>
         <div className="logo-rows">
           <LogoLoop logos={H.clients.slice(0, half).map(toLogo)} speed={60} direction="left" logoHeight={64} gap={72} pauseOnHover fadeOut fadeOutWidth={0.08} ariaLabel="Client logos" />
@@ -156,29 +150,8 @@ const CAP_SUB = {
   Engineering: 'Quality software at scale',
 };
 
-// Card interaction: a gentle 3D tilt toward the pointer and a soft light that follows it.
-const still = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tilt(e) {
-  if (e.pointerType !== 'mouse' || still()) return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width;
-  const y = (e.clientY - r.top) / r.height;
-  el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-  el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-  el.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
-  el.style.setProperty('--rx', `${((0.5 - y) * 6).toFixed(2)}deg`);
-  el.classList.add('is-tilt');
-}
 // After the entrance, drop the stagger delay so hover responds at once.
 function shown(e) { e.currentTarget.classList.add('is-shown'); }
-function untilt(e) {
-  const el = e.currentTarget;
-  el.classList.remove('is-tilt');
-  el.style.removeProperty('--rx');
-  el.style.removeProperty('--ry');
-}
-
 /** Capabilities as tall paired cards (red / black, alternating): name, subtitle, summary, a button,
  *  then the services inside as a list. */
 function Capabilities({ items }) {
@@ -187,11 +160,7 @@ function Capabilities({ items }) {
       {items.map((c, i) => {
         const tone = (i === 0 || i === 3) ? 'red' : 'dark';
         return (
-          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)} onPointerMove={tilt} onPointerLeave={untilt}>
-            <span className="capd-glow" aria-hidden="true" />
-            <span className="capd-blob capd-blob--a" aria-hidden="true" />
-            <span className="capd-blob capd-blob--b" aria-hidden="true" />
-            <span className="capd-blob capd-blob--c" aria-hidden="true" />
+          <li key={c.title} className={`capd-card capd-card--${tone}`} data-reveal style={{ '--d': `${i * 90}ms` }} onPointerEnter={shown} onTransitionEnd={e => e.propertyName === 'opacity' && shown(e)}>
             <div className="capd-head">
               <span className="capd-ico"><Icon name={c.icon} /></span>
               <h3 className="capd-title">{c.title}</h3>
@@ -226,18 +195,6 @@ const OUTCOME_LINK = {
   'Drive operational efficiency': '/services/engineering',
 };
 
-/** A small stepped block of bars that fades out to the right and down; the bars draw in on reveal. */
-function Bars() {
-  const rows = [[1, .75, .5, .28, .1], [.75, .5, .28, .1], [.5, .28, .1], [.28, .1]];
-  return (
-    <span className="ocx-bars" aria-hidden="true">
-      {rows.map((r, y) => (
-        <span key={y}>{r.map((a, x) => <i key={x} style={{ opacity: a, '--x': x, '--y': y }} />)}</span>
-      ))}
-    </span>
-  );
-}
-
 /** Business outcomes as ruled rows: a theme with its bar mark on the left, its outcomes in two columns. */
 function Outcomes({ list }) {
   const byText = Object.fromEntries(list.map(o => [o.text, o]));
@@ -247,7 +204,6 @@ function Outcomes({ list }) {
         <section key={g.name} className={`ocx-row ocx-row--${g.tone}`} data-reveal>
           <div className="ocx-side">
             <h3 className="ocx-name">{g.name}</h3>
-            <Bars />
           </div>
           <ul className="ocx-items">
             {g.items.filter(t => byText[t]).map(t => (
@@ -265,7 +221,6 @@ function Outcomes({ list }) {
 }
 
 const caseOf = link => C.caseStudies.find(c => link.endsWith('/' + c.slug));
-const CASE_SHAPES = ['hexagon', 'circle', 'diamond', 'plus', 'triangle', 'square'];
 
 /** Case studies in a scroll-snap row with previous / next buttons. */
 function CaseCarousel({ list }) {
@@ -284,7 +239,7 @@ function CaseCarousel({ list }) {
   return (
     <div className="cc">
       <div className="cc-head">
-        <SectionHead variant="center" eyebrow="Case Studies" title="Real-World Impact" intro="Explore how we've helped organizations transform and achieve measurable results." />
+        <SectionHead variant="center" eyebrow="Case Studies" title="Real-World Impact" intro="Projects we've delivered, and what changed for each client after launch." />
         <div className="cc-nav">
           <button type="button" onClick={() => move(-1)} disabled={at.start} aria-label="Previous case studies"><ArrowLeft size={18} /></button>
           <button type="button" onClick={() => move(1)} disabled={at.end} aria-label="Next case studies"><ArrowRight size={18} /></button>
@@ -307,7 +262,6 @@ function CaseCard({ s, i }) {
   return (
     <li className="cc-card" data-reveal style={{ '--d': `${i * 60}ms` }}>
       <a className={`sl-card cc-sl ${i === 0 ? 'sl-card--ink' : ''}`} href={'#' + s.link}>
-        <span className={`sl-mark fh-shape--${CASE_SHAPES[i % CASE_SHAPES.length]}`} aria-hidden="true" />
         <span className="bl-card-topic sl-pill">{cs?.industry || 'Case study'}</span>
         <h3 className="sl-title cc-sl-title">{s.title}</h3>
         <p className="sl-sum">{s.summary}</p>
