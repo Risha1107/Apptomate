@@ -9,14 +9,16 @@ import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
+import reelSoftware from '../assets/reel/software.mp4';
+import reelSoftwarePoster from '../assets/reel/software-poster.jpg';
 import reelHealthcare from '../assets/reel/healthcare.mp4';
 import reelManufacturing from '../assets/reel/manufacturing.mp4';
 import reelAnalytics from '../assets/reel/analytics.mp4';
 import reelEnterprise from '../assets/reel/enterprise.mp4';
 
-/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 4766, 4750, 42648, 42666. */
+/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 42617, 4766, 4750, 42648, 42666. */
 const HERO_REEL = [
-  { scene: 'code', label: 'Software' },
+  { src: reelSoftware, label: 'Software', position: '50% 0%' },
   { src: reelHealthcare, label: 'Healthcare', position: '70% 50%' },
   { src: reelManufacturing, label: 'Manufacturing' },
   { src: reelAnalytics, label: 'Data & Analytics', position: '75% 50%' },
@@ -40,6 +42,7 @@ export default function Home() {
       <Hero
         bg="video"
         reel={HERO_REEL}
+        poster={reelSoftwarePoster}
         mark={false}
         title="Your Onshore Partner for"
         accent={<WordRotator words={['Digital Engineering', 'AI', 'Cloud', 'Data', 'DevOps']} label="digital engineering, AI, cloud, data, and DevOps" />}
