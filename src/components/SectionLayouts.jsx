@@ -62,6 +62,7 @@ export function TimelineSection({ list, vertical = false }) {
           <li key={st.title} className={`step ${i % 2 ? 'step--right' : 'step--left'}`}>
             <span className="step-node">{pad(i + 1)}</span>
             <div className="step-card">
+              <span className="step-big" aria-hidden="true">{pad(i + 1)}</span>
               <span className="step-num">{st.stage || st.step || `Step ${pad(i + 1)}`}</span>
               <h3 className="step-title">{st.title}</h3>
               {st.description && <p className="step-text">{st.description}</p>}
