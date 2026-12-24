@@ -1796,7 +1796,7 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .vh--video .wr-word, .vh--video .vh-accent { font-style: italic; padding-right: .06em; }
 .vh--video .vh-intro { font-size: clamp(16px, 1.3vw, 19px); }
 .vh-video video { object-position: 50% 50%; }
-.vh-video::after { background: linear-gradient(90deg, rgba(11, 11, 12, .8) 0%, rgba(11, 11, 12, .5) 45%, rgba(11, 11, 12, .2) 75%), linear-gradient(180deg, rgba(11, 11, 12, .45) 0%, transparent 30%, transparent 70%, rgba(11, 11, 12, .5) 100%); }
+.vh-video::after { background: linear-gradient(90deg, rgba(11, 11, 12, .86) 0%, rgba(11, 11, 12, .62) 45%, rgba(11, 11, 12, .25) 78%), linear-gradient(180deg, rgba(11, 11, 12, .45) 0%, transparent 30%, transparent 70%, rgba(11, 11, 12, .5) 100%); }
 
 /* Our Capabilities: four compact cards in one row across the full content width */
 .capd { max-width: 1240px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
