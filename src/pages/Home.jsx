@@ -16,7 +16,7 @@ import reelAnalytics from '../assets/reel/analytics.mp4';
 import reelEnterprise from '../assets/reel/enterprise.mp4';
 import heroPoster from '../assets/reel/poster.jpg';
 
-/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 42664, 4766, 4750, 42648, 42666. */
+/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 41639, 4766, 4750, 42648, 42666. */
 const HERO_REEL = [
   { src: reelSoftware, label: 'Software' },
   { src: reelHealthcare, label: 'Healthcare', position: '70% 50%' },
