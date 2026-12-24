@@ -3,13 +3,14 @@ import MagicRings from '../rb/MagicRings/MagicRings.jsx';
 import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
 import { Crumb } from './ui.jsx';
 import { HeroShapes } from './HeroShapes.jsx';
+import { HeroReel } from './HeroReel.jsx';
 
 /**
  * apptomate01 page hero (light). Text on the left; on the right either the page's photo in a framed card
  * or the brand's loop-and-node mark drawn large in hairlines, which turns as the page scrolls (ScrollFx).
  * The old `fx`, `sideScrim`, `overlay` and `foot` props are accepted and ignored.
  */
-export function Hero({ bg = 'none', bgPhoto, video, poster, pattern = 'dots', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
+export function Hero({ bg = 'none', bgPhoto, video, reel, poster, pattern = 'dots', mark = true, center = false, photo, eyebrow, title, accent, tagline, intro, actions, short, before, after }) {
   return (
     <section className={`vh ${short ? 'vh--short' : ''} ${photo ? 'vh--photo' : ''} ${!photo && !mark ? 'vh--text' : ''} ${center ? 'vh--center' : ''} ${bg === 'video' ? 'vh--video' : ''}`} aria-label={typeof title === 'string' ? title : undefined}>
       {bg === 'tile' ? (
@@ -18,6 +19,8 @@ export function Hero({ bg = 'none', bgPhoto, video, poster, pattern = 'dots', ma
         <HeroShapes variant={pattern} />
       ) : bg === 'photo' && bgPhoto ? (
         <div className="vh-photo-bg" aria-hidden="true"><img src={bgPhoto} alt="" /></div>
+      ) : bg === 'video' && reel ? (
+        <HeroReel clips={reel} poster={poster} />
       ) : bg === 'video' && video ? (
         <div className="vh-video" aria-hidden="true">
           <video src={video} poster={poster} autoPlay muted loop playsInline preload="auto"

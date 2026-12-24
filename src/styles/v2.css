@@ -1806,3 +1806,17 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .capd-card { padding: 22px 20px 14px; }
 @media (max-width: 1100px) { .capd { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; } }
 @media (max-width: 640px) { .capd { grid-template-columns: 1fr; } }
+
+/* Home hero montage: industry clips crossfade, caption row bottom-right */
+.vh-reel video { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.vh-reel video.is-on { opacity: 1; }
+.vh-reel::after { z-index: 1; }
+.vh-reel-cap { position: absolute; z-index: 2; right: max(24px, calc(50% - 620px)); bottom: 40px; display: flex; gap: 22px; font: 500 12px/1 var(--sans, inherit); letter-spacing: .04em; }
+.vh-reel-cap span { position: relative; padding-top: 12px; color: rgba(255, 255, 255, .45); transition: color .6s ease; }
+.vh-reel-cap span::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255, 255, 255, .2); }
+.vh-reel-cap span::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: #FF173D; }
+.vh-reel-cap span.is-on { color: #fff; }
+.vh-reel-cap span.is-on::after { animation: reelBar 6s linear forwards; }
+@keyframes reelBar { to { width: 100%; } }
+@media (max-width: 900px) { .vh-reel-cap { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vh-reel video { transition: none; } .vh-reel-cap span.is-on::after { animation: none; width: 100%; } }

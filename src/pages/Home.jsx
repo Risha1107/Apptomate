@@ -9,8 +9,21 @@ import { WordRotator } from '../components/WordRotator.jsx';
 import { Hero } from '../components/Hero.jsx';
 import { TimelineSection } from '../components/SectionLayouts.jsx';
 import { pad2 } from '../lib/format.js';
-import heroVideo from '../assets/hero-software.mp4';
-import heroPoster from '../assets/hero-software-poster.jpg';
+import reelSoftware from '../assets/reel/software.mp4';
+import reelHealthcare from '../assets/reel/healthcare.mp4';
+import reelManufacturing from '../assets/reel/manufacturing.mp4';
+import reelAnalytics from '../assets/reel/analytics.mp4';
+import reelEnterprise from '../assets/reel/enterprise.mp4';
+import heroPoster from '../assets/reel/poster.jpg';
+
+/* Free-licence Mixkit clips (Mixkit Stock Video Free License): 42664, 4766, 4750, 42648, 42666. */
+const HERO_REEL = [
+  { src: reelSoftware, label: 'Software' },
+  { src: reelHealthcare, label: 'Healthcare', position: '70% 50%' },
+  { src: reelManufacturing, label: 'Manufacturing' },
+  { src: reelAnalytics, label: 'Data & Analytics', position: '75% 50%' },
+  { src: reelEnterprise, label: 'Enterprise' },
+];
 import LogoLoop from '../rb/LogoLoop/LogoLoop.jsx';
 
 const H = C.home;
@@ -28,7 +41,7 @@ export default function Home() {
     <>
       <Hero
         bg="video"
-        video={heroVideo}
+        reel={HERO_REEL}
         poster={heroPoster}
         mark={false}
         title="Your Onshore Partner for"
