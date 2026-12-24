@@ -16,13 +16,13 @@ export function HeroReel({ clips, poster }) {
     if (reduce) return undefined;
     const cur = refs.current[i];
     const next = refs.current[(i + 1) % clips.length];
-    if (cur) { cur.currentTime = 0; cur.play().catch(() => {}); }
+    if (cur) { cur.currentTime = clips[i].start || 0; cur.play().catch(() => {}); }
     if (next && next.preload !== 'auto') { next.preload = 'auto'; next.load(); }
     const t = setTimeout(() => setI(n => (n + 1) % clips.length), SHOT_MS);
     const prev = refs.current[(i - 1 + clips.length) % clips.length];
     const p = setTimeout(() => prev && prev !== cur && prev.pause(), 1400);
     return () => { clearTimeout(t); clearTimeout(p); };
-  }, [i, clips.length, reduce]);
+  }, [i, clips, reduce]);
 
   return (
     <div className="vh-video vh-reel" aria-hidden="true">
