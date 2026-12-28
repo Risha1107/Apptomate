@@ -5,7 +5,7 @@ import { Link } from '../../lib/router.jsx';
 // auto-advance every 6s with a progress bar, beside a crossfading image panel.
 const STEP_MS = 6000;
 
-export default function CapabilityProgram({ eyebrow, title, intro, items }) {
+export default function CapabilityProgram({ eyebrow, title, intro, items, id = 'cp' }) {
   const [active, setActive] = useState(0);
   const [cycle, setCycle] = useState(0);
   const [started, setStarted] = useState(false);
@@ -37,12 +37,12 @@ export default function CapabilityProgram({ eyebrow, title, intro, items }) {
   }
 
   return (
-    <section className="cp" aria-labelledby="cp-title">
+    <section className="cp" aria-labelledby={`${id}-title`}>
       <div className="cp-program">
         <div className="cp-content">
           <div className="cp-heading">
             <div className="cp-eyebrow"><span className="cp-dot" aria-hidden="true" /><span>{eyebrow}</span></div>
-            <h2 id="cp-title" className="cp-h">{title}</h2>
+            <h2 id={`${id}-title`} className="cp-h">{title}</h2>
             {intro && <p className="cp-intro">{intro}</p>}
           </div>
           <div
@@ -51,15 +51,15 @@ export default function CapabilityProgram({ eyebrow, title, intro, items }) {
           >
             {items.map((it, i) => (
               <button
-                key={it.title} type="button" role="tab" id={`cp-tab-${i}`} aria-controls={`cp-panel-${i}`}
+                key={it.title} type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`}
                 aria-selected={active === i} tabIndex={active === i ? 0 : -1}
                 className={`cp-tab${active === i ? ' is-active' : ''}`}
                 onClick={() => select(i)} onKeyDown={e => keyNav(e, i)}
               >
-                <span className="cp-tab-title"><span className="cp-chip">{String(i + 1).padStart(2, '0')}</span><span className="cp-name">{it.title}</span></span>
+                <span className="cp-tab-title"><span className="cp-chip">{it.chip || String(i + 1).padStart(2, '0')}</span><span className="cp-name">{it.title}</span></span>
                 <span className="cp-desc"><span className="cp-clip">
                   <span className="cp-text">{it.text}</span>
-                  <Link className="cp-link" to={it.to} tabIndex={active === i ? 0 : -1} onClick={e => e.stopPropagation()}>Explore {it.title} <span aria-hidden="true">→</span></Link>
+                  {it.to && <Link className="cp-link" to={it.to} tabIndex={active === i ? 0 : -1} onClick={e => e.stopPropagation()}>Explore {it.title} <span aria-hidden="true">→</span></Link>}
                 </span></span>
                 {active === i && started && <span className={`cp-progress${paused ? ' is-paused' : ''}`} key={cycle} />}
               </button>
@@ -68,12 +68,14 @@ export default function CapabilityProgram({ eyebrow, title, intro, items }) {
         </div>
         <div className="cp-results">
           {items.map((it, i) => (
-            <div key={it.title} role="tabpanel" id={`cp-panel-${i}`} aria-labelledby={`cp-tab-${i}`} aria-hidden={active !== i} className={`cp-result${active === i ? ' is-shown' : ''}`}>
+            <div key={it.title} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} aria-hidden={active !== i} className={`cp-result${active === i ? ' is-shown' : ''}`}>
               <img src={it.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
-              <div className="cp-card">
-                <p className="cp-card-sub">{it.sub}</p>
-                <ul className="cp-pills">{it.services.map(s => <li key={s}>{s}</li>)}</ul>
-              </div>
+              {it.services?.length > 0 && (
+                <div className="cp-card">
+                  {it.sub && <p className="cp-card-sub">{it.sub}</p>}
+                  <ul className="cp-pills">{it.services.map(s => <li key={s}>{s}</li>)}</ul>
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -9,6 +9,8 @@ import { casesFor } from '../lib/cases.js';
 import { BentoSection, SwapSection, TimelineSection } from '../components/SectionLayouts.jsx';
 import { layoutFor } from '../lib/layout.js';
 import { GlowGrid, LayerStepper, PixelSet, PlatformCards, TechStack } from '../components/RbSections.jsx';
+import CapabilityProgram from '../sections/capability-program/App.jsx';
+import '../sections/capability-program/style.css';
 import { CtaBlock } from './Home.jsx';
 
 const PROVIDER_ICON = { aws: FaAws, azure: VscAzure, gcp: SiGooglecloud };
@@ -96,6 +98,7 @@ export default function ServiceDetail({ slug }) {
         actions={h.ctas.map(c => <Btn key={c.label} to={c.to}>{c.label}</Btn>)}
       />
       {P.sections.map((s, i) => {
+        if (s.title === 'The AI Transformation Journey') return <JourneyProgram key={s.title} s={s} />;
         const tone = i % 2 === 0 ? 'dark' : 'light';
         s.__theme = tone === 'dark' ? 'dark' : 'light';
         return (
@@ -110,5 +113,32 @@ export default function ServiceDetail({ slug }) {
       <ProofSection cases={casesFor({ service: slug })} tone={P.sections.length % 2 === 0 ? 'dark-2' : 'light'} />
       <CtaBlock title={P.close.title} text={P.close.text} cta={P.close.cta.label} to={P.close.cta.to} />
     </>
+  );
+}
+
+// Photos for each step of the AI journey (strategy, data, intelligent systems, optimization).
+const JOURNEY_IMG = [
+  'https://images.unsplash.com/photo-1759661966728-4a02e3c6ed91?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1678845536613-5cf0ec5245cd?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1759395162739-84190996783c?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80',
+];
+
+/** The AI Transformation Journey as auto-advancing vertical tabs beside a photo panel. */
+function JourneyProgram({ s }) {
+  return (
+    <section className="sec light cp-sec">
+      <div className="wrap">
+        <div className="capability-program-root">
+          <CapabilityProgram
+            id="journey"
+            eyebrow={s.eyebrow}
+            title={s.title}
+            intro="Four stages that take AI from a business idea to a system that keeps improving."
+            items={items(s).map((it, i) => ({ chip: it.step, title: it.title, text: it.description, image: JOURNEY_IMG[i] }))}
+          />
+        </div>
+      </div>
+    </section>
   );
 }
