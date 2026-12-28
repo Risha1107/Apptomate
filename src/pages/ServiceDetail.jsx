@@ -212,7 +212,69 @@ function Stack({ list }) {
   );
 }
 
-const LAYOUTS = { stack: Stack,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
+/** Practice tabs: names listed on the left, the selected one shown large on the right. */
+function Tabs({ list }) {
+  const [on, setOn] = useState(0);
+  const cur = list[on];
+  return (
+    <div className="svm-tabs">
+      <ul className="svm-tabs-list" role="tablist" aria-orientation="vertical">
+        {list.map((it, i) => (
+          <li key={it.title}>
+            <button type="button" role="tab" aria-selected={on === i} className={on === i ? 'is-on' : ''} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+              <span className="svm-tabs-n">{pad(i + 1)}</span>{it.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="svm-tabs-panel" role="tabpanel" key={cur.title}>
+        <span className="svm-ico"><Icon name={cur.icon} /></span>
+        <h3 className="svm-lead-title">{cur.title}</h3>
+        <p className="svm-text">{cur.description}</p>
+        <span className="svm-tabs-count">{pad(on + 1)} / {pad(list.length)}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Benefits as centred columns split by thin vertical lines. */
+function Centered({ list }) {
+  return (
+    <ul className="svm-center">
+      {list.map((it, i) => (
+        <li key={it.title} data-reveal style={{ '--d': `${(i % 3) * 60}ms` }}>
+          <span className="svm-ico"><Icon name={it.icon} /></span>
+          <h3 className="svm-title">{it.title}</h3>
+          <p className="svm-text">{it.description}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Bento: the first item as a tall dark tile, the rest as light tiles around it. */
+function Bento({ list }) {
+  return (
+    <ul className="svm-bento">
+      {list.map((it, i) => (
+        <li key={it.title} className={i === 0 ? 'is-lead' : ''} data-reveal style={{ '--d': `${(i % 3) * 60}ms` }}>
+          <span className="svm-ico"><Icon name={it.icon} /></span>
+          <div><h3 className={i === 0 ? 'svm-lead-title' : 'svm-title'}>{it.title}</h3><p className="svm-text">{it.description}</p></div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Sections given a layout of their own by name.
+const BY_TITLE = {
+  'AI Technology Ecosystem': 'stack',
+  'Engineering for the Future': 'tabs',
+  'Why Businesses Move to the Cloud': 'centered',
+  'What Our Engineering Enables': 'bento',
+};
+
+const LAYOUTS = { stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
 
 /** Best-fitting layouts for a section, most suitable first. */
 function prefsFor(s) {
@@ -227,7 +289,8 @@ function prefsFor(s) {
 function assignLayouts(sections) {
   const used = new Set();
   return sections.map(s => {
-    if (s.title === 'AI Technology Ecosystem' && !used.has('stack')) { used.add('stack'); return 'stack'; }
+    const named = BY_TITLE[s.title];
+    if (named && !used.has(named)) { used.add(named); return named; }
     const all = [...prefsFor(s), 'grid', 'list2', 'cards', 'lead', 'accordion', 'timeline', 'rows'];
     const pick = all.find(k => !used.has(k)) || all[0];
     used.add(pick);
