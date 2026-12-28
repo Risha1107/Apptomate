@@ -31,10 +31,12 @@
   @media (prefers-reduced-motion: reduce) { .hw-card, .hw-more svg { transition: none; } .hw-card:hover { transform: none; } }
 }
 
-/* Service cards: each outlined in a tertiary colour (red-orange, red-violet, blue-violet, blue-green) */
-.host-with-the-best-root .hw-card { box-shadow: inset 0 0 0 1.5px var(--hw-line, rgba(11, 11, 12, .1)); transition: box-shadow .25s ease-out, transform .2s ease-out; }
-.host-with-the-best-root .hw-card:nth-child(4n+1) { --hw-line: #F2643A; }
-.host-with-the-best-root .hw-card:nth-child(4n+2) { --hw-line: #C2367E; }
-.host-with-the-best-root .hw-card:nth-child(4n+3) { --hw-line: #6A5AE0; }
-.host-with-the-best-root .hw-card:nth-child(4n+4) { --hw-line: #1E9A8A; }
-.host-with-the-best-root .hw-card:hover { box-shadow: inset 0 0 0 2px var(--hw-line), 0 14px 30px -20px var(--hw-line); }
+/* Service cards: each card has its own tertiary colour as a very soft outline and a tinted icon
+   (red-orange, red-violet, blue-violet, blue-green) */
+.host-with-the-best-root .hw-card { box-shadow: inset 0 0 0 1px rgb(var(--hw-rgb, 11 11 12) / .16); transition: box-shadow .25s ease-out, transform .2s ease-out; }
+.host-with-the-best-root .hw-card:nth-child(4n+1) { --hw-rgb: 242 100 58; }
+.host-with-the-best-root .hw-card:nth-child(4n+2) { --hw-rgb: 194 54 126; }
+.host-with-the-best-root .hw-card:nth-child(4n+3) { --hw-rgb: 106 90 224; }
+.host-with-the-best-root .hw-card:nth-child(4n+4) { --hw-rgb: 30 154 138; }
+.host-with-the-best-root .hw-icon { background: rgb(var(--hw-rgb, 255 23 61) / .1); color: rgb(var(--hw-rgb, 255 23 61) / .85); }
+.host-with-the-best-root .hw-card:hover { box-shadow: inset 0 0 0 1px rgb(var(--hw-rgb) / .35), 0 14px 30px -22px rgb(var(--hw-rgb) / .5); }
