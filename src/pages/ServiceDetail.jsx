@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
-import { Btn, Heading, Icon } from '../components/ui.jsx';
+import { Btn, Icon } from '../components/ui.jsx';
 import { casesFor, outcomeOf } from '../lib/cases.js';
 import { CtaBlock } from './Home.jsx';
 
@@ -21,8 +21,8 @@ const pad = n => String(n).padStart(2, '0');
 function Head({ title, intro }) {
   return (
     <div className="svm-head">
-      <Heading text={title} />
-      {intro && <p className="svm-intro">{intro}</p>}
+      <h2 className="fs-title">{title}</h2>
+      {intro && <p className="fs-intro">{intro}</p>}
     </div>
   );
 }

@@ -2027,3 +2027,60 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .svm-prov > li:hover .svm-prov-logo { color: var(--ink); }
 .svm-prov .svm-title { margin-bottom: 2px; }
 @media (max-width: 800px) { .svm-prov { flex-direction: column; } .svm-prov > li + li { border-left: 0; border-top: 1px solid var(--hair); } }
+
+/* Service pages: industry-page type sizes and hover effects */
+.svm-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; margin-bottom: clamp(36px, 4vw, 56px); }
+.svm-title { font-size: 16.5px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.svm-text { font-size: 14px; line-height: 1.6; color: var(--on-light-2); }
+.svm-row-title { font-size: 18.5px; font-weight: 650; letter-spacing: -0.02em; }
+.svm-acc-title { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+.svm-lead-title { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+.svm-step-n, .svm-row-n { font-size: 14px; }
+
+/* Boxed icons that fill red on hover, as on the industry pages */
+.svm-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--rose); color: var(--ember-ink); transition: background .4s, color .4s; }
+.svm-ico svg { width: 22px; height: 22px; }
+.svm-ico--inline { width: 40px; height: 40px; border-radius: 11px; }
+.svm-ico--inline svg { width: 19px; height: 19px; }
+.svm-list2 > li, .svm-acc button { grid-template-columns: 40px minmax(0, 1fr); }
+.svm-acc button { grid-template-columns: 40px minmax(0, 1fr) 18px; }
+.svm-acc-body > div { padding-left: 60px; }
+
+/* Steps and number cards: a red line sweeps across the top and the number lifts */
+.svm-steps li::before { left: 0; right: 0; width: auto; transform: scaleX(.12); transform-origin: left; transition: transform .6s var(--ease); }
+.svm-steps li:hover::before { width: auto; transform: scaleX(1); }
+.svm-step-n { transition: transform .6s var(--ease), color .4s; }
+.svm-steps li:hover .svm-step-n { transform: translateY(-4px); color: var(--ember); }
+.svm-cards > li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.svm-cards > li:hover::before { transform: scaleX(1); }
+.svm-card-n { transition: color .45s, transform .6s var(--ease); }
+.svm-cards > li:hover .svm-card-n { color: var(--ember); transform: translateY(-4px); }
+
+/* Grid and provider cells: soft red tint, a top line and a filled icon */
+.svm-grid > li, .svm-prov > li { position: relative; transition: background .4s; }
+.svm-grid > li::before, .svm-prov > li::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.svm-grid > li:hover, .svm-sec:not(.svm-sec--alt) .svm-grid > li:hover, .svm-prov > li:hover { background: rgba(255, 23, 61, .03); }
+.svm-grid > li:hover::before, .svm-prov > li:hover::before { transform: scaleX(1); }
+.svm-grid > li:hover .svm-ico, .svm-list2 > li:hover .svm-ico, .svm-acc > li:hover .svm-ico, .svm-lead-main:hover .svm-ico { background: var(--ember); color: #fff; }
+
+/* Rows and lists: slide right, number turns red */
+.svm-rows > li, .svm-list2 > li, .svm-lead-list > li { transition: transform .45s var(--ease); }
+.svm-rows > li:hover, .svm-list2 > li:hover, .svm-lead-list > li:hover { transform: translateX(8px); }
+.svm-lead-list > li:hover .svm-title { color: var(--ember-ink); }
+.svm-lead-list .svm-title { transition: color .3s; }
+
+/* Timeline: the number dot fills red */
+.svm-vt-dot { transition: background .4s, color .4s, box-shadow .4s; }
+.svm-vt > li:hover .svm-vt-dot { background: var(--ember); color: #fff; box-shadow: none; }
+
+/* Related work: lift like the industry case cards */
+.svm-case { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.svm-case:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .16), 0 22px 44px -28px rgba(11, 11, 12, .35); }
+.svm-case:hover .svm-more svg { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .svm-rows > li, .svm-list2 > li, .svm-lead-list > li, .svm-case, .svm-step-n, .svm-card-n { transition: none; }
+  .svm-rows > li:hover, .svm-list2 > li:hover, .svm-lead-list > li:hover, .svm-case:hover { transform: none; }
+}
+.svm-head .fs-title { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; color: var(--ink); }
+.svm-head .fs-intro { font-size: 15px; line-height: 1.6; color: var(--on-light-2); max-width: 52ch; }
