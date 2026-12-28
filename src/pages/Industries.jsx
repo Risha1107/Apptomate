@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import FloatingLines from '../rb/FloatingLines/FloatingLines.jsx';
 import { useEffect, useRef } from 'react';
-import { C, img } from '../lib/content.js';
+import { C } from '../lib/content.js';
 import { Btn, Crumb, Icon } from '../components/ui.jsx';
 import { IndustryRich } from './industry/IndustryRich.jsx';
 import { industryData } from '../lib/industryData.js';
@@ -17,12 +18,13 @@ function IndustryHero({ index }) {
   const it = LIST[index];
   const base = C.industries[it.slug].hero;
   const h = it.slug === 'financial-services' ? { ...base, ...FIN.hero } : base;
-  const photo = h.images[0];
   const prev = LIST[(index - 1 + LIST.length) % LIST.length];
   const next = LIST[(index + 1) % LIST.length];
   return (
     <section className="ih" aria-label={h.titleParts.join(' ')}>
-      {photo && <img key={it.slug} className="ih-photo" src={img(photo.src, 2000)} alt="" />}
+      <div className="ih-lines" aria-hidden="true">
+        <FloatingLines linesGradient={['#FF173D', '#7a0a1e']} lineWidth={1.4} enabledWaves={['top', 'middle', 'bottom']} lineCount={10} lineDistance={6} bendStrength={-0.5} interactive />
+      </div>
       <div className="ih-scrim" aria-hidden="true" />
       <div className="wrap ih-inner" key={`t-${it.slug}`}>
         <Crumb current="Industry focus" dark />

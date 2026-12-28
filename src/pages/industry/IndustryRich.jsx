@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import { Btn, Icon, Photo } from '../../components/ui.jsx';
+import { Btn, Icon } from '../../components/ui.jsx';
 import { TechLoop } from '../../components/RbSections.jsx';
-import { C, img } from '../../lib/content.js';
+import { C } from '../../lib/content.js';
 import { casesFor, outcomeOf } from '../../lib/cases.js';
 import { CtaBlock } from '../Home.jsx';
 import { BRAND } from '../../lib/brands.js';
@@ -28,13 +28,12 @@ export function Head({ title, intro, dark }) {
 export function Mission({ S }) {
   return (
     <section className="sec light-3 fs-sec">
-      <div className="wrap fm">
+      <div className="wrap fm fm--text">
         <div className="fm-text" data-reveal>
           <h2 className="fs-title">{S.title}</h2>
           {S.intro && <p className="fs-intro">{S.intro}</p>}
           {S.cta && <Btn to={S.cta.to}>{S.cta.label}</Btn>}
         </div>
-        {S.image && <div className="fm-photo" data-reveal><Photo src={img(S.image.src, 1200)} alt={S.image.alt} /></div>}
       </div>
     </section>
   );
