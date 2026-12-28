@@ -149,7 +149,7 @@ export function BlogIndex() {
   return (
     <>
       <CenterHero page="Blog" title="Insights &" accent="Perspectives" tile="chevron" intro="Thought leadership on engineering, AI, cloud, and modern software delivery from the Apptomate team." />
-      <section className="sec light bl-body">
+      <section className="sec light bl-body bl-index">
         <div className="wrap">
           <div className="bl-filters" role="group" aria-label="Filter articles by topic">
             {topics.map(t => (
@@ -200,7 +200,7 @@ export function SolutionsIndex() {
   return (
     <>
       <CenterHero page="Solutions" title="Accelerate with" accent="Proven Solutions" tile="cubes" intro="Pre-built frameworks, platforms, and accelerators designed to fast-track your technology initiatives with production-ready best practices." />
-      <section className="sec light bl-body">
+      <section className="sec light bl-body sl-index">
         <div className="wrap">
           <ul className="sl-grid">
             {C.solutions.map((p, i) => (

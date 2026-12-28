@@ -1862,3 +1862,14 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .cs-index .cs-card:hover .cs-card-out { background: none; box-shadow: none; }
 .cs-outbox::before, .cs-index .cs-card-out::before { display: none; }
 .cs-outbox { border-radius: 0; background: none; box-shadow: none; }
+
+/* Blog and Solutions: same minimal chips as Case Studies */
+.bl-index .bl-card-topic, .sl-index .sl-pill { align-self: flex-start; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13px; font-weight: 500; color: var(--ember-ink); }
+.sl-index .sl-card--ink .sl-pill { background: none; color: #ff8a9c; }
+.bl-index .bl-feature-label { padding: 0; border-radius: 0; background: none; font-weight: 500; color: var(--ember-ink); }
+.bl-index .bl-feature-tags li, .sl-index .sl-tags li { padding: 4px 9px; border-radius: 4px; font-size: 12.5px; font-weight: 400; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .12); }
+.sl-index .sl-card--ink .sl-tags li { color: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+/* Solutions' covered points: plain check marks, no tinted circles */
+.sl-index .sl-points svg { width: 16px; height: 16px; padding: 0; border-radius: 0; background: none; color: var(--ember); }
+.sl-index .sl-card--ink .sl-points svg { background: none; color: #ff8a9c; }
+.sl-index .sl-points li { font-weight: 400; }
