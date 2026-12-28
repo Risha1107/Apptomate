@@ -1846,13 +1846,6 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .fm--text .fs-title { font-size: clamp(32px, 3.6vw, 48px); }
 
 /* Case Studies: clean, minimal chips and outcomes */
-/* Filters: plain text tabs on one hairline, the selected tab underlined */
-.cs-index .bl-filters { display: flex; gap: 28px; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--hair); }
-.cs-index .bl-filter { position: relative; height: 44px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; color: rgba(11, 11, 12, .55); transition: color .25s var(--ease); }
-.cs-index .bl-filter::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform .3s var(--ease); }
-.cs-index .bl-filter:hover { color: var(--ink); background: none; box-shadow: none; }
-.cs-index .bl-filter.is-on { color: var(--ink); background: none; }
-.cs-index .bl-filter.is-on::after { transform: scaleX(1); }
 /* Chips: plain small text, no fill or border */
 .cs-index .cs-chip { padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13px; font-weight: 500; color: var(--ember-ink); }
 .cs-index .cs-pills span, .cs-index .bl-feature-tags li { border-radius: 4px; padding: 4px 9px; font-size: 12.5px; }
@@ -1865,7 +1858,6 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .cs-outbox .cs-out { margin: 0; }
 .cs-index .cs-card-out { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--hair); background: none; font-size: 13.5px; line-height: 1.55; }
 .cs-index .cs-card-out p { margin: 0; color: var(--ink); }
-@media (max-width: 700px) { .cs-index .bl-filters { overflow-x: auto; flex-wrap: nowrap; } .cs-index .bl-filter { flex: none; } }
 .cs-index .cs-card-out { border-radius: 0; box-shadow: none; }
 .cs-index .cs-card:hover .cs-card-out { background: none; box-shadow: none; }
 .cs-outbox::before, .cs-index .cs-card-out::before { display: none; }
