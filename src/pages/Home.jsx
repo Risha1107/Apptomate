@@ -274,11 +274,7 @@ function CaseCard({ s, i }) {
         <span className="bl-card-topic sl-pill">{cs?.industry || 'Case study'}</span>
         <h3 className="sl-title cc-sl-title">{s.title}</h3>
         <p className="sl-sum">{s.summary}</p>
-        {outcome && (
-          <ul className="sl-points">
-            <li><Check size={16} strokeWidth={2.4} aria-hidden="true" />{outcome}</li>
-          </ul>
-        )}
+        {outcome && <div className="cc-out"><b>The outcome</b><p>{outcome}</p></div>}
         {cs?.tags && <ul className="sl-tags">{cs.tags.slice(0, 3).map(x => <li key={x}>{x}</li>)}</ul>}
         <span className="bl-more">Read case study<span className="bl-more-ico" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={2.2} /></span></span>
       </a>

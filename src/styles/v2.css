@@ -1873,3 +1873,15 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .sl-index .sl-points svg { width: 16px; height: 16px; padding: 0; border-radius: 0; background: none; color: var(--ember); }
 .sl-index .sl-card--ink .sl-points svg { background: none; color: #ff8a9c; }
 .sl-index .sl-points li { font-weight: 400; }
+
+/* Home Real-World Impact: same minimal chips and outcome as Case Studies */
+.cc-sl .sl-pill { align-self: flex-start; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13px; font-weight: 500; color: var(--ember-ink); }
+.cc-sl.sl-card--ink .sl-pill { background: none; color: #ff8a9c; }
+.cc-sl .sl-tags li { padding: 4px 9px; border-radius: 4px; font-size: 12.5px; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .12); }
+.cc-sl.sl-card--ink .sl-tags li { color: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.cc-out { position: relative; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--hair); font-size: 13.5px; line-height: 1.55; }
+.cc-out b { display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 500; color: rgba(11, 11, 12, .5); }
+.cc-out p { margin: 0; color: var(--ink); }
+.sl-card--ink .cc-out { border-color: rgba(255, 255, 255, .14); }
+.sl-card--ink .cc-out b { color: rgba(255, 255, 255, .5); }
+.sl-card--ink .cc-out p { color: #fff; }
