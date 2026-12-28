@@ -2156,3 +2156,13 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .svm-bento { grid-auto-rows: auto; }
 .svm-bento > li { min-height: 200px; }
 .svm-bento > li:nth-child(6):last-child { min-height: 0; padding-block: 24px; }
+
+/* Service pages: numbered markers instead of icons (icons stay on the featured cards only) */
+.svm-mark { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px; font-size: 13px; font-weight: 600; color: var(--ember-ink); font-variant-numeric: tabular-nums; }
+.svm-mark::after { content: ""; width: 24px; height: 1px; background: rgba(255, 23, 61, .45); transition: width .5s var(--ease); }
+.svm-grid > li:hover .svm-mark::after, .svm-bento > li:hover .svm-mark::after { width: 56px; }
+.svm-bento .svm-mark { margin-bottom: 0; }
+.svm-idx { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .14); font-size: 12.5px; font-weight: 600; color: var(--ember-ink); font-variant-numeric: tabular-nums; transition: background .4s, color .4s, box-shadow .4s; }
+.svm-list2 > li:hover .svm-idx, .svm-acc > li:hover .svm-idx, .svm-acc > li.is-open .svm-idx, .svm-stack > ul > li:hover .svm-idx { background: var(--ember); color: #fff; box-shadow: none; }
+.svm-num { display: block; margin-bottom: 18px; font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.2px rgba(200, 16, 46, .45); font-variant-numeric: tabular-nums; transition: color .45s, -webkit-text-stroke-color .45s, transform .6s var(--ease); }
+.svm-center > li:hover .svm-num { color: var(--ember); -webkit-text-stroke-color: var(--ember); transform: translateY(-4px); }

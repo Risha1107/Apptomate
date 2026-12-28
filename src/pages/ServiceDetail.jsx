@@ -67,7 +67,7 @@ function Grid({ list }) {
     <ul className={`svm-grid svm-grid--${cols}`}>
       {list.map((it, i) => (
         <li key={it.title} data-reveal style={{ '--d': `${(i % cols) * 60}ms` }}>
-          <span className="svm-ico"><Icon name={it.icon} /></span>
+          <span className="svm-mark" aria-hidden="true">{pad(i + 1)}</span>
           <h3 className="svm-title">{it.title}</h3>
           <p className="svm-text">{it.description}</p>
         </li>
@@ -98,7 +98,7 @@ function List2({ list }) {
     <ul className="svm-list2">
       {list.map((it, i) => (
         <li key={it.title} data-reveal style={{ '--d': `${(i % 2) * 60}ms` }}>
-          <span className="svm-ico svm-ico--inline"><Icon name={it.icon} /></span>
+          <span className="svm-idx" aria-hidden="true">{pad(i + 1)}</span>
           <div><h3 className="svm-title">{it.title}</h3><p className="svm-text">{it.description}</p></div>
         </li>
       ))}
@@ -151,7 +151,7 @@ function Accordion({ list }) {
       {list.map((it, i) => (
         <li key={it.title} className={open === i ? 'is-open' : ''} onMouseEnter={() => setOpen(i)}>
           <button type="button" aria-expanded={open === i} onClick={() => setOpen(i)}>
-            <span className="svm-ico svm-ico--inline"><Icon name={it.icon} /></span>
+            <span className="svm-idx" aria-hidden="true">{pad(i + 1)}</span>
             <span className="svm-acc-title">{it.title}</span>
             <Plus className="svm-acc-plus" size={18} aria-hidden="true" />
           </button>
@@ -200,7 +200,7 @@ function Stack({ list }) {
           return (
             <li key={it.title} data-reveal style={{ '--d': `${i * 50}ms` }}>
               <div className="svm-stack-layer">
-                <span className="svm-ico svm-ico--inline"><Icon name={it.icon} /></span>
+                <span className="svm-idx" aria-hidden="true">{pad(i + 1)}</span>
                 <div><h3 className="svm-title">{it.title}</h3>{use && <p className="svm-stack-use">{use[0].toUpperCase() + use.slice(1)}</p>}</div>
               </div>
               <ul className="svm-stack-tags">{names.map(n => <li key={n}>{n}</li>)}</ul>
@@ -243,7 +243,7 @@ function Centered({ list }) {
     <ul className="svm-center">
       {list.map((it, i) => (
         <li key={it.title} data-reveal style={{ '--d': `${(i % 3) * 60}ms` }}>
-          <span className="svm-ico"><Icon name={it.icon} /></span>
+          <span className="svm-num" aria-hidden="true">{pad(i + 1)}</span>
           <h3 className="svm-title">{it.title}</h3>
           <p className="svm-text">{it.description}</p>
         </li>
@@ -258,7 +258,7 @@ function Bento({ list }) {
     <ul className="svm-bento">
       {list.map((it, i) => (
         <li key={it.title} className={i === 0 ? 'is-lead' : ''} data-reveal style={{ '--d': `${(i % 3) * 60}ms` }}>
-          <span className="svm-ico"><Icon name={it.icon} /></span>
+          {i === 0 ? <span className="svm-ico"><Icon name={it.icon} /></span> : <span className="svm-mark" aria-hidden="true">{pad(i + 1)}</span>}
           <div><h3 className={i === 0 ? 'svm-lead-title' : 'svm-title'}>{it.title}</h3><p className="svm-text">{it.description}</p></div>
         </li>
       ))}
