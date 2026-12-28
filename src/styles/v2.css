@@ -1885,3 +1885,12 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .sl-card--ink .cc-out { border-color: rgba(255, 255, 255, .14); }
 .sl-card--ink .cc-out b { color: rgba(255, 255, 255, .5); }
 .sl-card--ink .cc-out p { color: #fff; }
+
+/* Trusted by: soft off-white with a faint dot grid that fades out at the edges, and each logo row on a thin rule */
+.sec--clients { position: relative; isolation: isolate; background: #fbfaf9; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.sec--clients::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(11, 11, 12, .14) 1px, transparent 1.2px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 20%, transparent 80%); }
+.sec--clients .logo-rows { gap: 0; }
+.sec--clients .logo-rows > * { padding: 22px 0; border-top: 1px dashed rgba(11, 11, 12, .1); }
+.sec--clients .logo-rows > *:last-child { border-bottom: 1px dashed rgba(11, 11, 12, .1); }

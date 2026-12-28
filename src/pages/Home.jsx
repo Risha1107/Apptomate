@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* Clients */}
-      <section className="sec light-2">
+      <section className="sec light-2 sec--clients">
         <div className="wrap">
           <SectionHead variant="center" eyebrow="Our Clients" title="Trusted by Innovative Organizations" intro="We partner with forward-thinking companies across industries to deliver transformative digital solutions." />
         </div>
