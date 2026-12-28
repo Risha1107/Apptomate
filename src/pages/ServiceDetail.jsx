@@ -177,7 +177,42 @@ function Timeline({ list }) {
   );
 }
 
-const LAYOUTS = { providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
+// Product names written in lowercase on purpose.
+const KEEP_CASE = new Set(['scikit-learn']);
+
+/** Splits "A, B, and C for purpose." into the named technologies and what they are for. */
+function techOf(text) {
+  const clean = text.replace(/\.$/, '');
+  const at = clean.indexOf(' for ');
+  const names = at > -1 ? clean.slice(0, at) : clean;
+  const use = at > -1 ? clean.slice(at + 1) : '';
+  return { names: names.split(/,\s*(?:and\s+)?/).map(x => x.trim()).filter(Boolean).map(x => (KEEP_CASE.has(x) ? x : x[0].toUpperCase() + x.slice(1))), use };
+}
+
+/** A technology stack sheet: each layer on its own row with the named technologies as tags. */
+function Stack({ list }) {
+  return (
+    <div className="svm-stack">
+      <div className="svm-stack-head" aria-hidden="true"><span>Layer</span><span>Technologies</span></div>
+      <ul>
+        {list.map((it, i) => {
+          const { names, use } = techOf(it.description);
+          return (
+            <li key={it.title} data-reveal style={{ '--d': `${i * 50}ms` }}>
+              <div className="svm-stack-layer">
+                <span className="svm-ico svm-ico--inline"><Icon name={it.icon} /></span>
+                <div><h3 className="svm-title">{it.title}</h3>{use && <p className="svm-stack-use">{use[0].toUpperCase() + use.slice(1)}</p>}</div>
+              </div>
+              <ul className="svm-stack-tags">{names.map(n => <li key={n}>{n}</li>)}</ul>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+const LAYOUTS = { stack: Stack,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
 
 /** Best-fitting layouts for a section, most suitable first. */
 function prefsFor(s) {
@@ -192,6 +227,7 @@ function prefsFor(s) {
 function assignLayouts(sections) {
   const used = new Set();
   return sections.map(s => {
+    if (s.title === 'AI Technology Ecosystem' && !used.has('stack')) { used.add('stack'); return 'stack'; }
     const all = [...prefsFor(s), 'grid', 'list2', 'cards', 'lead', 'accordion', 'timeline', 'rows'];
     const pick = all.find(k => !used.has(k)) || all[0];
     used.add(pick);

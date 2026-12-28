@@ -2084,3 +2084,24 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 }
 .svm-head .fs-title { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; color: var(--ink); }
 .svm-head .fs-intro { font-size: 15px; line-height: 1.6; color: var(--on-light-2); max-width: 52ch; }
+
+/* Technology ecosystem: a stack sheet of layers and named technologies */
+.svm-stack { border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; }
+.svm-stack-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; padding: 14px 28px; border-bottom: 1px solid var(--hair); background: #fafaf9; font-size: 12.5px; font-weight: 500; color: rgba(11, 11, 12, .5); }
+.svm-stack > ul { margin: 0; padding: 0; list-style: none; }
+.svm-stack > ul > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: center; padding: 22px 28px; border-bottom: 1px solid var(--hair); transition: background .4s; }
+.svm-stack > ul > li:last-child { border-bottom: 0; }
+.svm-stack > ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ember); transform: scaleY(0); transition: transform .45s var(--ease); }
+.svm-stack > ul > li:hover { background: rgba(255, 23, 61, .03); }
+.svm-stack > ul > li:hover::before { transform: scaleY(1); }
+.svm-stack > ul > li:hover .svm-ico { background: var(--ember); color: #fff; }
+.svm-stack-layer { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: center; }
+.svm-stack-layer .svm-title { margin: 0; }
+.svm-stack-use { margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--on-light-2); }
+.svm-stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.svm-stack-tags li { padding: 6px 12px; border-radius: 6px; font-size: 13.5px; font-weight: 500; color: var(--ink); background: #fafaf9; box-shadow: inset 0 0 0 1px var(--hair); transition: box-shadow .3s, background .3s; }
+.svm-stack > ul > li:hover .svm-stack-tags li { background: #fff; box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .18); }
+@media (max-width: 800px) {
+  .svm-stack-head { display: none; }
+  .svm-stack > ul > li { grid-template-columns: 1fr; gap: 14px; }
+}
