@@ -63,7 +63,7 @@ export function CaseStudiesIndex() {
   return (
     <>
       <CenterHero page="Case Studies" title="Real Results." accent="Real Impact." tile="hex" intro="Explore how Apptomate has helped organizations across industries solve complex technology challenges and drive meaningful business outcomes." />
-      <section className="sec light bl-body">
+      <section className="sec light bl-body cs-index">
         <div className="wrap">
           <div className="bl-filters" role="group" aria-label="Filter case studies by service">
             {topics.map(t => (
@@ -80,7 +80,7 @@ export function CaseStudiesIndex() {
                 <p className="bl-meta cs-meta">{lead.readTime}<span aria-hidden="true">·</span>{lead.date}</p>
               </div>
               <div className="cs-feature-side">
-                {leadOut && (<><span className="cs-out-k">The outcome</span><p className="cs-out">{leadOut}</p></>)}
+                {leadOut && (<div className="cs-outbox"><span className="cs-out-k"><span className="cs-out-ico" aria-hidden="true"><Check size={12} strokeWidth={3} /></span>The outcome</span><p className="cs-out">{leadOut}</p></div>)}
                 <ul className="bl-feature-tags">{lead.tags.map(x => <li key={x}>{x}</li>)}</ul>
                 <BlogMore label="Read case study" />
               </div>
@@ -91,11 +91,11 @@ export function CaseStudiesIndex() {
               {rest.map((p, i) => (
                 <li key={p.slug} data-reveal style={{ '--d': `${(i % 3) * 70}ms` }}>
                   <a className="bl-card cs-card" href={`#/case-studies/${p.slug}`}>
-                    <span className="bl-card-topic">{p.industry}</span>
+                    <span className="bl-card-topic cs-chip">{p.industry}</span>
                     <p className="bl-meta">{p.service}<span aria-hidden="true">·</span>{p.readTime}</p>
                     <h3 className="bl-card-title">{p.title}</h3>
                     <p className="bl-sum">{p.summary}</p>
-                    {outcomeOf(p) && <p className="cs-card-out"><b>The outcome</b>{outcomeOf(p)}</p>}
+                    {outcomeOf(p) && <div className="cs-card-out"><b><span className="cs-out-ico" aria-hidden="true"><Check size={12} strokeWidth={3} /></span>The outcome</b><p>{outcomeOf(p)}</p></div>}
                     <BlogMore label="Read case study" />
                   </a>
                 </li>
