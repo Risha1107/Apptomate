@@ -1845,26 +1845,28 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .fm--text .fm-text { max-width: 780px; }
 .fm--text .fs-title { font-size: clamp(32px, 3.6vw, 48px); }
 
-/* Case Studies: new chips and outcome cards */
-/* Filter chips: one hairline track, the selected chip a solid ink tab */
-.cs-index .bl-filters { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
-.cs-index .bl-filter { height: 36px; padding: 0 16px; border-radius: 8px; background: transparent; box-shadow: none; font-size: 14px; transition: background-color .25s var(--ease), color .25s var(--ease); }
-.cs-index .bl-filter:hover { background: rgba(11, 11, 12, .05); box-shadow: none; }
-.cs-index .bl-filter.is-on { background: var(--ink); color: #fff; }
-/* Industry chip: square tag with a red dot, no fill */
-.cs-index .cs-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 12.5px; box-shadow: inset 0 0 0 1px var(--hair); }
-.cs-index .cs-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }
-/* Featured pills and tags: square tags */
-.cs-index .cs-pills span, .cs-index .bl-feature-tags li { border-radius: 6px; padding: 5px 10px; font-size: 12.5px; }
-.cs-index .bl-feature-tags li { background: #fff; box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .08); }
-/* Outcome: white card with a red edge and a check mark */
-.cs-out-ico { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ember); color: #fff; flex: none; }
-.cs-outbox { position: relative; margin: 0 0 24px; padding: 20px 22px 20px 24px; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px -22px rgba(11, 11, 12, .35); overflow: hidden; }
-.cs-outbox::before, .cs-card-out::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ember); }
-.cs-outbox .cs-out-k, .cs-card-out b { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+/* Case Studies: clean, minimal chips and outcomes */
+/* Filters: plain text tabs on one hairline, the selected tab underlined */
+.cs-index .bl-filters { display: flex; gap: 28px; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--hair); }
+.cs-index .bl-filter { position: relative; height: 44px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; color: rgba(11, 11, 12, .55); transition: color .25s var(--ease); }
+.cs-index .bl-filter::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform .3s var(--ease); }
+.cs-index .bl-filter:hover { color: var(--ink); background: none; box-shadow: none; }
+.cs-index .bl-filter.is-on { color: var(--ink); background: none; }
+.cs-index .bl-filter.is-on::after { transform: scaleX(1); }
+/* Chips: plain small text, no fill or border */
+.cs-index .cs-chip { padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13px; font-weight: 500; color: var(--ember-ink); }
+.cs-index .cs-pills span, .cs-index .bl-feature-tags li { border-radius: 4px; padding: 4px 9px; font-size: 12.5px; }
+.cs-index .cs-pills span:first-child { background: none; color: var(--ember); padding-left: 0; box-shadow: none; }
+.cs-index .bl-feature-tags li { background: none; box-shadow: inset 0 0 0 1px rgba(11, 11, 12, .12); }
+/* Outcome: a hairline, a small label, the result */
+.cs-out-ico { display: none; }
+.cs-outbox { margin: 0 0 24px; padding: 0 0 20px; border-bottom: 1px solid rgba(11, 11, 12, .1); }
+.cs-outbox .cs-out-k, .cs-card-out b { display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 500; color: rgba(11, 11, 12, .5); }
 .cs-outbox .cs-out { margin: 0; }
-.cs-index .cs-card-out { position: relative; margin: 20px 0 0; padding: 16px 18px 16px 20px; border-radius: 12px; background: #fafafa; box-shadow: inset 0 0 0 1px var(--hair); font-size: 13.5px; line-height: 1.55; color: var(--ink); }
-.cs-index .cs-card-out p { margin: 0; color: rgba(11, 11, 12, .78); }
-.cs-index .cs-card:hover .cs-card-out { background: #fff5f6; box-shadow: inset 0 0 0 1px rgba(255, 23, 61, .18); }
-.cs-index .cs-card-out { transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
-@media (max-width: 700px) { .cs-index .bl-filters { display: flex; flex-wrap: wrap; } }
+.cs-index .cs-card-out { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--hair); background: none; font-size: 13.5px; line-height: 1.55; }
+.cs-index .cs-card-out p { margin: 0; color: var(--ink); }
+@media (max-width: 700px) { .cs-index .bl-filters { overflow-x: auto; flex-wrap: nowrap; } .cs-index .bl-filter { flex: none; } }
+.cs-index .cs-card-out { border-radius: 0; box-shadow: none; }
+.cs-index .cs-card:hover .cs-card-out { background: none; box-shadow: none; }
+.cs-outbox::before, .cs-index .cs-card-out::before { display: none; }
+.cs-outbox { border-radius: 0; background: none; box-shadow: none; }
