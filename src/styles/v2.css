@@ -1606,7 +1606,7 @@ body:has(.scene) .site-footer { --page-end: var(--ink-2); }
 .sl-points li { font-size: 14px; }
 
 /* Case Studies filters stay centred (Blog's stay left) */
-.bl-filters[aria-label="Filter case studies by service"] { justify-content: center; }
+.bl-filters[aria-label="Filter case studies by service"] { justify-content: flex-start; }
 
 /* About page: a smaller type scale throughout (scoped by the About-only story section) */
 body:has(.ast) .vh-title { font-size: clamp(32px, 4.4vw, 62px); }
