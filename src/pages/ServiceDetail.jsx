@@ -1,7 +1,8 @@
 import { SiGooglecloud } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa6';
 import { VscAzure } from 'react-icons/vsc';
-import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Heading, Icon } from '../components/ui.jsx';
@@ -77,14 +78,13 @@ function Grid({ list }) {
 
 function Providers({ list }) {
   return (
-    <ul className="svm-grid svm-grid--3 svm-prov">
+    <ul className="svm-prov">
       {list.map(p => {
         const I = PROVIDER_ICON[p.logo];
         return (
           <li key={p.name} data-reveal>
             <span className="svm-prov-logo">{I && <I aria-hidden="true" />}</span>
-            <h3 className="svm-title">{p.name}</h3>
-            <p className="svm-text">{p.short}</p>
+            <div><h3 className="svm-title">{p.name}</h3><p className="svm-text">{p.short}</p></div>
           </li>
         );
       })}
@@ -92,13 +92,111 @@ function Providers({ list }) {
   );
 }
 
-function Body({ s }) {
-  const list = items(s);
-  const first = list[0] || {};
-  if (s.blocks.some(b => b.type === 'cloudLogos') || first.logo) return <Providers list={list} />;
-  if (first.layer || first.stage || first.step) return <Steps list={list} />;
-  if (first.image || first.tags || first.gradient) return <Rows list={list} />;
-  return <Grid list={list} />;
+/** Two-column list: icon beside title and text, separated by thin lines. */
+function List2({ list }) {
+  return (
+    <ul className="svm-list2">
+      {list.map((it, i) => (
+        <li key={it.title} data-reveal style={{ '--d': `${(i % 2) * 60}ms` }}>
+          <span className="svm-ico svm-ico--inline"><Icon name={it.icon} /></span>
+          <div><h3 className="svm-title">{it.title}</h3><p className="svm-text">{it.description}</p></div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Lead item set large on the left, the rest as a compact list on the right. */
+function Lead({ list }) {
+  const [first, ...rest] = list;
+  return (
+    <div className="svm-lead">
+      <div className="svm-lead-main" data-reveal>
+        <span className="svm-ico"><Icon name={first.icon} /></span>
+        <h3 className="svm-lead-title">{first.title}</h3>
+        <p className="svm-text">{first.description}</p>
+      </div>
+      <ul className="svm-lead-list">
+        {rest.map((it, i) => (
+          <li key={it.title} data-reveal style={{ '--d': `${i * 50}ms` }}>
+            <h3 className="svm-title">{it.title}</h3>
+            <p className="svm-text">{it.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Soft cards with a large faint number in the corner. */
+function Cards({ list }) {
+  return (
+    <ul className="svm-cards">
+      {list.map((it, i) => (
+        <li key={it.title} data-reveal style={{ '--d': `${(i % 3) * 60}ms` }}>
+          <span className="svm-card-n" aria-hidden="true">{pad(i + 1)}</span>
+          <h3 className="svm-title">{it.title}</h3>
+          <p className="svm-text">{it.description}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Accordion rows: one open at a time, opening on hover or click. */
+function Accordion({ list }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <ul className="svm-acc">
+      {list.map((it, i) => (
+        <li key={it.title} className={open === i ? 'is-open' : ''} onMouseEnter={() => setOpen(i)}>
+          <button type="button" aria-expanded={open === i} onClick={() => setOpen(i)}>
+            <span className="svm-ico svm-ico--inline"><Icon name={it.icon} /></span>
+            <span className="svm-acc-title">{it.title}</span>
+            <Plus className="svm-acc-plus" size={18} aria-hidden="true" />
+          </button>
+          <div className="svm-acc-body"><div><p className="svm-text">{it.description}</p>
+            {it.tags?.length > 0 && <ul className="svm-tags">{it.tags.map(x => <li key={x}>{x}</li>)}</ul>}</div></div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Vertical timeline: a thin line with numbered stops. */
+function Timeline({ list }) {
+  return (
+    <ol className="svm-vt">
+      {list.map((it, i) => (
+        <li key={it.title} data-reveal style={{ '--d': `${i * 60}ms` }}>
+          <span className="svm-vt-dot">{pad(i + 1)}</span>
+          <div><h3 className="svm-title">{it.title}</h3><p className="svm-text">{it.description}</p></div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const LAYOUTS = { providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
+
+/** Best-fitting layouts for a section, most suitable first. */
+function prefsFor(s) {
+  const first = items(s)[0] || {};
+  if (s.blocks.some(b => b.type === 'cloudLogos') || first.logo) return ['providers'];
+  if (first.layer || first.stage || first.step) return ['steps', 'timeline', 'cards'];
+  if (first.image || first.tags || first.gradient) return ['rows', 'accordion', 'lead'];
+  return ['grid', 'list2', 'lead', 'cards', 'accordion', 'timeline'];
+}
+
+/** Gives each section of a page its own layout: no two sections on one page share one. */
+function assignLayouts(sections) {
+  const used = new Set();
+  return sections.map(s => {
+    const all = [...prefsFor(s), 'grid', 'list2', 'cards', 'lead', 'accordion', 'timeline', 'rows'];
+    const pick = all.find(k => !used.has(k)) || all[0];
+    used.add(pick);
+    return pick;
+  });
 }
 
 /** Related case studies without photos, in the same minimal card style as the Case Studies page. */
@@ -129,6 +227,7 @@ function Work({ cases }) {
 export default function ServiceDetail({ slug }) {
   const P = C.services[slug];
   const h = P.hero;
+  const layouts = assignLayouts(P.sections);
   return (
     <>
       <Hero
@@ -143,11 +242,12 @@ export default function ServiceDetail({ slug }) {
       />
       {P.sections.map((s, i) => {
         const cta = ctaOf(s);
+        const Body = LAYOUTS[layouts[i]];
         return (
           <section key={s.title} className={`sec svm-sec ${i % 2 ? 'svm-sec--alt' : ''}`}>
             <div className="wrap">
               <Head title={s.title} intro={s.intro} />
-              <Body s={s} />
+              <Body list={items(s)} />
               {cta && <div className="svm-cta"><Btn to={cta.to} variant="ghost">{cta.label}</Btn></div>}
             </div>
           </section>
