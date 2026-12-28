@@ -1840,10 +1840,7 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 @media (max-width: 640px) { .fn--four { grid-template-columns: 1fr; } }
 /* Tabbed program sections (AI journey) */
 .cp-sec { background: linear-gradient(#f6f3f2, #fff 50%, #fff); border-top: 1px solid #ece7e5; border-bottom: 1px solid #ece7e5; }
-/* Industry screens without photos: animated red lines in the hero, text-only mission */
-.ih { min-height: max(600px, 88svh); background: #0b0b0c; }
-.ih-lines { position: absolute; inset: 0; z-index: -2; opacity: .85; }
-.ih-scrim { background: linear-gradient(180deg, rgba(11,11,12,.2), rgba(11,11,12,.35) 55%, rgba(11,11,12,.85)) !important; }
+/* Industry screens: photo only in the hero; text-only mission */
 .fm--text { grid-template-columns: minmax(0, 1fr); }
 .fm--text .fm-text { max-width: 780px; }
 .fm--text .fs-title { font-size: clamp(32px, 3.6vw, 48px); }
