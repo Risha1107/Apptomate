@@ -1,7 +1,7 @@
 import SunriseScene from '../components/SunriseScene.jsx';
 import { useEffect, useRef, useState } from 'react';
-import CapabilityStories from '../sections/capability-stories/App.jsx';
-import '../sections/capability-stories/style.css';
+import CapabilityProgram from '../sections/capability-program/App.jsx';
+import '../sections/capability-program/style.css';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { C, clientLogoSvg } from '../lib/content.js';
@@ -52,22 +52,22 @@ export default function Home() {
       />
 
       {/* What we do */}
-      <section className="sec light sec--grid">
-        <FrameRule className="frame-rule--top" />
-        <FrameRule className="frame-rule--bottom" />
+      <section className="sec light cp-sec">
         <div className="wrap">
-          <SectionHead variant="center" eyebrow="What We Do" title="Our Capabilities" intro="End-to-end technology services that transform your business and keep it growing." />
-          <FrameRule className="frame-rule--mid" />
-          <div className="capability-stories-root">
-            <CapabilityStories items={H.capabilities.map(c => ({
-              title: c.title,
-              sub: CAP_SUB[c.title],
-              text: CAP_COPY[c.title] || c.description,
-              icon: c.icon,
-              services: c.items,
-              href: '#' + (SERVICE_PATH[c.title] || '/services'),
-              background: CAP_BG[c.title],
-            }))} />
+          <div className="capability-program-root">
+            <CapabilityProgram
+              eyebrow="What We Do"
+              title="Our Capabilities"
+              intro="End-to-end technology services that transform your business and keep it growing."
+              items={H.capabilities.map(c => ({
+                title: c.title,
+                sub: CAP_SUB[c.title],
+                text: CAP_COPY[c.title] || c.description,
+                services: c.items,
+                to: SERVICE_PATH[c.title] || '/services',
+                image: CAP_BG[c.title],
+              }))}
+            />
           </div>
         </div>
       </section>
@@ -148,16 +148,6 @@ const OUTCOME_COPY = {
   'Drive operational efficiency': 'Cut manual effort and run operations leaner.',
 };
 const sentence = s => s.charAt(0).toUpperCase() + s.slice(1);
-
-/** A full-width hairline with small + marks where it crosses the section's two vertical guide lines. */
-function FrameRule({ className = '' }) {
-  return (
-    <div className={`frame-rule ${className}`} aria-hidden="true">
-      <i className="frame-cross frame-cross--l" />
-      <i className="frame-cross frame-cross--r" />
-    </div>
-  );
-}
 
 // Short subtitle per capability, drawn from its description.
 // Background photos for the capability cards: each service page's own Unsplash photo.
