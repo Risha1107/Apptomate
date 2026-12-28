@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Motif from './Motif.jsx';
 import { Icon } from '../../components/ui.jsx';
 
 /* Expanding capability cards, adapted from the 21st.dev "Customer stories" section (fireworks.ai capture):
@@ -52,7 +51,8 @@ function CapCard({ item, index, active, onActivate, tabRef, panelWidth, mobile }
   }, [active]);
   return (
     <article ref={card} className={`cs-card ${active ? 'is-active' : ''} ${present ? 'has-content' : ''}`} style={active && minimumHeight ? { minHeight: `max(${minimumHeight}px, var(--open-min))` } : undefined} onMouseEnter={onActivate}>
-      <Motif name={item.title} />
+      <img className="cs-bg" src={item.background} alt="" loading="lazy" />
+      <div className="cs-tint" aria-hidden="true" />
       <div className="cs-shade" aria-hidden="true" />
       <div className="cs-glass" aria-hidden="true" />
       <div ref={inner} className="cs-inner">

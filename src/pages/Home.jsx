@@ -160,12 +160,12 @@ function FrameRule({ className = '' }) {
 }
 
 // Short subtitle per capability, drawn from its description.
-// Background photos for the capability cards: each service page's own Unsplash photo.
+// Background photos for the capability cards: people at work in each capability.
 const CAP_BG = {
-  'Digital Engineering': 'https://images.unsplash.com/photo-1550623626-4e48700420d8?auto=format&fit=crop&w=1400&q=80',
-  'Artificial Intelligence': 'https://images.unsplash.com/photo-1678845536613-5cf0ec5245cd?auto=format&fit=crop&w=1400&q=80',
-  Cloud: 'https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=1400&q=80',
-  Engineering: 'https://images.unsplash.com/photo-1760548425425-e42e77fa38f1?auto=format&fit=crop&w=1400&q=80',
+  'Digital Engineering': 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
+  'Artificial Intelligence': 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80',
+  Cloud: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1400&q=80',
+  Engineering: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80',
 };
 const CAP_SUB = {
   'Digital Engineering': 'From strategy to delivery',
