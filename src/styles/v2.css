@@ -2327,3 +2327,30 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 }
 @keyframes deRunV { from { top: -40%; } 60%, to { top: 100%; } }
 @media (prefers-reduced-motion: reduce) { .de-chain.is-on .de-chain-link::before { animation: none; opacity: 0; } }
+
+/* AI Business Impact: hub diagram with the outcomes list */
+.ai-hub-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.ai-hub-svg { width: 100%; max-width: 440px; justify-self: center; overflow: visible; }
+.ai-hub-ring { fill: none; stroke: rgba(17, 17, 17, .08); stroke-width: 1; }
+.ai-hub-ring--dash { stroke: rgba(255, 23, 61, .25); stroke-dasharray: 3 6; transform-origin: 200px 200px; animation: aiSpin 60s linear infinite; }
+@keyframes aiSpin { to { transform: rotate(360deg); } }
+.ai-hub-spoke { stroke: rgba(17, 17, 17, .1); stroke-width: 1.5; transition: stroke .35s var(--ease), stroke-width .35s var(--ease); }
+.ai-hub-spoke.is-on { stroke: var(--ember); stroke-width: 2.5; }
+.ai-hub-core { fill: var(--ember); filter: drop-shadow(0 10px 24px rgba(255, 23, 61, .35)); }
+.ai-hub-core-t { fill: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.ai-hub-node { cursor: pointer; }
+.ai-hub-node circle { fill: #fff; stroke: rgba(17, 17, 17, .12); stroke-width: 1; transition: fill .35s var(--ease), stroke .35s var(--ease); }
+.ai-hub-node text { fill: var(--on-light-2); font-size: 12px; font-weight: 600; transition: fill .35s var(--ease); }
+.ai-hub-node.is-on circle { fill: var(--ink); stroke: var(--ink); }
+.ai-hub-node.is-on text { fill: #fff; }
+.ai-hub-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ai-hub-list button { width: 100%; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; padding: 18px 0 18px 20px; border: 0; border-left: 2px solid rgba(17, 17, 17, .08); background: none; font: inherit; text-align: left; cursor: pointer; transition: border-color .3s var(--ease), padding-left .3s var(--ease); }
+.ai-hub-list button.is-on { border-left-color: var(--ember); padding-left: 28px; }
+.ai-hub-n { font-size: 13px; font-weight: 600; color: var(--on-light-2); padding-top: 3px; transition: color .3s var(--ease); }
+.ai-hub-list button.is-on .ai-hub-n { color: var(--ember); }
+.ai-hub-title { display: block; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: rgba(17, 17, 17, .45); transition: color .3s var(--ease); }
+.ai-hub-list button.is-on .ai-hub-title, .ai-hub-list button:hover .ai-hub-title { color: var(--ink); }
+.ai-hub-text { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--on-light-2); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s var(--ease), opacity .3s var(--ease); }
+.ai-hub-list button.is-on .ai-hub-text { max-height: 60px; opacity: 1; }
+@media (max-width: 900px) { .ai-hub-in { grid-template-columns: 1fr; } .ai-hub-svg { max-width: 320px; } }
+@media (prefers-reduced-motion: reduce) { .ai-hub-ring--dash { animation: none; } }

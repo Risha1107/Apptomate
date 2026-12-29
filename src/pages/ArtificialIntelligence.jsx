@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, SectionHead } from '../components/ui.jsx';
@@ -12,21 +13,50 @@ import { list, pad, sec } from '../lib/serviceSections.js';
 /** Named technologies from the AI ecosystem section, shown as chips under the dark grid. */
 const STACK = ['TensorFlow', 'PyTorch', 'scikit-learn', 'GPT', 'LLaMA', 'AWS SageMaker', 'Azure AI', 'Google Vertex AI', 'Apache Spark', 'Airflow', 'LangChain', 'AutoGen'];
 
-/** Business impact: the outcomes as large statements on a light ground. */
-function Statements({ S }) {
+/** Business impact as a hub: AI at the centre with the six outcomes around it. Pointing at an
+ *  outcome in the list lights its spoke and node on the diagram. */
+function ImpactHub({ S }) {
+  const [on, setOn] = useState(0);
+  const n = S.items.length;
+  const pts = S.items.map((_, i) => {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    return [200 + Math.cos(a) * 150, 200 + Math.sin(a) * 150];
+  });
   return (
-    <section className="sec light-3 fs-sec">
+    <section className="sec light-3 fs-sec ai-hub">
       <div className="wrap">
-        <Head title={S.title} intro={S.intro} />
-        <ol className="svm-st">
-          {S.items.map((it, i) => (
-            <li key={it.title} data-reveal style={{ '--d': `${i * 60}ms` }}>
-              <span className="svm-st-n">{pad(i + 1)}</span>
-              <h3 className="svm-st-title">{it.title}</h3>
-              <p className="svm-text">{it.text}</p>
-            </li>
-          ))}
-        </ol>
+        <Head title={S.title} intro={S.intro || 'What AI changes across the business, from decisions to delivery.'} />
+        <div className="ai-hub-in">
+          <svg className="ai-hub-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="190" className="ai-hub-ring" />
+            <circle cx="200" cy="200" r="150" className="ai-hub-ring ai-hub-ring--dash" />
+            <circle cx="200" cy="200" r="96" className="ai-hub-ring" />
+            {pts.map(([x, y], i) => (
+              <line key={`l${i}`} x1="200" y1="200" x2={x} y2={y} className={`ai-hub-spoke ${on === i ? 'is-on' : ''}`} />
+            ))}
+            <circle cx="200" cy="200" r="52" className="ai-hub-core" />
+            <text x="200" y="208" textAnchor="middle" className="ai-hub-core-t">AI</text>
+            {pts.map(([x, y], i) => (
+              <g key={`n${i}`} className={`ai-hub-node ${on === i ? 'is-on' : ''}`} onMouseEnter={() => setOn(i)}>
+                <circle cx={x} cy={y} r="22" />
+                <text x={x} y={y + 5} textAnchor="middle">{pad(i + 1)}</text>
+              </g>
+            ))}
+          </svg>
+          <ol className="ai-hub-list">
+            {S.items.map((it, i) => (
+              <li key={it.title}>
+                <button type="button" className={on === i ? 'is-on' : ''} aria-pressed={on === i} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+                  <span className="ai-hub-n">{pad(i + 1)}</span>
+                  <span>
+                    <span className="ai-hub-title">{it.title}</span>
+                    <span className="ai-hub-text">{it.text}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -73,7 +103,7 @@ export default function ArtificialIntelligence({ work }) {
 
       {caps && <Capabilities S={caps} />}
       {sol && <PlatformList S={sol} intro="The AI systems our teams design, build and run for enterprises." cta="Discuss your AI project" />}
-      {impact && <Statements S={impact} />}
+      {impact && <ImpactHub S={impact} />}
       {tech && <IconGrid S={{ ...tech, chips: STACK }} />}
       {innov && <FuturePractices S={innov} />}
       {work}
