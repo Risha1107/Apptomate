@@ -267,6 +267,32 @@ function Rail({ list }) {
   );
 }
 
+/** Stack explorer: the layers stacked on the left; the one you point at is described on the right. */
+function Explorer({ list }) {
+  const [on, setOn] = useState(0);
+  const cur = list[on];
+  return (
+    <div className="svm-sx">
+      <ol className="svm-sx-layers" role="tablist" aria-orientation="vertical">
+        {list.map((it, i) => (
+          <li key={it.title} style={{ '--i': i }}>
+            <button type="button" role="tab" aria-selected={on === i} className={on === i ? 'is-on' : ''} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+              <span className="svm-sx-n">{pad(i + 1)}</span>
+              <span className="svm-sx-name">{it.title}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="svm-sx-panel" role="tabpanel" key={cur.title}>
+        <span className="svm-sx-big">{pad(on + 1)}</span>
+        <p className="svm-sx-k">Layer {pad(on + 1)} of {pad(list.length)}</p>
+        <h3 className="svm-lead-title">{cur.title}</h3>
+        <p className="svm-text">{cur.description}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Outcomes on one dark panel: a large number, the title and a line of text in each cell. */
 function Impact({ list }) {
   return (
@@ -318,11 +344,12 @@ const BY_TITLE = {
   'AI Technology Ecosystem': 'stack',
   'Engineering for the Future': 'rail',
   'Business Impact': 'impact',
+  'Technology Driving Digital Engineering': 'explorer',
   'Why Businesses Move to the Cloud': 'centered',
   'What Our Engineering Enables': 'bento',
 };
 
-const LAYOUTS = { rail: Rail, impact: Impact, stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
+const LAYOUTS = { explorer: Explorer, rail: Rail, impact: Impact, stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
 
 /** Best-fitting layouts for a section, most suitable first. */
 function prefsFor(s) {
@@ -391,7 +418,7 @@ export default function ServiceDetail({ slug }) {
         const cta = ctaOf(s);
         const Body = LAYOUTS[layouts[i]];
         return (
-          <section key={s.title} className={`sec svm-sec ${i % 2 ? 'svm-sec--alt' : ''}`}>
+          <section key={s.title} className={`sec svm-sec svm-sec--${layouts[i]} ${i % 2 ? 'svm-sec--alt' : ''}`}>
             <div className="wrap">
               <Head title={s.title} intro={s.intro} />
               <Body list={items(s)} />

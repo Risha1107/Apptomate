@@ -2206,3 +2206,24 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .svm-rail-track { grid-auto-columns: calc((100% - 32px) / 3); }
 @media (max-width: 760px) { .svm-rail-track { grid-auto-columns: 82%; } }
 .svm-impact li { border-radius: 0; }
+
+/* Technology Driving Digital Engineering: intro under the title, stack explorer */
+.svm-sec--explorer .svm-head { display: block; }
+.svm-sec--explorer .svm-head .fs-intro { margin: 12px 0 0; max-width: 560px; }
+.svm-sx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: stretch; }
+.svm-sx-layers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.svm-sx-layers li { padding-left: calc(var(--i) * 14px); }
+.svm-sx-layers button { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-align: left; cursor: pointer; transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease); }
+.svm-sx-layers button:hover { box-shadow: inset 0 0 0 1px rgba(255, 23, 61, .35); transform: translateX(4px); }
+.svm-sx-layers button.is-on { background: var(--ink); color: #fff; box-shadow: none; }
+.svm-sx-n { font-size: 13px; color: var(--on-light-2); min-width: 22px; transition: color .3s var(--ease); }
+.svm-sx-layers button.is-on .svm-sx-n { color: var(--ember); }
+.svm-sx-panel { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); min-height: 360px; animation: svmSx .45s var(--ease) both; }
+.svm-sx-big { position: absolute; top: 12px; right: 28px; font-size: 160px; font-weight: 300; line-height: 1; color: rgba(255, 23, 61, .12); }
+.svm-sx-k { margin: 0 0 12px; font-size: 13px; color: var(--ember); font-weight: 500; }
+.svm-sx-panel .svm-lead-title { margin: 0 0 10px; }
+.svm-sx-panel .svm-text { margin: 0; max-width: 420px; }
+@keyframes svmSx { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.svm-page--digital-engineering :is(.svm-sx-n, .svm-sx-big, .svm-sx-k) { font-family: 'Roboto', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+@media (max-width: 860px) { .svm-sx { grid-template-columns: 1fr; } .svm-sx-layers li { padding-left: 0; } .svm-sx-panel { min-height: 260px; } }
+@media (prefers-reduced-motion: reduce) { .svm-sx-panel { animation: none; } }
