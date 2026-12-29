@@ -6,20 +6,18 @@ import { ArrowUpRight } from 'lucide-react';
 import { Head, IconGrid } from './industry/IndustryRich.jsx';
 import { BRAND } from '../lib/brands.js';
 import { CtaBlock } from './Home.jsx';
+import { list, pad, sec } from '../lib/serviceSections.js';
 
 /* Digital Engineering, built from the site's own section patterns: the Home delivery timeline,
    the industry number grid, sticky list, dark technology grid and hover accordion. */
 
-const pad = n => String(n).padStart(2, '0');
-const sec = (P, re) => P.sections.find(s => re.test(s.title));
-const list = s => s.blocks.flatMap(b => (b.type === 'items' ? b.items : [])).map(i => ({ ...i, text: i.description }));
 
 /** Named technologies from the stack section, shown as chips under the dark grid. */
 const STACK = ['React', 'Next.js', 'Angular', 'Vue.js', 'Node.js', '.NET', 'Java', 'Python', 'GraphQL', 'AWS', 'Azure', 'GCP'];
 
 /** Lifecycle: the stages as cards in one row, joined by lines that draw in one after another
  *  when the row scrolls into view. */
-function LifeChain({ list }) {
+export function LifeChain({ list, label = 'Stage' }) {
   const ref = useRef(null);
   const [on, setOn] = useState(() => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
@@ -35,7 +33,7 @@ function LifeChain({ list }) {
         <li key={st.title} className="de-chain-step" style={{ '--i': i }}>
           <article className="de-chain-card">
             <span className="de-chain-n">{pad(i + 1)}</span>
-            <p className="de-chain-k">Stage {pad(i + 1)}</p>
+            <p className="de-chain-k">{label} {pad(i + 1)}</p>
             <h3 className="fn-title">{st.title}</h3>
             <p className="fn-text">{st.text}</p>
           </article>
@@ -47,7 +45,7 @@ function LifeChain({ list }) {
 }
 
 /** Capabilities: four numbered columns with their services listed underneath. */
-function CapabilityGrid({ S }) {
+export function CapabilityGrid({ S }) {
   return (
     <section className="sec light-3 fs-sec">
       <div className="wrap">
@@ -70,14 +68,14 @@ function CapabilityGrid({ S }) {
 }
 
 /** Platforms: the heading stays pinned on the left while the platform types scroll past. */
-function PlatformList({ S }) {
+export function PlatformList({ S, intro = 'The kinds of platforms our teams design, build and run for enterprises.', cta = 'Discuss your platform' }) {
   return (
     <section className="sec light fs-sec">
       <div className="wrap fg">
         <div className="fg-side">
           <h2 className="fs-title">{S.title}</h2>
-          <p className="fs-intro">The kinds of platforms our teams design, build and run for enterprises.</p>
-          <Btn to="/contact">Discuss your platform</Btn>
+          <p className="fs-intro">{S.intro || intro}</p>
+          <Btn to="/contact">{cta}</Btn>
         </div>
         <ol className="fg-list">
           {S.items.map((b, i) => (
@@ -98,7 +96,7 @@ function PlatformList({ S }) {
 const SHAPES = ['circle', 'square', 'triangle', 'hexagon', 'diamond', 'plus'];
 
 /** Engineering for the Future: glass tiles over soft rose shapes, each marked with its own shape. */
-function FuturePractices({ S }) {
+export function FuturePractices({ S }) {
   return (
     <section className="sec light fs-sec de-fut">
       <div className="de-fut-bg" aria-hidden="true"><span /><span /><span /></div>
@@ -119,7 +117,7 @@ function FuturePractices({ S }) {
 }
 
 /** Business impact on black: the heading pinned left, the outcomes as an open list split by hairlines. */
-function Impact({ S }) {
+export function Impact({ S }) {
   return (
     <section className="fs-sec de-imp">
       <div className="wrap de-imp-in">
