@@ -11,6 +11,7 @@ import { CtaBlock } from './Home.jsx';
 import DigitalEngineering from './DigitalEngineering.jsx';
 import ArtificialIntelligence from './ArtificialIntelligence.jsx';
 import Cloud from './Cloud.jsx';
+import Engineering from './Engineering.jsx';
 
 /* Service pages (Digital Engineering, AI, Cloud, Engineering): clean and minimal, no images.
    Every section uses one of four quiet patterns: numbered steps, capability rows, a hairline
@@ -420,6 +421,7 @@ export default function ServiceDetail({ slug }) {
   if (slug === 'digital-engineering') return <DigitalEngineering work={<Work cases={casesFor({ service: slug })} />} />;
   if (slug === 'artificial-intelligence') return <ArtificialIntelligence work={<Work cases={casesFor({ service: slug })} />} />;
   if (slug === 'cloud') return <Cloud work={<Work cases={casesFor({ service: slug })} />} />;
+  if (slug === 'engineering') return <Engineering work={<Work cases={casesFor({ service: slug })} />} />;
   const P = C.services[slug];
   const h = P.hero;
   const layouts = assignLayouts(P.sections);

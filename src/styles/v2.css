@@ -2379,3 +2379,5 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .cl-prov-name { margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .cl-prov-short { margin: 0; font-size: 13px; color: var(--on-light-2); }
 @media (max-width: 760px) { .cl-prov-row { grid-template-columns: 1fr; } }
+.svm-page--engineering .ft-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .svm-page--engineering .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

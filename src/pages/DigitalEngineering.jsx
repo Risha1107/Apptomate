@@ -45,12 +45,12 @@ export function LifeChain({ list, label = 'Stage' }) {
 }
 
 /** Capabilities: four numbered columns with their services listed underneath. */
-export function CapabilityGrid({ S }) {
+export function CapabilityGrid({ S, four = true }) {
   return (
     <section className="sec light-3 fs-sec">
       <div className="wrap">
         <Head title={S.title} intro={S.intro} />
-        <ol className="fn fn--four">
+        <ol className={`fn ${four ? 'fn--four' : ''}`}>
           {S.items.map((s, i) => (
             <li key={s.title} className="fn-item" data-reveal style={{ '--d': `${i * 90}ms` }}>
               <span className="fn-num" aria-hidden="true">{pad(i + 1)}</span>
@@ -117,14 +117,14 @@ export function FuturePractices({ S }) {
 }
 
 /** Business impact on black: the heading pinned left, the outcomes as an open list split by hairlines. */
-export function Impact({ S }) {
+export function Impact({ S, intro = 'What modern digital engineering changes for the business.', cta = 'Start a project' }) {
   return (
     <section className="fs-sec de-imp">
       <div className="wrap de-imp-in">
         <div className="de-imp-side">
           <h2 className="fs-title">{S.title}</h2>
-          <p className="fs-intro">What modern digital engineering changes for the business.</p>
-          <Btn to="/contact">Start a project</Btn>
+          <p className="fs-intro">{S.intro || intro}</p>
+          <Btn to="/contact">{cta}</Btn>
         </div>
         <ul className="de-imp-list">
           {S.items.map((it, i) => (
