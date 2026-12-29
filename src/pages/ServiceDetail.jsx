@@ -342,7 +342,7 @@ function Bento({ list }) {
 // Sections given a layout of their own by name.
 const BY_TITLE = {
   'AI Technology Ecosystem': 'stack',
-  'Engineering for the Future': 'rail',
+  'Engineering for the Future': 'accordion',
   'Business Impact': 'impact',
   'Technology Driving Digital Engineering': 'explorer',
   'Why Businesses Move to the Cloud': 'centered',
