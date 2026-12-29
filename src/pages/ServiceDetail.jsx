@@ -1,8 +1,8 @@
 import { SiGooglecloud } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa6';
 import { VscAzure } from 'react-icons/vsc';
-import { useState } from 'react';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, Icon } from '../components/ui.jsx';
@@ -237,6 +237,53 @@ function Tabs({ list }) {
   );
 }
 
+/** Practices as a horizontal rail of tall cards, moved with arrow buttons or by scrolling. */
+function Rail({ list }) {
+  const ref = useRef(null);
+  const move = dir => {
+    const el = ref.current; if (!el) return;
+    const card = el.querySelector('li');
+    el.scrollBy({ left: dir * ((card ? card.offsetWidth : 320) + 16), behavior: 'smooth' });
+  };
+  return (
+    <div className="svm-rail">
+      <ul ref={ref} className="svm-rail-track">
+        {list.map((it, i) => (
+          <li key={it.title} data-reveal style={{ '--d': `${i * 60}ms` }}>
+            <span className="svm-rail-n">{pad(i + 1)}</span>
+            <div>
+              <h3 className="svm-lead-title">{it.title}</h3>
+              <p className="svm-text">{it.description}</p>
+            </div>
+            <span className="svm-rail-of">{pad(i + 1)} / {pad(list.length)}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="svm-rail-nav">
+        <button type="button" aria-label="Previous" onClick={() => move(-1)}><ArrowLeft size={18} /></button>
+        <button type="button" aria-label="Next" onClick={() => move(1)}><ArrowRight size={18} /></button>
+      </div>
+    </div>
+  );
+}
+
+/** Outcomes on one dark panel: a large number, the title and a line of text in each cell. */
+function Impact({ list }) {
+  return (
+    <div className="svm-impact">
+      <ul>
+        {list.map((it, i) => (
+          <li key={it.title} data-reveal style={{ '--d': `${(i % 3) * 60}ms` }}>
+            <span className="svm-impact-n">{pad(i + 1)}</span>
+            <h3 className="svm-title">{it.title}</h3>
+            <p className="svm-text">{it.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Benefits as centred columns split by thin vertical lines. */
 function Centered({ list }) {
   return (
@@ -269,12 +316,13 @@ function Bento({ list }) {
 // Sections given a layout of their own by name.
 const BY_TITLE = {
   'AI Technology Ecosystem': 'stack',
-  'Engineering for the Future': 'tabs',
+  'Engineering for the Future': 'rail',
+  'Business Impact': 'impact',
   'Why Businesses Move to the Cloud': 'centered',
   'What Our Engineering Enables': 'bento',
 };
 
-const LAYOUTS = { stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
+const LAYOUTS = { rail: Rail, impact: Impact, stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
 
 /** Best-fitting layouts for a section, most suitable first. */
 function prefsFor(s) {
@@ -328,7 +376,7 @@ export default function ServiceDetail({ slug }) {
   const h = P.hero;
   const layouts = assignLayouts(P.sections);
   return (
-    <>
+    <div className={`svm-page svm-page--${slug}`}>
       <Hero
         bg="lines"
         mark={false}
@@ -354,6 +402,6 @@ export default function ServiceDetail({ slug }) {
       })}
       <Work cases={casesFor({ service: slug })} />
       <CtaBlock title={P.close.title} text={P.close.text} cta={P.close.cta.label} to={P.close.cta.to} />
-    </>
+    </div>
   );
 }
