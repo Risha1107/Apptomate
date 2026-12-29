@@ -8,6 +8,7 @@ import { Hero } from '../components/Hero.jsx';
 import { Btn, Icon } from '../components/ui.jsx';
 import { casesFor, outcomeOf } from '../lib/cases.js';
 import { CtaBlock } from './Home.jsx';
+import DigitalEngineering from './DigitalEngineering.jsx';
 
 /* Service pages (Digital Engineering, AI, Cloud, Engineering): clean and minimal, no images.
    Every section uses one of four quiet patterns: numbered steps, capability rows, a hairline
@@ -414,6 +415,7 @@ function Work({ cases }) {
 }
 
 export default function ServiceDetail({ slug }) {
+  if (slug === 'digital-engineering') return <DigitalEngineering work={<Work cases={casesFor({ service: slug })} />} />;
   const P = C.services[slug];
   const h = P.hero;
   const layouts = assignLayouts(P.sections);
