@@ -1,7 +1,7 @@
 import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, SectionHead } from '../components/ui.jsx';
-import { TimelineSection } from '../components/SectionLayouts.jsx';
+import { useEffect, useRef, useState } from 'react';
 import { Capabilities, Head, IconGrid } from './industry/IndustryRich.jsx';
 import { BRAND } from '../lib/brands.js';
 import { CtaBlock } from './Home.jsx';
@@ -15,6 +15,35 @@ const list = s => s.blocks.flatMap(b => (b.type === 'items' ? b.items : [])).map
 
 /** Named technologies from the stack section, shown as chips under the dark grid. */
 const STACK = ['React', 'Next.js', 'Angular', 'Vue.js', 'Node.js', '.NET', 'Java', 'Python', 'GraphQL', 'AWS', 'Azure', 'GCP'];
+
+/** Lifecycle: the stages as cards in one row, joined by lines that draw in one after another
+ *  when the row scrolls into view. */
+function LifeChain({ list }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(() => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || on) return undefined;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [on]);
+  return (
+    <ol ref={ref} className={`de-chain ${on ? 'is-on' : ''}`} style={{ '--n': list.length }}>
+      {list.map((st, i) => (
+        <li key={st.title} className="de-chain-step" style={{ '--i': i }}>
+          <article className="de-chain-card">
+            <span className="de-chain-n">{pad(i + 1)}</span>
+            <p className="de-chain-k">Stage {pad(i + 1)}</p>
+            <h3 className="fn-title">{st.title}</h3>
+            <p className="fn-text">{st.text}</p>
+          </article>
+          {i < list.length - 1 && <span className="de-chain-link" aria-hidden="true"><span /></span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 /** Capabilities: four numbered columns with their services listed underneath. */
 function CapabilityGrid({ S }) {
@@ -114,7 +143,7 @@ export default function DigitalEngineering({ work }) {
           </div>
           <div className="wrap">
             <SectionHead variant="center" title={life.title} intro="Four stages take a platform from strategy to continuous delivery." />
-            <TimelineSection list={life.items} vertical />
+            <LifeChain list={life.items} />
           </div>
         </section>
       )}

@@ -2247,3 +2247,28 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .de-row-n { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--rose); color: var(--ember); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color .3s var(--ease), color .3s var(--ease); }
 .de-row:hover .de-row-n { background: var(--ember); color: #fff; }
 .de-page .svm-st .svm-text { color: var(--on-light-2); }
+
+/* Digital Engineering Lifecycle: cards in a row joined one by one by horizontal lines */
+.de-chain { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 48px; position: relative; z-index: 1; }
+.de-chain-step { position: relative; }
+.de-chain-card { position: relative; height: 100%; padding: 28px 24px; border-radius: 20px; background: rgba(255, 255, 255, .85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px var(--hair), 0 18px 40px -30px rgba(17, 17, 17, .3); opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease), box-shadow .3s var(--ease); transition-delay: calc(var(--i) * .45s); }
+.de-chain.is-on .de-chain-card { opacity: 1; transform: none; }
+.de-chain-card:hover { box-shadow: inset 0 0 0 1px rgba(255, 23, 61, .35), 0 22px 44px -28px rgba(255, 23, 61, .35); transform: translateY(-4px); transition-delay: 0s; }
+.de-chain-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--ember); color: #fff; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 20px; box-shadow: 0 0 0 6px rgba(255, 23, 61, .12); }
+.de-chain-k { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ember); }
+.de-chain-card .fn-title { margin: 0 0 8px; }
+.de-chain-card .fn-text { margin: 0; }
+/* the connector sits between this card and the next, level with the number badges */
+.de-chain-link { position: absolute; top: 50px; left: calc(100% + 4px); width: 40px; height: 2px; background: rgba(255, 23, 61, .15); border-radius: 2px; overflow: visible; }
+.de-chain-link span { position: absolute; inset: 0; background: var(--ember); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); transition-delay: calc(var(--i) * .45s + .35s); }
+.de-chain-link::after { content: ''; position: absolute; right: -3px; top: -3px; width: 8px; height: 8px; border-radius: 999px; background: var(--ember); opacity: 0; transition: opacity .2s var(--ease); transition-delay: calc(var(--i) * .45s + .75s); }
+.de-chain.is-on .de-chain-link span { transform: scaleX(1); }
+.de-chain.is-on .de-chain-link::after { opacity: 1; }
+@media (max-width: 960px) {
+  .de-chain { grid-template-columns: 1fr; gap: 40px; max-width: 520px; margin-inline: auto; }
+  .de-chain-link { top: calc(100% + 4px); left: 46px; width: 2px; height: 32px; }
+  .de-chain-link span { transform: scaleY(0); transform-origin: top; }
+  .de-chain.is-on .de-chain-link span { transform: scaleY(1); }
+  .de-chain-link::after { right: -3px; top: auto; bottom: -3px; }
+}
+@media (prefers-reduced-motion: reduce) { .de-chain-card, .de-chain-link span, .de-chain-link::after { transition: none; } }
