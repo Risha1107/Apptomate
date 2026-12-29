@@ -14,13 +14,13 @@ const STACK = ['TensorFlow', 'PyTorch', 'scikit-learn', 'GPT', 'LLaMA', 'AWS Sag
 
 /** Business impact: an open three-column layout. Each outcome sits under a thin line that fills red
  *  when you point at it; no cards, boxes or icons. */
-function ImpactLines({ S }) {
+export function ImpactLines({ S, intro }) {
   return (
     <section className="sec light fs-sec ai-lines">
       <div className="wrap">
         <header className="ai-lines-head" data-reveal>
           <h2 className="fs-title">{S.title}</h2>
-          <p className="fs-intro">What AI changes across the business, from decisions to delivery.</p>
+          <p className="fs-intro">{S.intro || intro}</p>
         </header>
         <ul className="ai-lines-grid">
           {S.items.map((it, i) => (
@@ -77,7 +77,7 @@ export default function ArtificialIntelligence({ work }) {
 
       {caps && <Capabilities S={caps} />}
       {sol && <PlatformList S={sol} intro="The AI systems our teams design, build and run for enterprises." cta="Discuss your AI project" />}
-      {impact && <ImpactLines S={impact} />}
+      {impact && <ImpactLines S={impact} intro="What AI changes across the business, from decisions to delivery." />}
       {tech && <IconGrid S={{ ...tech, chips: STACK }} />}
       {innov && <FuturePractices S={innov} />}
       {work}
