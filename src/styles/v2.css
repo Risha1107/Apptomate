@@ -2227,3 +2227,20 @@ body:has(.vh--video) .site-header:not(.is-scrolled):not(.is-open) .nav-cta .btn 
 .svm-page--digital-engineering :is(.svm-sx-n, .svm-sx-big, .svm-sx-k) { font-family: 'Roboto', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 @media (max-width: 860px) { .svm-sx { grid-template-columns: 1fr; } .svm-sx-layers li { padding-left: 0; } .svm-sx-panel { min-height: 260px; } }
 @media (prefers-reduced-motion: reduce) { .svm-sx-panel { animation: none; } }
+
+/* Business Impact: large outcome statements, no cards or boxes */
+.svm-st { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 36px; }
+.svm-st li { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: baseline; cursor: default; }
+.svm-st-n { font-size: 15px; font-weight: 500; color: var(--ember); }
+.svm-st-title { margin: 0; font-size: clamp(26px, 3.4vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; color: rgba(17, 17, 17, .28); transition: color .35s var(--ease), transform .35s var(--ease); }
+.svm-st li:hover .svm-st-title { color: var(--ink); transform: translateX(8px); }
+.svm-st .svm-text { margin: 0; transition: color .35s var(--ease); }
+.svm-st li:hover .svm-text { color: var(--ink); }
+.svm-page--digital-engineering .svm-st-n { font-family: 'Roboto', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+@media (hover: none) { .svm-st-title { color: var(--ink); } }
+@media (max-width: 860px) { .svm-st li { grid-template-columns: 48px 1fr; gap: 8px 16px; } .svm-st .svm-text { grid-column: 2; } .svm-st-title { color: var(--ink); } }
+.svm-st { gap: 0; }
+.svm-st li { align-items: center; min-height: 92px; padding: 8px 0; }
+.svm-st-title { color: var(--ink); }
+.svm-st li:hover .svm-st-title { color: var(--ember); }
+.svm-st li:hover .svm-text { color: var(--ink); }

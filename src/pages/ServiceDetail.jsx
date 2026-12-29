@@ -293,6 +293,21 @@ function Explorer({ list }) {
   );
 }
 
+/** Outcomes as large statements, no cards or boxes: number, headline, and one line of detail. */
+function Statements({ list }) {
+  return (
+    <ol className="svm-st">
+      {list.map((it, i) => (
+        <li key={it.title} data-reveal style={{ '--d': `${i * 60}ms` }}>
+          <span className="svm-st-n">{pad(i + 1)}</span>
+          <h3 className="svm-st-title">{it.title}</h3>
+          <p className="svm-text">{it.description}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Outcomes on one dark panel: a large number, the title and a line of text in each cell. */
 function Impact({ list }) {
   return (
@@ -343,13 +358,13 @@ function Bento({ list }) {
 const BY_TITLE = {
   'AI Technology Ecosystem': 'stack',
   'Engineering for the Future': 'accordion',
-  'Business Impact': 'impact',
+  'Business Impact': 'statements',
   'Technology Driving Digital Engineering': 'explorer',
   'Why Businesses Move to the Cloud': 'centered',
   'What Our Engineering Enables': 'bento',
 };
 
-const LAYOUTS = { explorer: Explorer, rail: Rail, impact: Impact, stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
+const LAYOUTS = { statements: Statements, explorer: Explorer, rail: Rail, impact: Impact, stack: Stack, tabs: Tabs, centered: Centered, bento: Bento,  providers: Providers, steps: Steps, timeline: Timeline, rows: Rows, accordion: Accordion, grid: Grid, list2: List2, lead: Lead, cards: Cards };
 
 /** Best-fitting layouts for a section, most suitable first. */
 function prefsFor(s) {
