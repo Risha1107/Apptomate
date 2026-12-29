@@ -2,7 +2,8 @@ import { C } from '../lib/content.js';
 import { Hero } from '../components/Hero.jsx';
 import { Btn, SectionHead } from '../components/ui.jsx';
 import { useEffect, useRef, useState } from 'react';
-import { Capabilities, Head, IconGrid } from './industry/IndustryRich.jsx';
+import { ArrowUpRight } from 'lucide-react';
+import { Head, IconGrid } from './industry/IndustryRich.jsx';
 import { BRAND } from '../lib/brands.js';
 import { CtaBlock } from './Home.jsx';
 
@@ -94,21 +95,48 @@ function PlatformList({ S }) {
   );
 }
 
-/** Business impact: the outcomes as large statements, no cards. */
-function Impact({ S }) {
+const SHAPES = ['circle', 'square', 'triangle', 'hexagon', 'diamond', 'plus'];
+
+/** Engineering for the Future: glass tiles over soft rose shapes, each marked with its own shape. */
+function FuturePractices({ S }) {
   return (
-    <section className="sec light-3 fs-sec">
+    <section className="sec light fs-sec de-fut">
+      <div className="de-fut-bg" aria-hidden="true"><span /><span /><span /></div>
       <div className="wrap">
         <Head title={S.title} intro={S.intro} />
-        <ol className="svm-st">
+        <ul className="de-fut-grid">
           {S.items.map((it, i) => (
-            <li key={it.title} data-reveal style={{ '--d': `${i * 60}ms` }}>
-              <span className="svm-st-n">{pad(i + 1)}</span>
-              <h3 className="svm-st-title">{it.title}</h3>
-              <p className="svm-text">{it.text}</p>
+            <li key={it.title} className="de-fut-tile" data-reveal style={{ '--d': `${(i % 3) * 80}ms` }}>
+              <span className={`fh-shape fh-shape--${SHAPES[i % SHAPES.length]} de-fut-shape`} aria-hidden="true" />
+              <h3 className="fn-title">{it.title}</h3>
+              <p className="fn-text">{it.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Business impact on black: the heading pinned left, the outcomes as an open list split by hairlines. */
+function Impact({ S }) {
+  return (
+    <section className="fs-sec de-imp">
+      <div className="wrap de-imp-in">
+        <div className="de-imp-side">
+          <h2 className="fs-title">{S.title}</h2>
+          <p className="fs-intro">What modern digital engineering changes for the business.</p>
+          <Btn to="/contact">Start a project</Btn>
+        </div>
+        <ul className="de-imp-list">
+          {S.items.map((it, i) => (
+            <li key={it.title} data-reveal style={{ '--d': `${(i % 2) * 80}ms` }}>
+              <ArrowUpRight className="de-imp-arrow" size={22} aria-hidden="true" />
+              <h3 className="de-imp-title">{it.title}</h3>
+              <p className="de-imp-text">{it.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -151,7 +179,7 @@ export default function DigitalEngineering({ work }) {
       {caps && <CapabilityGrid S={caps} />}
       {plat && <PlatformList S={plat} />}
       {tech && <IconGrid S={{ ...tech, chips: STACK }} />}
-      {future && <Capabilities S={future} />}
+      {future && <FuturePractices S={future} />}
       {impact && <Impact S={impact} />}
       {work}
       <CtaBlock title={P.close.title} text={P.close.text} cta={P.close.cta.label} to={P.close.cta.to} />
